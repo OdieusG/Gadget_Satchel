@@ -1,0 +1,163 @@
+package io.github.odieusg.gadgetsatchel.paper;
+
+import io.github.odieusg.gadgetsatchel.core.ConfigManager;
+import io.github.odieusg.gadgetsatchel.core.GadgetKind;
+import io.github.odieusg.gadgetsatchel.core.GrapplingHookSettings;
+import io.github.odieusg.gadgetsatchel.core.OreDetectorSettings;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/** Wires each item on Paper: listeners, recipes, the tick and the give command. */
+final class PaperFeatures {
+    private final ConfigManager config;
+    private final PaperParachute parachute;
+    private final PaperOreDetector detector;
+    private final PaperGrapplingHook hook;
+    private final PaperSleepingBag bag;
+
+    PaperFeatures(PaperEntrypoint plugin, ConfigManager config) {
+        this.config = config;
+        parachute = new PaperParachute(config);
+        detector = new PaperOreDetector(config);
+        hook = new PaperGrapplingHook(config);
+        bag = new PaperSleepingBag(config);
+        PaperWorkstations workstations = new PaperWorkstations(config, parachute);
+        workstations.addCraftingRule((recipe, matrix) -> {
+            if (!recipe.equals("parachute")) {
+                return null;
+            }
+            var settings = new io.github.odieusg.gadgetsatchel.core.ParachuteSettings(config);
+            return settings.enabled() && settings.recipe() ? PaperItems.create(GadgetKind.PARACHUTE, 0) : new ItemStack(Material.AIR);
+        });
+        workstations.addCraftingRule(detector::craft);
+        workstations.addCraftingRule(hook::craft);
+        workstations.addCraftingRule(bag::craft);
+        workstations.addAnvilRule(hook::anvil);
+        var events = plugin.getServer().getPluginManager();
+        events.registerEvents(parachute, plugin);
+        events.registerEvents(hook, plugin);
+        events.registerEvents(bag, plugin);
+        events.registerEvents(workstations, plugin);
+        events.registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler
+            public void onQuit(org.bukkit.event.player.PlayerQuitEvent event) {
+                detector.forget(event.getPlayer());
+            }
+        }, plugin);
+        registerRecipes();
+        plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
+        plugin.addSubcommand(parachute.command());
+        plugin.addSubcommand(giveCommand());
+    }
+
+    private void tick() {
+        var players = Bukkit.getOnlinePlayers();
+        for (Player player : players) {
+            parachute.tick(player);
+        }
+        detector.tickAll(players);
+        hook.tickAll(players);
+        bag.tickAll(players);
+    }
+
+    void stop() {
+        hook.stopAll();
+    }
+
+    ItemStack prepare(ItemStack stack) {
+        GadgetKind kind = PaperItems.kind(stack);
+        if (kind == GadgetKind.ORE_DETECTOR) {
+            return PaperOreDetector.prepare(stack, new OreDetectorSettings(config));
+        }
+        if (kind == GadgetKind.GRAPPLING_HOOK) {
+            return PaperGrapplingHook.prepare(stack, new GrapplingHookSettings(config));
+        }
+        return stack;
+    }
+
+    private void registerRecipes() {
+        ItemStack parachutePreview = PaperItems.create(GadgetKind.PARACHUTE, 0);
+        PaperRecipes.shaped("parachute", parachutePreview, new String[] {"MSM", "SLS", "MSM"},
+                Map.of('M', Material.PHANTOM_MEMBRANE, 'S', Material.STRING, 'L', Material.LEATHER));
+        ItemStack detectorPreview = PaperItems.create(GadgetKind.ORE_DETECTOR, 0);
+        PaperRecipes.shaped("ore_detector", detectorPreview, new String[] {" T ", "ICI", "IRI"},
+                Map.of('T', Material.REDSTONE_TORCH, 'I', Material.IRON_INGOT, 'C', Material.COMPASS, 'R', Material.REDSTONE));
+        for (int dust = 1; dust <= 8; dust++) {
+            PaperRecipes.shapeless("ore_detector_refill_dust_" + dust, detectorPreview.clone(),
+                    Map.of(Material.FIREWORK_STAR, 1, Material.REDSTONE, dust));
+        }
+        PaperRecipes.shapeless("ore_detector_refill_block", detectorPreview.clone(),
+                Map.of(Material.FIREWORK_STAR, 1, Material.REDSTONE_BLOCK, 1));
+        PaperRecipes.shaped("grappling_hook", PaperItems.create(GadgetKind.GRAPPLING_HOOK, 0),
+                new String[] {"  I", "STI", "LSI"},
+                Map.of('I', Material.IRON_INGOT, 'S', Material.STRING, 'T', Material.TRIPWIRE_HOOK, 'L', Material.LEAD));
+        for (int color = 0; color < GadgetKind.COLORS.size(); color++) {
+            String name = GadgetKind.COLORS.get(color);
+            Material wool = Material.matchMaterial("minecraft:" + name + "_wool");
+            PaperRecipes.shaped("sleeping_bag_" + name, PaperItems.create(GadgetKind.SLEEPING_BAG, color),
+                    new String[] {"WWW", "LLL"}, Map.of('W', wool, 'L', Material.LEATHER));
+        }
+    }
+
+    private PaperEntrypoint.PaperSubcommand giveCommand() {
+        return new PaperEntrypoint.PaperSubcommand() {
+            public String name() {
+                return "give";
+            }
+
+            public boolean everyone() {
+                return false;
+            }
+
+            public void run(CommandSender sender, String[] arguments) {
+                if (arguments.length < 2) {
+                    sender.sendMessage(Component.text("Usage: /gadgetsatchel give <player> <item> [color]"));
+                    return;
+                }
+                Player target = Bukkit.getPlayerExact(arguments[0]);
+                GadgetKind kind = GadgetKind.byId(arguments[1]);
+                if (target == null || kind == null) {
+                    sender.sendMessage(Component.text(target == null ? "No player named " + arguments[0] : "Unknown item " + arguments[1]));
+                    return;
+                }
+                int color = 0;
+                if (kind.colored() && arguments.length >= 3) {
+                    color = Math.max(0, GadgetKind.colorIndex(arguments[2]));
+                }
+                ItemStack stack = prepare(PaperItems.create(kind, color));
+                for (ItemStack left : target.getInventory().addItem(stack).values()) {
+                    target.getWorld().dropItem(target.getLocation(), left);
+                }
+                String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
+                sender.sendMessage(Component.text("Gave " + name + " to " + target.getName()));
+            }
+
+            public List<String> complete(CommandSender sender, String[] arguments) {
+                if (arguments.length == 1) {
+                    List<String> names = new ArrayList<>();
+                    Bukkit.getOnlinePlayers().forEach(p -> names.add(p.getName()));
+                    return PaperEntrypoint.filter(names, arguments[0]);
+                }
+                if (arguments.length == 2) {
+                    List<String> ids = new ArrayList<>();
+                    for (GadgetKind kind : GadgetKind.values()) {
+                        ids.add(kind.id());
+                    }
+                    return PaperEntrypoint.filter(ids, arguments[1]);
+                }
+                if (arguments.length == 3 && GadgetKind.byId(arguments[1]) != null && GadgetKind.byId(arguments[1]).colored()) {
+                    return PaperEntrypoint.filter(GadgetKind.COLORS, arguments[2]);
+                }
+                return List.of();
+            }
+        };
+    }
+}

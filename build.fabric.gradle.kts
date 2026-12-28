@@ -30,7 +30,11 @@ sourceSets {
             rootProject.file("src/versions/$minecraftVersion/fabric/java")
         ))
         java.srcDir(layout.buildDirectory.dir("generated/sources/buildInfo/java"))
-        resources.setSrcDirs(listOf(rootProject.file("src/main/resources")))
+        // Recipes: Minecraft 1.21.1 writes ingredients as {"item": ...}; 1.21.2 and later as plain ids.
+        resources.setSrcDirs(listOf(
+            rootProject.file("src/main/resources"),
+            rootProject.file(if (minecraftVersion == "1.21.1") "src/recipes/legacy" else "src/recipes/modern")
+        ))
     }
 }
 

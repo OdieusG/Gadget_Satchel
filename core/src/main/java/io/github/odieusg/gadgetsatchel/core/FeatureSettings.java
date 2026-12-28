@@ -5,7 +5,11 @@ import java.util.List;
 /** One config section. Each item adds its own section here, so new items don't touch the others. */
 public interface FeatureSettings {
     List<FeatureSettings> ALL = List.of(
-            ResourcePackSettings.DEFINITION
+            ResourcePackSettings.DEFINITION,
+            ParachuteSettings.DEFINITION,
+            OreDetectorSettings.DEFINITION,
+            GrapplingHookSettings.DEFINITION,
+            SleepingBagSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WWW",
+    "LLL"
+  ],
+  "key": {
+    "W": "minecraft:gray_wool",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "minecraft:paper",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "gadgetsatchel": {
+          "recipe": "sleeping_bag_gray"
+        }
+      }
+    }
+  }
+}

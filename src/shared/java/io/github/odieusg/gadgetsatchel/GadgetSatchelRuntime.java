@@ -1,8 +1,13 @@
 package io.github.odieusg.gadgetsatchel;
 
+import io.github.odieusg.gadgetsatchel.bag.SleepingBag;
 import io.github.odieusg.gadgetsatchel.core.ConfigManager;
+import io.github.odieusg.gadgetsatchel.detector.OreDetector;
+import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
 import io.github.odieusg.gadgetsatchel.pack.PackSender;
+import io.github.odieusg.gadgetsatchel.parachute.Parachute;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.HashSet;
@@ -20,6 +25,7 @@ public final class GadgetSatchelRuntime {
 
     public static void init(ConfigManager loadedConfig) {
         config = loadedConfig;
+        Features.register();
     }
 
     public static ConfigManager config() {
@@ -45,12 +51,31 @@ public final class GadgetSatchelRuntime {
             if (!online.contains(id)) {
                 PackSender.send(player, config);
             }
+            Parachute.returnParachutes(player);
+            Parachute.tick(player, config);
+            OreDetector.tick(player, config, ticks);
+            GrapplingHook.tick(player, config);
+            SleepingBag.tick(player);
+        }
+        for (UUID gone : online) {
+            if (!now.contains(gone)) {
+                Parachute.forget(gone);
+                OreDetector.forget(gone, config);
+                GrapplingHook.forget(gone);
+                SleepingBag.forget(gone);
+            }
         }
         online.clear();
         online.addAll(now);
+        if (ticks % 100 == 50) {
+            for (ServerLevel level : server.getAllLevels()) {
+                GrapplingHook.sweep(level);
+            }
+        }
     }
 
     public static void stop() {
+        GrapplingHook.stopAll();
         PackSender.stopServer();
         online.clear();
     }

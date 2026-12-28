@@ -19,6 +19,7 @@ import java.util.Locale;
 public final class PaperEntrypoint extends JavaPlugin implements TabExecutor {
     private ConfigManager config;
     private PaperPack pack;
+    private PaperFeatures features;
     private final List<PaperSubcommand> subcommands = new ArrayList<>();
 
     /** A subcommand an item adds, like /gadgetsatchel parachute auto off. */
@@ -44,6 +45,7 @@ public final class PaperEntrypoint extends JavaPlugin implements TabExecutor {
         pack = new PaperPack(this, config);
         getServer().getPluginManager().registerEvents(pack, this);
         getServer().getScheduler().runTaskTimer(this, pack::ensureServer, 1L, 20L);
+        features = new PaperFeatures(this, config);
 
         PluginCommand command = getCommand(GadgetSatchel.MOD_ID);
         if (command == null) {
@@ -55,6 +57,9 @@ public final class PaperEntrypoint extends JavaPlugin implements TabExecutor {
 
     @Override
     public void onDisable() {
+        if (features != null) {
+            features.stop();
+        }
         if (pack != null) {
             pack.stopServer();
         }

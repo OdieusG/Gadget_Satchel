@@ -1,0 +1,114 @@
+package io.github.odieusg.gadgetsatchel;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import io.github.odieusg.gadgetsatchel.bag.SleepingBag;
+import io.github.odieusg.gadgetsatchel.compat.Compat;
+import io.github.odieusg.gadgetsatchel.core.ConfigManager;
+import io.github.odieusg.gadgetsatchel.core.GrapplingHookSettings;
+import io.github.odieusg.gadgetsatchel.core.OreDetectorSettings;
+import io.github.odieusg.gadgetsatchel.detector.OreDetector;
+import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
+import io.github.odieusg.gadgetsatchel.core.GadgetKind;
+import io.github.odieusg.gadgetsatchel.core.ParachuteSettings;
+import io.github.odieusg.gadgetsatchel.item.GadgetItems;
+import io.github.odieusg.gadgetsatchel.item.Recipes;
+import io.github.odieusg.gadgetsatchel.item.Workstations;
+import io.github.odieusg.gadgetsatchel.parachute.Parachute;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.Collection;
+
+/** Wires each item's commands, recipes and workstation rules. */
+public final class Features {
+    private Features() {
+    }
+
+    public static void register() {
+        // Parachute
+        Workstations.addCraftingRule((result, grid) -> {
+            if (!"parachute".equals(Recipes.marker(result))) {
+                return null;
+            }
+            ParachuteSettings settings = new ParachuteSettings(GadgetSatchelRuntime.config());
+            return settings.enabled() && settings.recipe() ? GadgetItems.create(GadgetKind.PARACHUTE, 0) : ItemStack.EMPTY;
+        });
+        GadgetSatchelCommands.addSubcommands(root -> root.then(Commands.literal("parachute")
+                .then(Commands.literal("auto")
+                        .then(Commands.literal("on").executes(context -> autoOpen(context, true)))
+                        .then(Commands.literal("off").executes(context -> autoOpen(context, false))))));
+
+        // Ore detector
+        Workstations.addCraftingRule((result, grid) -> OreDetector.craft(result, grid, GadgetSatchelRuntime.config()));
+
+        // Grappling hook
+        GrapplingHook.register();
+
+        // Sleeping bag
+        SleepingBag.register();
+
+        // Admin: give any item.
+        GadgetSatchelCommands.addSubcommands(root -> {
+            LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give").requires(Compat.operatorRequirement());
+            var targets = Commands.argument("targets", EntityArgument.players());
+            for (GadgetKind kind : GadgetKind.values()) {
+                var literal = Commands.literal(kind.id()).executes(context -> give(context, kind, 0));
+                if (kind.colored()) {
+                    for (int color = 0; color < GadgetKind.COLORS.size(); color++) {
+                        int chosen = color;
+                        literal.then(Commands.literal(GadgetKind.COLORS.get(color))
+                                .executes(context -> give(context, kind, chosen)));
+                    }
+                }
+                targets.then(literal);
+            }
+            root.then(give.then(targets));
+        });
+    }
+
+    private static int autoOpen(CommandContext<CommandSourceStack> context, boolean on) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        Parachute.setAutoOpen(player, on);
+        context.getSource().sendSuccess(() -> Component.literal("Parachute auto-open is " + (on ? "on" : "off")
+                + " for you." + (on ? "" : " Jump while falling to open it yourself.")), false);
+        return 1;
+    }
+
+    private static int give(CommandContext<CommandSourceStack> context, GadgetKind kind, int color) throws CommandSyntaxException {
+        Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
+        for (ServerPlayer player : players) {
+            ItemStack stack = Items.prepare(GadgetItems.create(kind, color));
+            if (!player.getInventory().add(stack)) {
+                Compat.dropFrom(player, stack);
+            }
+        }
+        String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
+        context.getSource().sendSuccess(() -> Component.literal("Gave " + name + " to " + players.size()
+                + (players.size() == 1 ? " player" : " players")), true);
+        return players.size();
+    }
+
+    /** Fills in per-item details a fresh item needs (battery, durability). Items add theirs here. */
+    public static final class Items {
+        private Items() {
+        }
+
+        public static ItemStack prepare(ItemStack stack) {
+            ConfigManager config = GadgetSatchelRuntime.config();
+            GadgetKind kind = GadgetItems.kind(stack);
+            if (kind == GadgetKind.ORE_DETECTOR) {
+                return OreDetector.prepare(stack, new OreDetectorSettings(config));
+            }
+            if (kind == GadgetKind.GRAPPLING_HOOK) {
+                return GrapplingHook.prepare(stack, new GrapplingHookSettings(config));
+            }
+            return stack;
+        }
+    }
+}
