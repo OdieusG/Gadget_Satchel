@@ -1,0 +1,212 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/paper"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 4810001
+      },
+      "model": "gadgetsatchel:item/parachute"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810010
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_white"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810011
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810012
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_magenta"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810013
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_light_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810014
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_yellow"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810015
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_lime"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810016
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_pink"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810017
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_gray"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810018
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_light_gray"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810019
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_cyan"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810020
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_purple"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810021
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810022
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_brown"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810023
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810024
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_red"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810025
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_black"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810030
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_white"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810031
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_orange"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810032
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_magenta"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810033
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_light_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810034
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_yellow"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810035
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_lime"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810036
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_pink"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810037
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_gray"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810038
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_light_gray"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810039
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_cyan"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810040
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_purple"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810041
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_blue"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810042
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_brown"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810043
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_green"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810044
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_red"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810045
+      },
+      "model": "gadgetsatchel:item/sleeping_bag_placed_black"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810046
+      },
+      "model": "gadgetsatchel:item/vanilla_paper"
+    }
+  ]
+}

@@ -17,3 +17,6 @@ build/
 .vscode/
 out/
 bin/
+
+# Local test servers
+run/

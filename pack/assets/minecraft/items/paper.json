@@ -1,0 +1,251 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "entries": [
+      {
+        "threshold": 4810001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/parachute"
+        }
+      },
+      {
+        "threshold": 4810010,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_white"
+        }
+      },
+      {
+        "threshold": 4810011,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_orange"
+        }
+      },
+      {
+        "threshold": 4810012,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_magenta"
+        }
+      },
+      {
+        "threshold": 4810013,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_light_blue"
+        }
+      },
+      {
+        "threshold": 4810014,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_yellow"
+        }
+      },
+      {
+        "threshold": 4810015,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_lime"
+        }
+      },
+      {
+        "threshold": 4810016,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_pink"
+        }
+      },
+      {
+        "threshold": 4810017,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_gray"
+        }
+      },
+      {
+        "threshold": 4810018,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_light_gray"
+        }
+      },
+      {
+        "threshold": 4810019,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_cyan"
+        }
+      },
+      {
+        "threshold": 4810020,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_purple"
+        }
+      },
+      {
+        "threshold": 4810021,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_blue"
+        }
+      },
+      {
+        "threshold": 4810022,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_brown"
+        }
+      },
+      {
+        "threshold": 4810023,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_green"
+        }
+      },
+      {
+        "threshold": 4810024,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_red"
+        }
+      },
+      {
+        "threshold": 4810025,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_black"
+        }
+      },
+      {
+        "threshold": 4810030,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_white"
+        }
+      },
+      {
+        "threshold": 4810031,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_orange"
+        }
+      },
+      {
+        "threshold": 4810032,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_magenta"
+        }
+      },
+      {
+        "threshold": 4810033,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_light_blue"
+        }
+      },
+      {
+        "threshold": 4810034,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_yellow"
+        }
+      },
+      {
+        "threshold": 4810035,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_lime"
+        }
+      },
+      {
+        "threshold": 4810036,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_pink"
+        }
+      },
+      {
+        "threshold": 4810037,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_gray"
+        }
+      },
+      {
+        "threshold": 4810038,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_light_gray"
+        }
+      },
+      {
+        "threshold": 4810039,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_cyan"
+        }
+      },
+      {
+        "threshold": 4810040,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_purple"
+        }
+      },
+      {
+        "threshold": 4810041,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_blue"
+        }
+      },
+      {
+        "threshold": 4810042,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_brown"
+        }
+      },
+      {
+        "threshold": 4810043,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_green"
+        }
+      },
+      {
+        "threshold": 4810044,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_red"
+        }
+      },
+      {
+        "threshold": 4810045,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/sleeping_bag_placed_black"
+        }
+      },
+      {
+        "threshold": 4810046,
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/paper"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/paper"
+    }
+  }
+}

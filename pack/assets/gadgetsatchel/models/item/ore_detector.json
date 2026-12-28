@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gadgetsatchel:item/ore_detector",
+    "layer1": "gadgetsatchel:item/ore_detector_light"
+  }
+}

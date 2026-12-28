@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/firework_star",
+    "layer1": "minecraft:item/firework_star_overlay"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 4810002
+      },
+      "model": "gadgetsatchel:item/ore_detector"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810003
+      },
+      "model": "gadgetsatchel:item/vanilla_firework_star"
+    }
+  ]
+}

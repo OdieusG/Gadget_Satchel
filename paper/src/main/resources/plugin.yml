@@ -1,0 +1,12 @@
+name: ${plugin_name}
+version: ${mod_version}
+main: io.github.odieusg.gadgetsatchel.paper.PaperEntrypoint
+api-version: '1.21'
+commands:
+  ${mod_id}:
+    description: ${mod_name} commands.
+    usage: /${mod_id} <set|reload|pack>
+permissions:
+  ${mod_id}.admin:
+    default: op
+    description: Change settings and use the operator commands.
