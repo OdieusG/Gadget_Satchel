@@ -27,6 +27,7 @@ import net.minecraft.stats.Stats;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.Interaction;
@@ -247,14 +248,21 @@ public final class Compat {
                 monster -> monster.isPreventingPlayerRest(level, player)).isEmpty();
     }
 
-    /** Sleep without a bed: no spawn point is set. */
+    /**
+     * Sleep without a bed: no spawn point is set. Since 26.3, LivingEntity.startSleeping refuses
+     * anything that isn't a bed block, so the sleeping state is set up here directly.
+     */
     public static void sleepInBag(ServerPlayer player, BlockPos pos, boolean countsAsRest) {
-        var restStat = Stats.CUSTOM.get(Stats.TIME_SINCE_REST);
-        int sinceRest = player.getStats().getValue(restStat);
+        if (player.isPassenger()) {
+            player.stopRiding();
+        }
         player.teleportTo(pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5);
-        player.startSleeping(pos);
-        if (!countsAsRest) {
-            player.getStats().setValue(player, restStat, sinceRest);
+        player.setPose(Pose.SLEEPING);
+        player.setSleepingPos(pos);
+        player.setDeltaMovement(Vec3.ZERO);
+        player.needsSync = true;
+        if (countsAsRest) {
+            player.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
         }
         serverLevel(player).updateSleepingPlayerList();
     }
