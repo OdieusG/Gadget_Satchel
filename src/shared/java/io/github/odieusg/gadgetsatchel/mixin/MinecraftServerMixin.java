@@ -15,6 +15,11 @@ abstract class MinecraftServerMixin {
     @Inject(method = "tickServer", at = @At("TAIL"))
     private void gadgetsatchel$tick(BooleanSupplier hasTimeLeft, CallbackInfo ci) {
         GadgetSatchelRuntime.tick((MinecraftServer) (Object) this);
+        if (GadgetSatchelRuntime.ticks() == 1 && Boolean.getBoolean("gadgetsatchel.audit")) {
+            // Test runs only: apply every mixin now, so a broken one fails at start-up.
+            org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();
+            io.github.odieusg.gadgetsatchel.GadgetSatchelCommon.LOGGER.info("Gadget Satchel mixin audit passed");
+        }
     }
 
     @Inject(method = "stopServer", at = @At("HEAD"))

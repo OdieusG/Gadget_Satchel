@@ -87,9 +87,21 @@ val releaseZips = tasks.register("releaseZips") {
     }
 }
 
+// The item resource pack, for server owners who host it themselves (resource_pack.url).
+val releasePack = tasks.register<Copy>("releasePack") {
+    dependsOn(cleanRelease)
+    dependsOn(":core:packZip")
+    val modId = providers.gradleProperty("mod_id").get()
+    val modVersion = providers.gradleProperty("mod_version").get()
+    from(project(":core").layout.buildDirectory.file("generated/pack/$modId-pack.zip"))
+    rename { "$modId-pack-$modVersion.zip" }
+    into(layout.buildDirectory.dir("release"))
+}
+
 tasks.register("release") {
     group = "build"
-    description = "Builds every Paper, Fabric, NeoForge and Forge jar into build/release, plus download zips."
+    description = "Builds every Paper, Fabric, NeoForge and Forge jar into build/release, plus download zips and the resource pack."
+    dependsOn(releasePack)
     dependsOn(":paper:releaseJar")
     dependsOn(subprojects.filter { it.name.endsWith("-fabric") || it.name.endsWith("-neoforge") || it.name.endsWith("-forge") }.map { "${it.path}:releaseJar" })
     finalizedBy(releaseZips)

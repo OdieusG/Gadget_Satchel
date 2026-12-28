@@ -36,6 +36,8 @@ final class PaperOreDetector {
     private static final class Held {
         int slot;
         long charge;
+        /** The charge saved on the item when we last read or wrote it; a different value means another item. */
+        long stored;
         int light;
         boolean warned;
     }
@@ -153,6 +155,11 @@ final class PaperOreDetector {
             held.remove(id);
             current = null;
         }
+        if (current != null && stack != null && PaperItems.getLong(stack, CHARGE, -1) != current.stored) {
+            // A different detector now sits in the same slot (swapped, recharged or replaced): start over.
+            held.remove(id);
+            current = null;
+        }
         if (stack == null) {
             return;
         }
@@ -161,6 +168,7 @@ final class PaperOreDetector {
             current = new Held();
             current.slot = slot;
             current.charge = charge(stack, settings);
+            current.stored = PaperItems.getLong(stack, CHARGE, -1);
             current.light = PaperItems.getInt(stack, LIGHT, settings.offColor());
             held.put(id, current);
         }
@@ -169,8 +177,9 @@ final class PaperOreDetector {
         }
         boolean changed = false;
         int shown = stack.getItemMeta() instanceof Damageable d ? d.getDamage() : -1;
-        if (Battery.damage(current.charge, capacity) != shown) {
+        if (Battery.damage(current.charge, capacity) != shown || current.stored < 0) {
             write(stack, current.charge, capacity);
+            current.stored = current.charge;
             changed = true;
         }
         int color = current.light;
@@ -222,7 +231,7 @@ final class PaperOreDetector {
 
     private void flush(Player player, Held current, OreDetectorSettings settings) {
         ItemStack stack = player.getInventory().getItem(current.slot);
-        if (PaperItems.is(stack, GadgetKind.ORE_DETECTOR)) {
+        if (PaperItems.is(stack, GadgetKind.ORE_DETECTOR) && PaperItems.getLong(stack, CHARGE, -1) == current.stored) {
             write(stack, current.charge, Battery.capacity(settings.batterySeconds()));
             setLight(stack, settings.offColor());
             player.getInventory().setItem(current.slot, stack);

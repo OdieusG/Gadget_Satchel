@@ -36,6 +36,8 @@ final class PaperParachute implements Listener {
     private final ConfigManager config;
     private final Set<UUID> open = new HashSet<>();
     private final Map<UUID, Boolean> keyWasDown = new HashMap<>();
+    /** Where each falling player was last tick, to measure how fast they really fall. */
+    private final Map<UUID, double[]> lastPosition = new HashMap<>();
 
     PaperParachute(ConfigManager config) {
         this.config = config;
@@ -132,6 +134,7 @@ final class PaperParachute implements Listener {
         boolean isOpen = open.contains(id);
         if (!settings.enabled() || uses <= 0 || player.getGameMode() == org.bukkit.GameMode.SPECTATOR || player.isDead()) {
             open.remove(id);
+            lastPosition.remove(id);
             return;
         }
         boolean flying = player.isFlying() || player.isGliding() || player.isInsideVehicle() || player.isClimbing()
@@ -163,16 +166,48 @@ final class PaperParachute implements Listener {
                 }
             }
         }
+        if (!open.contains(id)) {
+            lastPosition.remove(id);
+        }
     }
 
     private void floating(Player player, ParachuteSettings settings) {
         player.setFallDistance(0);
         player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_FALLING, 10, 0, false, false, false));
+        Vector motion = player.getVelocity();
+        double vx = motion.getX();
+        double vy = motion.getY();
+        double vz = motion.getZ();
+        boolean push = false;
+        org.bukkit.Location at = player.getLocation();
+        double[] here = {at.getX(), at.getY(), at.getZ()};
+        double[] last = lastPosition.put(player.getUniqueId(), here);
         double steer = settings.steeringSpeed();
         if (steer > 0 && PaperInput.forward(player)) {
-            Vector motion = player.getVelocity();
-            double[] next = ParachuteRules.steer(motion.getX(), motion.getZ(), player.getLocation().getYaw(), steer);
-            player.setVelocity(new Vector(next[0], motion.getY(), next[1]));
+            double[] next = ParachuteRules.steer(motion.getX(), motion.getZ(), at.getYaw(), steer);
+            vx = next[0];
+            vz = next[1];
+            push = true;
+        }
+        if (last != null && here[1] - last[1] < -0.02) {
+            // A slow, steady descent can look like hovering to the server's "floating too long" check;
+            // the player really is coming down, so clear that counter.
+            PaperFloating.reset(player);
+        }
+        if (last != null) {
+            // The player's own client moves them, so measure the real fall from their position.
+            double braked = ParachuteRules.brake(here[1] - last[1], settings.fallSpeed());
+            if (!Double.isNaN(braked)) {
+                if (!push) {
+                    vx = here[0] - last[0];
+                    vz = here[2] - last[2];
+                }
+                vy = braked;
+                push = true;
+            }
+        }
+        if (push) {
+            player.setVelocity(new Vector(vx, vy, vz));
         }
     }
 
@@ -210,6 +245,7 @@ final class PaperParachute implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         open.remove(event.getPlayer().getUniqueId());
         keyWasDown.remove(event.getPlayer().getUniqueId());
+        lastPosition.remove(event.getPlayer().getUniqueId());
     }
 
     PaperEntrypoint.PaperSubcommand command() {
@@ -223,7 +259,10 @@ final class PaperParachute implements Listener {
             }
 
             public void run(org.bukkit.command.CommandSender sender, String[] arguments) {
-                if (!(sender instanceof Player player)) {
+                // "/execute as <player> run ..." arrives as a proxied sender; use the player it stands for.
+                org.bukkit.command.CommandSender who = sender instanceof org.bukkit.command.ProxiedCommandSender proxied
+                        ? proxied.getCallee() : sender;
+                if (!(who instanceof Player player)) {
                     sender.sendMessage(Component.text("Only players have parachutes."));
                     return;
                 }

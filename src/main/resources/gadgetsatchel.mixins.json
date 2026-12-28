@@ -11,6 +11,7 @@
     "ItemCombinerMenuAccessor",
     "LivingEntityMixin",
     "MinecraftServerMixin",
+    "ServerGamePacketListenerImplAccessor",
     "ServerHandshakePacketListenerImplMixin",
     "ServerPlayerGameModeMixin"
   ],

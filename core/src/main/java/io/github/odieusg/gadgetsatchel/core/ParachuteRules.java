@@ -57,4 +57,15 @@ public final class ParachuteRules {
         double tz = Math.cos(yaw) * steer;
         return new double[] {vx + (tx - vx) * 0.25, vz + (tz - vz) * 0.25};
     }
+
+    /** How far past the fall speed the player may drift before the server pulls them back (the client keeps adding gravity). */
+    public static final double FALL_SPEED_SLACK = 0.02;
+
+    /**
+     * Holds an open parachute to the fall speed. {@code dy} is how far the player moved down since the
+     * last tick (negative when falling). Returns the vertical speed to set, or NaN to leave it alone.
+     */
+    public static double brake(double dy, double fallSpeed) {
+        return dy < -(fallSpeed + FALL_SPEED_SLACK) ? -fallSpeed : Double.NaN;
+    }
 }

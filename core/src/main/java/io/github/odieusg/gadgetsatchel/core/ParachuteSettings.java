@@ -12,6 +12,8 @@ public record ParachuteSettings(ConfigManager config) {
             .bool("auto_open_default", true, "Whether auto-open starts on for players who never changed it.")
             .bool("manual_open", true,
                     "Let players open it early: jump while falling (sneak on Minecraft 1.21.1, which doesn't tell the server about mid-air jumps).")
+            .decimal("fall_speed", 0.1, 0.02, 1.0,
+                    "Fastest you fall (blocks per tick) under an open parachute. 0.1 is 2 blocks a second; 1.0 is about as fast as plain slow falling allows.")
             .decimal("steering_speed", 0.25, 0.0, 2.0,
                     "Sideways speed (blocks per tick) while holding forward under an open parachute. 0 turns steering off.")
             .integer("anvil_cost", 1, 1, 39, "Levels it costs to fit a parachute to a chestplate in an anvil.")
@@ -40,6 +42,10 @@ public record ParachuteSettings(ConfigManager config) {
 
     public boolean manualOpen() {
         return config.bool(SECTION + ".manual_open");
+    }
+
+    public double fallSpeed() {
+        return config.decimal(SECTION + ".fall_speed");
     }
 
     public double steeringSpeed() {

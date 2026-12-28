@@ -41,15 +41,30 @@ public final class HookPhysics {
         return new double[] {hx, -speed, hz};
     }
 
-    /** True once the player has reached the anchor (or is standing on the ground below it while lowering). */
-    public static boolean arrived(double[] player, double[] anchor, Mode mode, boolean onGround) {
+    /**
+     * True once the player has reached the anchor. While lowering that's standing on the ground
+     * near the anchor's height, or stuck on the ground for a second (a ledge in the way).
+     */
+    public static boolean arrived(double[] player, double[] anchor, Mode mode, boolean onGround, int ticks) {
         if (mode == Mode.LOWER) {
-            return onGround;
+            return onGround && (player[1] - anchor[1] < 2.5 || ticks > 20);
         }
+        // Measured from the middle of the body, so hanging under a ceiling counts as there.
         double dx = anchor[0] - player[0];
-        double dy = anchor[1] - player[1];
+        double dy = anchor[1] - (player[1] + 0.9);
         double dz = anchor[2] - player[2];
         return dx * dx + dy * dy + dz * dz < 1.6 * 1.6;
+    }
+
+    /** True when the rope has been pulling for a while but the player isn't moving (something's in the way). */
+    public static boolean stuck(double[] player, double[] before, int ticks) {
+        if (ticks < 10 || before == null) {
+            return false;
+        }
+        double dx = player[0] - before[0];
+        double dy = player[1] - before[1];
+        double dz = player[2] - before[2];
+        return dx * dx + dy * dy + dz * dz < 0.02 * 0.02;
     }
 
     /** Velocity given to a hooked mob, toward the thrower. */

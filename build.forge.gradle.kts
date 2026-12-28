@@ -90,6 +90,10 @@ val generatePackMeta = tasks.register("generatePackMeta") {
     }
 }
 sourceSets.main.get().resources.srcDir(generatedPackDirectory)
+
+// Forge's dev server finds the mod by its mods.toml and expects the classes next to it, so the
+// resources are written into the classes folder. The built jar is the same either way.
+sourceSets.main.get().output.setResourcesDir(sourceSets.main.get().java.destinationDirectory)
 tasks.processResources { dependsOn(generatePackMeta) }
 
 minecraft {
@@ -100,7 +104,8 @@ minecraft {
     runs {
         register("server") {
             workingDir.set(rootProject.layout.projectDirectory.dir("run/forge/$minecraftVersion"))
-            args("--nogui")
+            // The built jar names its mixins in its manifest; the dev server needs them named here.
+            args("--nogui", "--mixin.config", "$modId.mixins.json")
         }
     }
 }

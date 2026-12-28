@@ -7,6 +7,7 @@ import io.github.odieusg.gadgetsatchel.core.GadgetSatchel;
 import io.github.odieusg.gadgetsatchel.core.ParachuteRules;
 import io.github.odieusg.gadgetsatchel.core.ParachuteSettings;
 import io.github.odieusg.gadgetsatchel.item.GadgetItems;
+import io.github.odieusg.gadgetsatchel.mixin.ServerGamePacketListenerImplAccessor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -38,6 +39,8 @@ public final class Parachute {
 
     private static final Set<UUID> open = new HashSet<>();
     private static final Map<UUID, Boolean> keyWasDown = new HashMap<>();
+    /** Where each falling player was last tick, to measure how fast they really fall. */
+    private static final Map<UUID, double[]> lastPosition = new HashMap<>();
 
     private Parachute() {
     }
@@ -154,6 +157,7 @@ public final class Parachute {
             if (isOpen) {
                 open.remove(id);
             }
+            lastPosition.remove(id);
             return;
         }
         boolean flying = player.getAbilities().flying || player.isFallFlying() || player.isPassenger()
@@ -184,16 +188,47 @@ public final class Parachute {
                 }
             }
         }
+        if (!open.contains(id)) {
+            lastPosition.remove(id);
+        }
     }
 
     private static void floating(ServerPlayer player, ParachuteSettings settings) {
         player.fallDistance = 0;
         player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 10, 0, false, false, false));
+        Vec3 motion = player.getDeltaMovement();
+        double vx = motion.x;
+        double vy = motion.y;
+        double vz = motion.z;
+        boolean push = false;
+        double[] here = {player.getX(), player.getY(), player.getZ()};
+        double[] last = lastPosition.put(player.getUUID(), here);
         double steer = settings.steeringSpeed();
         if (steer > 0 && Compat.forwardKeyDown(player)) {
-            Vec3 motion = player.getDeltaMovement();
             double[] next = ParachuteRules.steer(motion.x, motion.z, player.getYRot(), steer);
-            Compat.setVelocity(player, next[0], motion.y, next[1]);
+            vx = next[0];
+            vz = next[1];
+            push = true;
+        }
+        if (last != null && here[1] - last[1] < -0.02) {
+            // A slow, steady descent can look like hovering to the server's "floating too long" check
+            // (Forge kicks for it); the player really is coming down, so clear that counter.
+            ((ServerGamePacketListenerImplAccessor) player.connection).gadgetsatchel$setAboveGroundTickCount(0);
+        }
+        if (last != null) {
+            // The player's own client moves them, so measure the real fall from their position.
+            double braked = ParachuteRules.brake(here[1] - last[1], settings.fallSpeed());
+            if (!Double.isNaN(braked)) {
+                if (!push) {
+                    vx = here[0] - last[0];
+                    vz = here[2] - last[2];
+                }
+                vy = braked;
+                push = true;
+            }
+        }
+        if (push) {
+            Compat.setVelocity(player, vx, vy, vz);
         }
     }
 
@@ -223,6 +258,7 @@ public final class Parachute {
 
     public static void forget(UUID player) {
         open.remove(player);
+        lastPosition.remove(player);
         keyWasDown.remove(player);
     }
 }

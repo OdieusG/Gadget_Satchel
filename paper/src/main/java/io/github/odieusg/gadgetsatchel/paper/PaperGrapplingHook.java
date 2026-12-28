@@ -53,6 +53,7 @@ final class PaperGrapplingHook implements Listener {
         Vector anchor;
         HookPhysics.Mode mode;
         int pullTicks;
+        double[] lastPosition;
     }
 
     PaperGrapplingHook(ConfigManager config) {
@@ -177,6 +178,7 @@ final class PaperGrapplingHook implements Listener {
                 graceUntil.remove(id);
             } else {
                 player.setFallDistance(0);
+                PaperFloating.reset(player);
             }
         }
         Flight flight = flights.get(id);
@@ -258,13 +260,17 @@ final class PaperGrapplingHook implements Listener {
         double[] anchor = {flight.anchor.getX(), flight.anchor.getY(), flight.anchor.getZ()};
         flight.pullTicks++;
         player.setFallDistance(0);
+        PaperFloating.reset(player);
         @SuppressWarnings("deprecation")
         boolean onGround = player.isOnGround();
         if (player.isSneaking() && flight.pullTicks > 4) {
             release(player.getUniqueId(), flight, true);
             return;
         }
-        if (HookPhysics.arrived(feet, anchor, flight.mode, onGround) || flight.pullTicks > MAX_PULL_TICKS
+        boolean stuck = HookPhysics.stuck(feet, flight.lastPosition, flight.pullTicks);
+        flight.lastPosition = feet;
+        if (HookPhysics.arrived(feet, anchor, flight.mode, onGround, flight.pullTicks) || stuck
+                || flight.pullTicks > MAX_PULL_TICKS
                 || location.toVector().distanceSquared(flight.anchor) > Math.pow(settings.range() + 8, 2)) {
             if (flight.mode == HookPhysics.Mode.PULL && flight.anchor.getY() > location.getY() - 0.5) {
                 Vector m = player.getVelocity();

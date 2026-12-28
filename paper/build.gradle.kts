@@ -49,7 +49,7 @@ tasks.named<Jar>("jar") {
 }
 
 // Test servers, one per Minecraft version the plugin is checked on: runPaper1211, runPaper2641, ...
-val paperTestVersions = listOf("1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3", "26.4.1")
+val paperTestVersions = listOf("1.21.1", "1.21.4", "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3", "26.4.1")
 
 // One Paper jar covers every tested version: gadgetsatchel-paper-0.1.0+1.21.1-26.4.1.jar.
 tasks.named<Jar>("jar") {

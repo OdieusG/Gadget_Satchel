@@ -10,6 +10,7 @@ import io.github.odieusg.gadgetsatchel.core.HookPhysics;
 import io.github.odieusg.gadgetsatchel.item.GadgetItems;
 import io.github.odieusg.gadgetsatchel.item.Recipes;
 import io.github.odieusg.gadgetsatchel.item.Workstations;
+import io.github.odieusg.gadgetsatchel.mixin.ServerGamePacketListenerImplAccessor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -59,6 +60,7 @@ public final class GrapplingHook {
         Vec3 anchor;
         HookPhysics.Mode mode;
         int pullTicks;
+        double[] lastPosition;
     }
 
     private GrapplingHook() {
@@ -167,6 +169,7 @@ public final class GrapplingHook {
                 graceUntil.remove(id);
             } else {
                 player.fallDistance = 0;
+                ((ServerGamePacketListenerImplAccessor) player.connection).gadgetsatchel$setAboveGroundTickCount(0);
             }
         }
         Flight flight = flights.get(id);
@@ -267,11 +270,16 @@ public final class GrapplingHook {
         double[] anchor = {flight.anchor.x, flight.anchor.y, flight.anchor.z};
         flight.pullTicks++;
         player.fallDistance = 0;
+        // The rope carries the player, so the server's "floating too long" check must not kick them.
+        ((ServerGamePacketListenerImplAccessor) player.connection).gadgetsatchel$setAboveGroundTickCount(0);
         if (player.isShiftKeyDown() && flight.pullTicks > 4) {
             release(player.getUUID(), flight, true);
             return;
         }
-        if (HookPhysics.arrived(feet, anchor, flight.mode, player.onGround()) || flight.pullTicks > MAX_PULL_TICKS
+        boolean stuck = HookPhysics.stuck(feet, flight.lastPosition, flight.pullTicks);
+        flight.lastPosition = feet;
+        if (HookPhysics.arrived(feet, anchor, flight.mode, player.onGround(), flight.pullTicks) || stuck
+                || flight.pullTicks > MAX_PULL_TICKS
                 || player.distanceToSqr(flight.anchor) > Math.pow(settings.range() + 8, 2)) {
             if (flight.mode == HookPhysics.Mode.PULL && flight.anchor.y > player.getY() - 0.5) {
                 // A little hop at the end so you can step up onto the ledge.

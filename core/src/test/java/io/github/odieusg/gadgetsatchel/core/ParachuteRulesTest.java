@@ -67,4 +67,13 @@ class ParachuteRulesTest {
         assertEquals("Parachute: 1 use left", ParachuteSettings.usesLine(1));
         assertEquals("Parachute: 5 uses left", ParachuteSettings.usesLine(5));
     }
+
+    @Test
+    void brakeHoldsTheFallSpeed() {
+        // Falling 0.5 blocks a tick with a 0.1 limit: slowed to 0.1.
+        assertEquals(-0.1, ParachuteRules.brake(-0.5, 0.1), 1e-9);
+        // Within the slack, or going up: left alone.
+        assertTrue(Double.isNaN(ParachuteRules.brake(-0.11, 0.1)));
+        assertTrue(Double.isNaN(ParachuteRules.brake(0.2, 0.1)));
+    }
 }
