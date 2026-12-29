@@ -79,6 +79,22 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.1.0.zip` and
 - **Use:** right-click the top of a block to lay it out (it takes two blocks, like a bed), right-click it again to sleep, hit it to pick it up. It skips the night like a bed but never sets your spawn point, and in the Nether and the End it's safe (you just can't sleep there).
 - On Paper, which can't put a player to sleep without a bed block, the player lies on the bag and the plugin skips the night itself once enough players are asleep (the `playersSleepingPercentage` game rule). Sneak to get up.
 
+## Recipes
+
+Every player finds these in the vanilla recipe book from the moment they join; nothing has to be unlocked first. A recipe an operator turns off (the item's `enabled` or `recipe` setting) is taken out of the book again. On Minecraft 1.21.1 and 1.21.5 and later the book shows each item with its own name and picture; with the Fabric, NeoForge and Forge jars for 1.21.2 to 1.21.4 it shows the name on the plain base item (Paper always shows the picture).
+
+| Item | Recipe (crafting table) | In the book |
+|---|---|---|
+| Parachute | `MSM / SLS / MSM` (M phantom membrane, S string, L leather) | Yes |
+| Ore detector (placeholder) | ` T / ICI / IRI` (T redstone torch, I iron ingot, C compass, R redstone) | Yes |
+| Grappling hook | `  I / STI / LSI` (I iron ingot, S string, T tripwire hook, L lead) | Yes |
+| Sleeping bag (16 colours) | `WWW / LLL` (W wool of one colour, L leather) | Yes, one per colour |
+| Ore detector recharge | the detector with 1 to 8 redstone dust (25% each), or with a redstone block (full), in any shape | No, since any firework star fits it |
+| Parachute on a chestplate | any chestplate and a parachute in an anvil (1 level) | No (anvil) |
+| Grappling hook repair | the hook and iron ingots in an anvil (16 throws per ingot) | No (anvil) |
+
+Each pattern lists the rows of the crafting grid from top to bottom; a space is an empty slot.
+
 ## The resource pack
 
 The mod hands players its resource pack when they join, from a small web server built into the mod on port **25600** (TCP). For players outside your network, open that port in your firewall or router. The link uses the same address the player typed to join; set `resource_pack.public_host` if that doesn't work for your setup. To host the pack yourself instead, upload the pack zip (attached to each release, or see `/gadgetsatchel pack`) and set `resource_pack.url`. Set `resource_pack.required = true` to kick players who decline it. Without the pack the items still work, they just look like the vanilla items they're based on.
