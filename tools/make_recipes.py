@@ -65,7 +65,6 @@ RECIPES = {
     "parachute": shaped(["MSM", "SLS", "MSM"],
                         {"M": "minecraft:phantom_membrane", "S": "minecraft:string", "L": "minecraft:leather"},
                         "minecraft:paper", "parachute", "Parachute", MODEL_BASE + 1),
-    # Placeholder recipe until G picks one (admins can turn it off or replace it with a data pack).
     "ore_detector": shaped([" T ", "ICI", "IRI"],
                            {"T": "minecraft:redstone_torch", "I": "minecraft:iron_ingot",
                             "C": "minecraft:compass", "R": "minecraft:redstone"},

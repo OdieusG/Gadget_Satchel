@@ -64,7 +64,7 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.1.0.zip` and
 - Operators can let a grindstone take the parachute off and give the parachute item back (`parachute.grindstone_removal`, off by default).
 
 ### Ore detector
-- **Craft (placeholder recipe):** redstone torch on top, iron ingot, compass, iron ingot in the middle, iron ingot, redstone, iron ingot at the bottom. Operators can turn it off (`ore_detector.recipe = false`) or replace it with a data pack recipe named `gadgetsatchel:ore_detector`.
+- **Craft:** a redstone torch on top, iron ingot, compass, iron ingot in the middle, iron ingot, redstone dust, iron ingot at the bottom (` T / ICI / IRI`). Operators can turn the recipe off (`ore_detector.recipe = false`); on Fabric, NeoForge and Forge a data pack recipe named `gadgetsatchel:ore_detector` replaces it.
 - **Use:** hold it. A beam 3 blocks wide and 3 tall looks ahead (24 blocks by default) and the light on the remote takes the colour of the most valuable ore in it: ancient debris, then diamond, emerald, gold, lapis, redstone, iron, copper, quartz, coal. Ores don't glow, there are no outlines and no distance readout.
 - **Battery:** drains while held (about 10 minutes from full) and shows as the item's bar. Craft the detector with redstone dust to add 25% per dust, or with a redstone block to fill it.
 - Operators can change the order, colours and list of ores (`ore_detector.ores`), the range and the battery.
@@ -86,7 +86,7 @@ Every player finds these in the vanilla recipe book from the moment they join; n
 | Item | Recipe (crafting table) | In the book |
 |---|---|---|
 | Parachute | `MSM / SLS / MSM` (M phantom membrane, S string, L leather) | Yes |
-| Ore detector (placeholder) | ` T / ICI / IRI` (T redstone torch, I iron ingot, C compass, R redstone) | Yes |
+| Ore detector | ` T / ICI / IRI` (T redstone torch, I iron ingot, C compass, R redstone dust) | Yes |
 | Grappling hook | `  I / STI / LSI` (I iron ingot, S string, T tripwire hook, L lead) | Yes |
 | Sleeping bag (16 colours) | `WWW / LLL` (W wool of one colour, L leather) | Yes, one per colour |
 | Ore detector recharge | the detector with 1 to 8 redstone dust (25% each), or with a redstone block (full), in any shape | No, since any firework star fits it |

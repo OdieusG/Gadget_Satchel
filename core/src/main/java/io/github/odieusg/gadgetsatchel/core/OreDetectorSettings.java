@@ -31,7 +31,7 @@ public record OreDetectorSettings(ConfigManager config) {
     public static final FeatureSettings DEFINITION = builder -> builder.section(SECTION)
             .bool("enabled", true, "Turn the ore detector on or off.")
             .bool("recipe", true,
-                    "Allow crafting the detector. Placeholder recipe: redstone torch on top, iron-compass-iron in the middle, iron-redstone-iron at the bottom. A datapack recipe named gadgetsatchel:ore_detector replaces it.")
+                    "Allow crafting the detector: redstone torch on top, iron-compass-iron in the middle, iron-redstone-iron at the bottom. On Fabric, NeoForge and Forge a data pack recipe named gadgetsatchel:ore_detector replaces it.")
             .integer("range", 24, 1, 128, "How far ahead (in blocks) the 3 by 3 beam looks.")
             .integer("battery_seconds", 600, 10, 86400, "Seconds of holding a full detector before the battery is empty.")
             .integer("redstone_charge_percent", 25, 1, 100,
