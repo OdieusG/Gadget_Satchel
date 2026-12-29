@@ -39,12 +39,30 @@ final class PaperParachute implements Listener {
     /** Where each falling player was last tick, to measure how fast they really fall. */
     private final Map<UUID, double[]> lastPosition = new HashMap<>();
 
+    private PaperJetpack jetpack;
+
     PaperParachute(ConfigManager config) {
         this.config = config;
     }
 
+    void setJetpack(PaperJetpack jetpack) {
+        this.jetpack = jetpack;
+    }
+
+    /** Opens the parachute now (the jetpack ran dry in mid-air). True when it opened. */
+    boolean forceOpen(Player player) {
+        int uses = uses(player.getInventory().getChestplate());
+        if (!new ParachuteSettings(config).enabled() || uses <= 0 || !open.add(player.getUniqueId())) {
+            return false;
+        }
+        player.setFallDistance(0);
+        player.getWorld().playSound(player.getLocation(), Sound.BLOCK_WOOL_PLACE, 1.0f, 0.7f);
+        player.sendActionBar(Component.text("Out of fuel: parachute open (" + uses + (uses == 1 ? " use" : " uses") + " left)"));
+        return true;
+    }
+
     static boolean isChestplate(ItemStack stack) {
-        return stack != null && !PaperItems.ours(stack) && stack.getType().name().endsWith("_CHESTPLATE");
+        return PaperChestplates.isChestplate(stack);
     }
 
     static int uses(ItemStack stack) {
@@ -56,8 +74,7 @@ final class PaperParachute implements Listener {
         result.setAmount(1);
         PaperItems.edit(result, meta -> {
             meta.getPersistentDataContainer().set(USES, PersistentDataType.INTEGER, uses);
-            meta.itemName(Component.translatable(chestplate.getType().translationKey())
-                    .append(Component.text(ParachuteSettings.NAME_SUFFIX)));
+            PaperChestplates.rename(meta, chestplate.getType());
             PaperItems.setLoreLine(meta, ParachuteSettings.USES_LINE_PREFIX, PaperItems.line(ParachuteSettings.usesLine(uses)));
         });
         return result;
@@ -71,7 +88,7 @@ final class PaperParachute implements Listener {
             } else {
                 meta.getPersistentDataContainer().remove(USES);
                 PaperItems.setLoreLine(meta, ParachuteSettings.USES_LINE_PREFIX, null);
-                meta.itemName(null);
+                PaperChestplates.rename(meta, stack.getType());
             }
         });
     }
@@ -91,22 +108,6 @@ final class PaperParachute implements Listener {
         return fit(left, settings.uses());
     }
 
-    ItemStack grindstone(ItemStack top, ItemStack bottom) {
-        if (!new ParachuteSettings(config).grindstoneRemoval()) {
-            return null;
-        }
-        boolean topEmpty = top == null || top.getType().isAir();
-        boolean bottomEmpty = bottom == null || bottom.getType().isAir();
-        ItemStack only = topEmpty == bottomEmpty ? null : topEmpty ? bottom : top;
-        if (only == null || uses(only) <= 0) {
-            return null;
-        }
-        ItemStack plain = only.clone();
-        setUses(plain, 0);
-        PaperItems.edit(plain, meta -> meta.getPersistentDataContainer().set(RETURN, PersistentDataType.BYTE, (byte) 1));
-        return plain;
-    }
-
     boolean autoOpen(Player player, ParachuteSettings settings) {
         if (player.getScoreboardTags().contains(TAG_AUTO_OFF)) {
             return false;
@@ -123,7 +124,7 @@ final class PaperParachute implements Listener {
     }
 
     void tick(Player player) {
-        returnParachutes(player);
+        PaperChestplates.returnGadgets(player);
         ParachuteSettings settings = new ParachuteSettings(config);
         UUID id = player.getUniqueId();
         boolean keyDown = PaperInput.jump(player);
@@ -138,7 +139,7 @@ final class PaperParachute implements Listener {
             return;
         }
         boolean flying = player.isFlying() || player.isGliding() || player.isInsideVehicle() || player.isClimbing()
-                || player.isSleeping();
+                || player.isSleeping() || (jetpack != null && jetpack.isFlying(player));
         @SuppressWarnings("deprecation")
         boolean onGround = player.isOnGround();
         ParachuteRules.Situation now = new ParachuteRules.Situation(!onGround, player.isInWater() || player.isInLava(),
@@ -209,36 +210,6 @@ final class PaperParachute implements Listener {
         if (push) {
             player.setVelocity(new Vector(vx, vy, vz));
         }
-    }
-
-    private void returnParachutes(Player player) {
-        int found = clearMarker(player, player.getItemOnCursor(), true);
-        ItemStack[] contents = player.getInventory().getStorageContents();
-        for (int slot = 0; slot < contents.length; slot++) {
-            if (contents[slot] != null && contents[slot].hasItemMeta()
-                    && contents[slot].getItemMeta().getPersistentDataContainer().has(RETURN, PersistentDataType.BYTE)) {
-                ItemStack copy = contents[slot].clone();
-                PaperItems.edit(copy, meta -> meta.getPersistentDataContainer().remove(RETURN));
-                player.getInventory().setItem(slot, copy);
-                found++;
-            }
-        }
-        for (int i = 0; i < found; i++) {
-            for (ItemStack left : player.getInventory().addItem(PaperItems.create(GadgetKind.PARACHUTE, 0)).values()) {
-                player.getWorld().dropItem(player.getLocation(), left);
-            }
-        }
-    }
-
-    private int clearMarker(Player player, ItemStack cursor, boolean isCursor) {
-        if (cursor == null || !cursor.hasItemMeta()
-                || !cursor.getItemMeta().getPersistentDataContainer().has(RETURN, PersistentDataType.BYTE)) {
-            return 0;
-        }
-        ItemStack copy = cursor.clone();
-        PaperItems.edit(copy, meta -> meta.getPersistentDataContainer().remove(RETURN));
-        player.setItemOnCursor(copy);
-        return 1;
     }
 
     @EventHandler

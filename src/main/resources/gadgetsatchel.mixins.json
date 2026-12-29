@@ -13,7 +13,9 @@
     "MinecraftServerMixin",
     "ServerGamePacketListenerImplAccessor",
     "ServerHandshakePacketListenerImplMixin",
-    "ServerPlayerGameModeMixin"
+    "ServerPlayerGameModeMixin",
+    "SmallFireballMixin",
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -38,6 +38,7 @@ public final class PaperEntrypoint extends JavaPlugin implements TabExecutor {
     public void onEnable() {
         getLogger().info(GadgetSatchel.loadMessage("Paper", getServer().getMinecraftVersion()));
         config = new ConfigManager(getDataFolder().toPath().resolve("config.toml"));
+        PaperItems.config = config;
         String configError = config.loadOrCreate();
         if (configError != null) {
             getLogger().severe(GadgetSatchel.MOD_NAME + " config could not be loaded, using defaults until it is fixed and reloaded: " + configError);

@@ -1,13 +1,17 @@
 package io.github.odieusg.gadgetsatchel.item;
 
+import io.github.odieusg.gadgetsatchel.GadgetSatchelRuntime;
 import io.github.odieusg.gadgetsatchel.compat.Compat;
+import io.github.odieusg.gadgetsatchel.core.ConfigManager;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.GadgetSatchel;
+import io.github.odieusg.gadgetsatchel.core.StackingSettings;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
@@ -62,6 +66,22 @@ public final class GadgetItems {
         });
     }
 
+    /** Removes {@code keys} from our data, and our data altogether when nothing else is left. */
+    public static void remove(ItemStack stack, String... keys) {
+        CompoundTag ours = data(stack);
+        if (ours == null) {
+            return;
+        }
+        for (String key : keys) {
+            ours.remove(key);
+        }
+        if (ours.isEmpty()) {
+            clear(stack);
+        } else {
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, root -> root.put(KEY, ours));
+        }
+    }
+
     /** Removes our data from the stack (and the custom data component if nothing else is left). */
     public static void clear(ItemStack stack) {
         CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
@@ -89,8 +109,46 @@ public final class GadgetItems {
         Compat.setModel(stack, kind.model(color));
         String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
         stack.set(DataComponents.ITEM_NAME, Component.literal(name));
-        stack.set(DataComponents.MAX_STACK_SIZE, 1);
+        // A new item stacks with others just like it; it splits off once it's used (see useOne).
+        // An item can't stack and wear out at once, so a damageable base item loses its durability here.
+        if (stack.get(DataComponents.MAX_DAMAGE) != null) {
+            stack.remove(DataComponents.DAMAGE);
+            stack.remove(DataComponents.MAX_DAMAGE);
+        }
+        stack.set(DataComponents.MAX_STACK_SIZE, freshStackSize());
         return stack;
+    }
+
+    /** How many new, unused items share a slot. */
+    public static int freshStackSize() {
+        ConfigManager config = GadgetSatchelRuntime.config();
+        return config == null ? 16 : new StackingSettings(config).stackSize();
+    }
+
+    /**
+     * Call just before {@code stack} (in the player's hand) changes because it's being used. It
+     * becomes one item that no longer stacks, and the rest of its stack moves to the inventory (or
+     * drops at the player's feet when there's no room), so nothing is lost or copied.
+     */
+    public static void useOne(ServerPlayer player, ItemStack stack) {
+        int others = stack.getCount() - 1;
+        ItemStack rest = others > 0 ? stack.copy() : ItemStack.EMPTY;
+        if (others > 0) {
+            rest.setCount(others);
+            stack.setCount(1);
+        }
+        stack.set(DataComponents.MAX_STACK_SIZE, 1);
+        if (!rest.isEmpty()) {
+            player.getInventory().add(rest);
+            if (!rest.isEmpty()) {
+                Compat.dropFrom(player, rest);
+            }
+        }
+    }
+
+    /** Lets a used item stack again once it's as good as new (an emptied unit). */
+    public static void makeFresh(ItemStack stack) {
+        stack.set(DataComponents.MAX_STACK_SIZE, freshStackSize());
     }
 
     public static int color(ItemStack stack) {

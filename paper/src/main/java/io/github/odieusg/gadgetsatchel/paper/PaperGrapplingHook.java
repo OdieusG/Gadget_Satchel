@@ -60,13 +60,18 @@ final class PaperGrapplingHook implements Listener {
         this.config = config;
     }
 
+    /** A new hook: PaperItems.create already leaves it unworn and stackable. */
     static ItemStack prepare(ItemStack stack, GrapplingHookSettings settings) {
+        return stack;
+    }
+
+    /** A hook that has been thrown: its own item with a durability bar. */
+    private static void wear(ItemStack stack, GrapplingHookSettings settings) {
         PaperItems.edit(stack, meta -> {
             if (meta instanceof Damageable damageable) {
                 damageable.setMaxDamage(settings.durability());
             }
         });
-        return stack;
     }
 
     ItemStack craft(String recipe, ItemStack[] matrix) {
@@ -89,8 +94,13 @@ final class PaperGrapplingHook implements Listener {
             return new PaperWorkstations.AnvilResult(null, 0, 0);
         }
         int ingots = Math.min(right.getAmount(), (damage + settings.repairPerIngot() - 1) / settings.repairPerIngot());
+        int remaining = Math.max(0, damage - ingots * settings.repairPerIngot());
+        if (remaining == 0) {
+            // Fully repaired: as good as new, so it stacks with new hooks.
+            return new PaperWorkstations.AnvilResult(PaperItems.create(GadgetKind.GRAPPLING_HOOK, 0), settings.anvilCost(), ingots);
+        }
         ItemStack repaired = left.clone();
-        PaperItems.edit(repaired, meta -> ((Damageable) meta).setDamage(Math.max(0, damage - ingots * settings.repairPerIngot())));
+        PaperItems.edit(repaired, meta -> ((Damageable) meta).setDamage(remaining));
         return new PaperWorkstations.AnvilResult(repaired, settings.anvilCost(), ingots);
     }
 
@@ -142,7 +152,10 @@ final class PaperGrapplingHook implements Listener {
         flights.put(id, flight);
         player.getWorld().playSound(player.getLocation(), Sound.ITEM_TRIDENT_THROW, 0.8f, 1.4f);
         if (player.getGameMode() != GameMode.CREATIVE) {
-            prepare(stack, settings);
+            if (stack.getAmount() > 1 || stack.getMaxStackSize() > 1) {
+                PaperItems.useOne(player, hand, stack);
+            }
+            wear(stack, settings);
             int damage = (stack.getItemMeta() instanceof Damageable d ? d.getDamage() : 0) + 1;
             if (damage >= settings.durability()) {
                 player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 1.0f, 1.0f);

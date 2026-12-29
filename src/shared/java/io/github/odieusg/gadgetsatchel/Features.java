@@ -9,6 +9,10 @@ import io.github.odieusg.gadgetsatchel.core.GrapplingHookSettings;
 import io.github.odieusg.gadgetsatchel.core.OreDetectorSettings;
 import io.github.odieusg.gadgetsatchel.detector.OreDetector;
 import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
+import io.github.odieusg.gadgetsatchel.jetpack.Jetpack;
+import io.github.odieusg.gadgetsatchel.compass.NetherCompass;
+import io.github.odieusg.gadgetsatchel.core.NetherCompassSettings;
+import io.github.odieusg.gadgetsatchel.core.JetpackSettings;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.ParachuteSettings;
 import io.github.odieusg.gadgetsatchel.item.GadgetItems;
@@ -53,17 +57,39 @@ public final class Features {
         // Sleeping bag
         SleepingBag.register();
 
+        // Jetpack
+        Jetpack.register();
+
+        // Nether compass
+        NetherCompass.register();
+
+        // Fireball deflector (shield upgrade)
+        io.github.odieusg.gadgetsatchel.shield.FireballShield.register();
+
+        // Pet containment unit
+        io.github.odieusg.gadgetsatchel.pet.PetUnit.register();
+
+        // Creature catcher
+        io.github.odieusg.gadgetsatchel.pet.CreatureCatcher.register();
+
         // Admin: give any item.
         GadgetSatchelCommands.addSubcommands(root -> {
             LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give").requires(Compat.operatorRequirement());
             var targets = Commands.argument("targets", EntityArgument.players());
             for (GadgetKind kind : GadgetKind.values()) {
-                var literal = Commands.literal(kind.id()).executes(context -> give(context, kind, 0));
+                // An optional amount at the end (1 to 64); left off, it's 1.
+                var literal = Commands.literal(kind.id()).executes(context -> give(context, kind, 0, 1))
+                        .then(Commands.argument("amount", Compat.intArg(1, 64))
+                                .executes(context -> give(context, kind, 0,
+                                        context.getArgument("amount", Integer.class))));
                 if (kind.colored()) {
                     for (int color = 0; color < GadgetKind.COLORS.size(); color++) {
                         int chosen = color;
                         literal.then(Commands.literal(GadgetKind.COLORS.get(color))
-                                .executes(context -> give(context, kind, chosen)));
+                                .executes(context -> give(context, kind, chosen, 1))
+                                .then(Commands.argument("amount", Compat.intArg(1, 64))
+                                        .executes(context -> give(context, kind, chosen,
+                                                context.getArgument("amount", Integer.class)))));
                     }
                 }
                 targets.then(literal);
@@ -80,16 +106,25 @@ public final class Features {
         return 1;
     }
 
-    private static int give(CommandContext<CommandSourceStack> context, GadgetKind kind, int color) throws CommandSyntaxException {
+    private static int give(CommandContext<CommandSourceStack> context, GadgetKind kind, int color, int amount)
+            throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
         for (ServerPlayer player : players) {
-            ItemStack stack = Items.prepare(GadgetItems.create(kind, color));
-            if (!player.getInventory().add(stack)) {
-                Compat.dropFrom(player, stack);
+            // Stackable items (fuel cells) go in as stacks; the others one by one.
+            int left = amount;
+            while (left > 0) {
+                ItemStack stack = Items.prepare(GadgetItems.create(kind, color));
+                int count = Math.min(left, stack.getMaxStackSize());
+                stack.setCount(count);
+                left -= count;
+                player.getInventory().add(stack);
+                if (!stack.isEmpty()) {
+                    Compat.dropFrom(player, stack);
+                }
             }
         }
         String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
-        context.getSource().sendSuccess(() -> Component.literal("Gave " + name + " to " + players.size()
+        context.getSource().sendSuccess(() -> Component.literal("Gave " + amount + " " + name + " to " + players.size()
                 + (players.size() == 1 ? " player" : " players")), true);
         return players.size();
     }
@@ -107,6 +142,18 @@ public final class Features {
             }
             if (kind == GadgetKind.GRAPPLING_HOOK) {
                 return GrapplingHook.prepare(stack, new GrapplingHookSettings(config));
+            }
+            if (kind == GadgetKind.NETHER_COMPASS) {
+                return NetherCompass.prepare(stack, new NetherCompassSettings(config));
+            }
+            if (kind == GadgetKind.CREATURE_CATCHER) {
+                return io.github.odieusg.gadgetsatchel.pet.CreatureCatcher.prepare(stack);
+            }
+            if (kind == GadgetKind.PET_UNIT) {
+                return io.github.odieusg.gadgetsatchel.pet.PetUnit.prepare(stack);
+            }
+            if (kind == GadgetKind.FUEL_CELL) {
+                return Jetpack.prepareFuelCell(stack, new JetpackSettings(config));
             }
             return stack;
         }

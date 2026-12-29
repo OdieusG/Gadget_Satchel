@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "QPQ",
+    "BCB",
+    "QBQ"
+  ],
+  "key": {
+    "Q": "minecraft:quartz",
+    "P": "minecraft:ender_pearl",
+    "B": "minecraft:blaze_powder",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "minecraft:compass",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "gadgetsatchel": {
+          "recipe": "nether_compass"
+        }
+      },
+      "minecraft:item_name": {
+        "text": "Nether Compass"
+      },
+      "minecraft:custom_model_data": {
+        "floats": [
+          4810007.0
+        ]
+      }
+    }
+  }
+}

@@ -6,10 +6,16 @@ import java.util.List;
 public interface FeatureSettings {
     List<FeatureSettings> ALL = List.of(
             ResourcePackSettings.DEFINITION,
+            StackingSettings.DEFINITION,
             ParachuteSettings.DEFINITION,
             OreDetectorSettings.DEFINITION,
             GrapplingHookSettings.DEFINITION,
-            SleepingBagSettings.DEFINITION
+            SleepingBagSettings.DEFINITION,
+            JetpackSettings.DEFINITION,
+            NetherCompassSettings.DEFINITION,
+            FireballShieldSettings.DEFINITION,
+            PetUnitSettings.DEFINITION,
+            CreatureCatcherSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

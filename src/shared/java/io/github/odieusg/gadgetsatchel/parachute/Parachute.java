@@ -6,7 +6,9 @@ import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.GadgetSatchel;
 import io.github.odieusg.gadgetsatchel.core.ParachuteRules;
 import io.github.odieusg.gadgetsatchel.core.ParachuteSettings;
+import io.github.odieusg.gadgetsatchel.item.Chestplates;
 import io.github.odieusg.gadgetsatchel.item.GadgetItems;
+import io.github.odieusg.gadgetsatchel.jetpack.Jetpack;
 import io.github.odieusg.gadgetsatchel.mixin.ServerGamePacketListenerImplAccessor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -66,9 +68,7 @@ public final class Parachute {
         ItemStack result = chestplate.copy();
         result.setCount(1);
         GadgetItems.edit(result, tag -> tag.putInt(USES, uses));
-        ItemStack fresh = new ItemStack(chestplate.getItem());
-        result.set(DataComponents.ITEM_NAME, Component.empty().append(fresh.getHoverName())
-                .append(ParachuteSettings.NAME_SUFFIX));
+        Chestplates.rename(result);
         GadgetItems.setLoreLine(result, ParachuteSettings.USES_LINE_PREFIX,
                 GadgetItems.line(ParachuteSettings.usesLine(uses)));
         return result;
@@ -82,14 +82,9 @@ public final class Parachute {
                     GadgetItems.line(ParachuteSettings.usesLine(uses)));
             return;
         }
-        GadgetItems.clear(stack);
+        GadgetItems.remove(stack, USES);
         GadgetItems.setLoreLine(stack, ParachuteSettings.USES_LINE_PREFIX, null);
-        Component freshName = new ItemStack(stack.getItem()).get(DataComponents.ITEM_NAME);
-        if (freshName == null) {
-            stack.remove(DataComponents.ITEM_NAME);
-        } else {
-            stack.set(DataComponents.ITEM_NAME, freshName);
-        }
+        Chestplates.rename(stack);
     }
 
     // ---------- anvil and grindstone ----------
@@ -107,20 +102,6 @@ public final class Parachute {
             return null;
         }
         return fit(left, settings.uses());
-    }
-
-    /** Grindstone result for a chestplate with a parachute: the plain chestplate. */
-    public static ItemStack grindstone(ItemStack top, ItemStack bottom, ParachuteSettings settings) {
-        if (!settings.grindstoneRemoval()) {
-            return null;
-        }
-        ItemStack only = top.isEmpty() ? bottom : bottom.isEmpty() ? top : ItemStack.EMPTY;
-        if (only.isEmpty() || uses(only) <= 0) {
-            return null;
-        }
-        ItemStack plain = only.copy();
-        setUses(plain, 0);
-        return plain;
     }
 
     // ---------- the tick ----------
@@ -144,6 +125,21 @@ public final class Parachute {
         return open.contains(player.getUUID());
     }
 
+    /** Opens the parachute now (the jetpack ran dry in mid-air). True when it opened. */
+    public static boolean forceOpen(ServerPlayer player, ConfigManager config) {
+        ParachuteSettings settings = new ParachuteSettings(config);
+        int uses = uses(player.getItemBySlot(EquipmentSlot.CHEST));
+        if (!settings.enabled() || uses <= 0 || open.contains(player.getUUID())) {
+            return false;
+        }
+        open.add(player.getUUID());
+        player.fallDistance = 0;
+        Compat.playSound(player, "minecraft:block.wool.place", 1.0f, 0.7f);
+        Compat.actionBar(player, Component.literal("Out of fuel: parachute open (" + uses
+                + (uses == 1 ? " use" : " uses") + " left)"));
+        return true;
+    }
+
     public static void tick(ServerPlayer player, ConfigManager config) {
         ParachuteSettings settings = new ParachuteSettings(config);
         UUID id = player.getUUID();
@@ -161,7 +157,7 @@ public final class Parachute {
             return;
         }
         boolean flying = player.getAbilities().flying || player.isFallFlying() || player.isPassenger()
-                || player.onClimbable() || player.isSleeping();
+                || player.onClimbable() || player.isSleeping() || Jetpack.isFlying(player);
         ParachuteRules.Situation now = new ParachuteRules.Situation(
                 !player.onGround(), player.isInWater() || player.isInLava(), flying,
                 (float) player.fallDistance, player.getDeltaMovement().y, keyDown, wasDown, autoOpen(player, settings));
@@ -230,30 +226,6 @@ public final class Parachute {
         if (push) {
             Compat.setVelocity(player, vx, vy, vz);
         }
-    }
-
-    /** Gives back the parachute for chestplates that just came out of a grindstone. */
-    public static void returnParachutes(ServerPlayer player) {
-        ItemStack carried = player.containerMenu.getCarried();
-        int found = clearMarker(carried);
-        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
-            found += clearMarker(player.getInventory().getItem(slot));
-        }
-        for (int i = 0; i < found; i++) {
-            ItemStack parachute = GadgetItems.create(GadgetKind.PARACHUTE, 0);
-            if (!player.getInventory().add(parachute)) {
-                Compat.dropFrom(player, parachute);
-            }
-        }
-    }
-
-    private static int clearMarker(ItemStack stack) {
-        CompoundTag data = GadgetItems.data(stack);
-        if (data == null || !data.contains(RETURN_MARKER)) {
-            return 0;
-        }
-        GadgetItems.clear(stack);
-        return 1;
     }
 
     public static void forget(UUID player) {

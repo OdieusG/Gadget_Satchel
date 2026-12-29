@@ -67,6 +67,10 @@ public final class Compat {
         return IntegerArgumentType.integer(min);
     }
 
+    public static ArgumentType<Integer> intArg(int min, int max) {
+        return IntegerArgumentType.integer(min, max);
+    }
+
     /** Who may use the operator-only /gadgetsatchel commands (permission level 2, like vanilla). */
     public static Predicate<CommandSourceStack> operatorRequirement() {
         return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));
@@ -153,6 +157,71 @@ public final class Compat {
 
     public static boolean forwardKeyDown(ServerPlayer player) {
         return player.getLastClientInput().forward();
+    }
+
+    /** Movement keys as {forward, strafe}, each -1, 0 or 1 (strafe 1 is left). */
+    public static int[] moveKeys(ServerPlayer player) {
+        var input = player.getLastClientInput();
+        return new int[] {(input.forward() ? 1 : 0) - (input.backward() ? 1 : 0),
+                (input.left() ? 1 : 0) - (input.right() ? 1 : 0)};
+    }
+
+    /** Exhaust flames under a flying jetpack. */
+    public static void jetParticle(ServerLevel level, double x, double y, double z) {
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 2, 0.12, 0.05, 0.12, 0.01);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 1, 0.12, 0.05, 0.12, 0.01);
+    }
+
+    /**
+     * The nearest structure {@code id} within {@code regions} placement regions that no map or compass
+     * has found yet, or null. Like an explorer map, finding one marks it as found.
+     */
+    public static net.minecraft.core.BlockPos findStructure(ServerLevel level, String id, net.minecraft.core.BlockPos from, int regions) {
+        var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+                .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, Identifier.parse(id)));
+        if (holder.isEmpty()) {
+            return null;
+        }
+        var found = level.getChunkSource().getGenerator().findNearestMapStructure(level,
+                net.minecraft.core.HolderSet.direct(holder.get()), from, regions, true);
+        return found == null ? null : found.getFirst();
+    }
+
+    public static boolean isNether(ServerLevel level) {
+        return level.dimension() == net.minecraft.world.level.Level.NETHER;
+    }
+
+    /** Points a compass at {@code pos} in {@code level} (null clears it), without needing a lodestone there. */
+    public static void pointCompass(ItemStack stack, ServerLevel level, net.minecraft.core.BlockPos pos) {
+        if (pos == null) {
+            stack.remove(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER);
+            return;
+        }
+        stack.set(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER,
+                new net.minecraft.world.item.component.LodestoneTracker(
+                        java.util.Optional.of(net.minecraft.core.GlobalPos.of(level.dimension(), pos)), false));
+        stack.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+    }
+
+    public static boolean isLodestone(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        return blockId(level.getBlockState(pos)).equals("minecraft:lodestone");
+    }
+
+    /** The entity (and anything riding it) as saved data, or null when it can't be saved. */
+    public static net.minecraft.nbt.CompoundTag saveEntity(Entity entity) {
+        var output = net.minecraft.world.level.storage.TagValueOutput.createWithContext(
+                net.minecraft.util.ProblemReporter.DISCARDING, entity.registryAccess());
+        return entity.saveAsPassenger(output) ? output.buildResult() : null;
+    }
+
+    /** An entity loaded from {@link #saveEntity} data, placed at x, y, z but not yet added to the world. */
+    public static Entity loadEntity(ServerLevel level, net.minecraft.nbt.CompoundTag tag, double x, double y, double z, float yaw) {
+        return net.minecraft.world.entity.EntityType.loadEntityRecursive(net.minecraft.world.level.storage.TagValueInput.create(
+                net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess(), tag), level,
+                net.minecraft.world.entity.EntitySpawnReason.LOAD, entity -> {
+            entity.snapTo(x, y, z, yaw, 0.0f);
+            return entity;
+        });
     }
 
     public static void setVelocity(Entity entity, double x, double y, double z) {

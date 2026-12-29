@@ -12,6 +12,34 @@
         }
       },
       {
+        "threshold": 4810005,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/jetpack"
+        }
+      },
+      {
+        "threshold": 4810006,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/fuel_cell"
+        }
+      },
+      {
+        "threshold": 4810008,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/fireball_deflector"
+        }
+      },
+      {
+        "threshold": 4810009,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/pet_containment_unit"
+        }
+      },
+      {
         "threshold": 4810010,
         "model": {
           "type": "minecraft:model",
@@ -237,6 +265,27 @@
       },
       {
         "threshold": 4810046,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/pet_containment_unit_full"
+        }
+      },
+      {
+        "threshold": 4810047,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/creature_catcher"
+        }
+      },
+      {
+        "threshold": 4810048,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/creature_catcher_full"
+        }
+      },
+      {
+        "threshold": 4810049,
         "model": {
           "type": "minecraft:model",
           "model": "minecraft:item/paper"

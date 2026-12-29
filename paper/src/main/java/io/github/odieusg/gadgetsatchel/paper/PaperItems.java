@@ -1,12 +1,17 @@
 package io.github.odieusg.gadgetsatchel.paper;
 
+import io.github.odieusg.gadgetsatchel.core.ConfigManager;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.GadgetSatchel;
+import io.github.odieusg.gadgetsatchel.core.StackingSettings;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
@@ -75,8 +80,20 @@ final class PaperItems {
         stack.setItemMeta(meta);
     }
 
+    /** Set when the plugin starts, for the stack size of new items. */
+    static ConfigManager config;
+
+    /** How many new, unused items share a slot. */
+    static int freshStackSize() {
+        return config == null ? 16 : new StackingSettings(config).stackSize();
+    }
+
     static ItemStack create(GadgetKind kind, int color) {
-        ItemStack stack = new ItemStack(Material.matchMaterial(kind.baseItem()));
+        Material material = Material.matchMaterial(kind.baseItem());
+        // An item can't stack and wear out at once, so a damageable base item loses its durability.
+        ItemStack stack = material.getMaxDurability() > 0
+                ? Bukkit.getItemFactory().createItemStack(kind.baseItem() + "[!minecraft:max_damage,!minecraft:damage]")
+                : new ItemStack(material);
         edit(stack, meta -> {
             PersistentDataContainer data = meta.getPersistentDataContainer();
             data.set(ITEM, PersistentDataType.STRING, kind.id());
@@ -86,9 +103,38 @@ final class PaperItems {
             meta.setCustomModelData(kind.model(color));
             String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
             meta.itemName(Component.text(name));
-            meta.setMaxStackSize(1);
+            meta.setMaxStackSize(freshStackSize());
         });
         return stack;
+    }
+
+    /**
+     * Call just before {@code stack} (from the player's {@code hand}) changes because it's being
+     * used. It becomes one item that no longer stacks and goes back in the hand; the rest of its
+     * stack moves to the inventory (or drops at the player's feet when there's no room). Returns
+     * what is in the hand now.
+     */
+    static ItemStack useOne(Player player, EquipmentSlot hand, ItemStack stack) {
+        int others = stack.getAmount() - 1;
+        ItemStack rest = null;
+        if (others > 0) {
+            rest = stack.clone();
+            rest.setAmount(others);
+            stack.setAmount(1);
+        }
+        edit(stack, meta -> meta.setMaxStackSize(1));
+        player.getInventory().setItem(hand, stack);
+        if (rest != null) {
+            for (ItemStack extra : player.getInventory().addItem(rest).values()) {
+                player.getWorld().dropItem(player.getLocation(), extra);
+            }
+        }
+        return player.getInventory().getItem(hand);
+    }
+
+    /** Lets a used item stack again once it's as good as new (an emptied unit). */
+    static void makeFresh(ItemStack stack) {
+        edit(stack, meta -> meta.setMaxStackSize(freshStackSize()));
     }
 
     static Component line(String text) {

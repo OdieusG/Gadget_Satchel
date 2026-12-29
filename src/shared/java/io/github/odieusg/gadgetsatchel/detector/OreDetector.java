@@ -56,9 +56,12 @@ public final class OreDetector {
 
     /** Fills in the battery bar and light on a new or changed detector. */
     public static ItemStack prepare(ItemStack stack, OreDetectorSettings settings) {
-        long capacity = Battery.capacity(settings.batterySeconds());
-        long charge = charge(stack, settings);
-        write(stack, charge, capacity);
+        if (GadgetItems.data(stack).contains(CHARGE)) {
+            write(stack, charge(stack, settings), Battery.capacity(settings.batterySeconds()));
+        } else {
+            // New and unused: a full battery, and it still stacks with other new detectors.
+            GadgetItems.setLoreLine(stack, "Battery: ", GadgetItems.line("Battery: 100%"));
+        }
         if (!GadgetItems.data(stack).contains(LIGHT)) {
             setLight(stack, settings.offColor());
         }
@@ -121,6 +124,10 @@ public final class OreDetector {
             return ItemStack.EMPTY;
         }
         long charged = blocks > 0 ? capacity : Battery.add(charge, capacity, settings.redstoneChargePercent() * dust);
+        if (charged >= capacity) {
+            // Full again: as good as new, so it stacks with new detectors.
+            return prepare(GadgetItems.create(GadgetKind.ORE_DETECTOR, 0), settings);
+        }
         ItemStack out = detector.copy();
         out.setCount(1);
         write(out, charged, capacity);
@@ -151,6 +158,10 @@ public final class OreDetector {
         }
         if (stack == null) {
             return;
+        }
+        if (stack.getCount() > 1 || !GadgetItems.data(stack).contains(CHARGE)) {
+            // Holding it uses the battery, so it becomes its own item.
+            GadgetItems.useOne(player, stack);
         }
         long capacity = Battery.capacity(settings.batterySeconds());
         if (current == null) {

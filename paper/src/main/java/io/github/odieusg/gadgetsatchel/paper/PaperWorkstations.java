@@ -84,7 +84,7 @@ final class PaperWorkstations implements Listener {
     public void onGrindstone(PrepareGrindstoneEvent event) {
         ItemStack top = event.getInventory().getItem(0);
         ItemStack bottom = event.getInventory().getItem(1);
-        ItemStack plain = parachute.grindstone(top, bottom);
+        ItemStack plain = PaperChestplates.grindstone(config, top, bottom);
         if (plain != null) {
             event.setResult(plain);
         } else if (PaperItems.kind(top) != null || PaperItems.kind(bottom) != null) {

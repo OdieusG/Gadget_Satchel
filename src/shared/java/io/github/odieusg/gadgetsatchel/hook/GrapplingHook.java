@@ -86,19 +86,33 @@ public final class GrapplingHook {
                 return new Workstations.AnvilResult(ItemStack.EMPTY, 0, 0);
             }
             int ingots = Math.min(right.getCount(), (damage + settings.repairPerIngot() - 1) / settings.repairPerIngot());
-            ItemStack repaired = left.copy();
-            repaired.set(DataComponents.DAMAGE, Math.max(0, damage - ingots * settings.repairPerIngot()));
+            int remaining = Math.max(0, damage - ingots * settings.repairPerIngot());
+            ItemStack repaired;
+            if (remaining == 0) {
+                // Fully repaired: as good as new, so it stacks with new hooks.
+                repaired = prepare(GadgetItems.create(GadgetKind.GRAPPLING_HOOK, 0), settings);
+            } else {
+                repaired = left.copy();
+                repaired.set(DataComponents.DAMAGE, remaining);
+            }
             return new Workstations.AnvilResult(repaired, settings.anvilCost(), ingots);
         });
     }
 
-    /** Sets the hook's durability from the config. */
+    /** A new hook: no wear yet, and it stacks with other new hooks. */
     public static ItemStack prepare(ItemStack stack, GrapplingHookSettings settings) {
-        stack.set(DataComponents.MAX_DAMAGE, settings.durability());
-        if (stack.get(DataComponents.DAMAGE) == null) {
+        return stack; // GadgetItems.create already leaves it unworn and stackable
+    }
+
+    /** A hook that has been thrown: its own item with a durability bar. */
+    private static void wear(ServerPlayer player, ItemStack stack, GrapplingHookSettings settings) {
+        if (stack.get(DataComponents.DAMAGE) == null || stack.getMaxStackSize() > 1 || stack.getCount() > 1) {
+            GadgetItems.useOne(player, stack);
+            stack.set(DataComponents.MAX_DAMAGE, settings.durability());
             stack.set(DataComponents.DAMAGE, 0);
+        } else {
+            stack.set(DataComponents.MAX_DAMAGE, settings.durability());
         }
-        return stack;
     }
 
     // ---------- throwing ----------
@@ -122,7 +136,6 @@ public final class GrapplingHook {
         if (cooldownUntil.getOrDefault(id, 0L) > now) {
             return true;
         }
-        prepare(stack, settings);
         cooldownUntil.put(id, now + settings.cooldownTicks());
         Compat.showCooldown(player, stack, settings.cooldownTicks());
         ServerLevel level = Compat.serverLevel(player);
@@ -134,6 +147,7 @@ public final class GrapplingHook {
         flights.put(id, flight);
         Compat.playSound(player, "minecraft:item.trident.throw", 0.8f, 1.4f);
         if (!player.getAbilities().instabuild) {
+            wear(player, stack, settings);
             int damage = stack.getOrDefault(DataComponents.DAMAGE, 0) + 1;
             if (damage >= settings.durability()) {
                 Compat.playSound(player, "minecraft:entity.item.break", 1.0f, 1.0f);

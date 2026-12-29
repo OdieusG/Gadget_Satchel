@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "MBM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:magma_cream",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "minecraft:paper",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "gadgetsatchel": {
+          "recipe": "fireball_deflector"
+        }
+      },
+      "minecraft:item_name": "{\"text\": \"Fireball Deflector\"}"
+    }
+  }
+}

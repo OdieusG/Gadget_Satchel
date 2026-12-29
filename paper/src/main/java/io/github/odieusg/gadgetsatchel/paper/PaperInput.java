@@ -3,15 +3,16 @@ package io.github.odieusg.gadgetsatchel.paper;
 import org.bukkit.entity.Player;
 
 import java.lang.reflect.Method;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Which keys a player holds. Paper 1.21.3+ has Player#getCurrentInput(); on older servers the
- * client doesn't send mid-air jumps, so sneak stands in for jump.
+ * client doesn't send mid-air jumps or movement keys, so sneak stands in for jump.
  */
 final class PaperInput {
     private static final Method CURRENT_INPUT = find(Player.class, "getCurrentInput");
-    private static Method isJump;
-    private static Method isForward;
+    private static final Map<String, Method> METHODS = new ConcurrentHashMap<>();
 
     private PaperInput() {
     }
@@ -37,15 +38,11 @@ final class PaperInput {
 
     private static boolean read(Object input, String name) {
         try {
-            Method method = name.equals("isJump") ? isJump : isForward;
+            Method method = METHODS.get(name);
             if (method == null) {
                 method = input.getClass().getMethod(name);
                 method.setAccessible(true);
-                if (name.equals("isJump")) {
-                    isJump = method;
-                } else {
-                    isForward = method;
-                }
+                METHODS.put(name, method);
             }
             return (Boolean) method.invoke(input);
         } catch (ReflectiveOperationException | RuntimeException exception) {
@@ -61,5 +58,15 @@ final class PaperInput {
     static boolean forward(Player player) {
         Object input = input(player);
         return input != null && read(input, "isForward");
+    }
+
+    /** Movement keys as {forward, strafe} (strafe 1 is left), or null when the server can't tell. */
+    static int[] moveKeys(Player player) {
+        Object input = input(player);
+        if (input == null) {
+            return null;
+        }
+        return new int[] {(read(input, "isForward") ? 1 : 0) - (read(input, "isBackward") ? 1 : 0),
+                (read(input, "isLeft") ? 1 : 0) - (read(input, "isRight") ? 1 : 0)};
     }
 }

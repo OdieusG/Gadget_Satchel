@@ -27,6 +27,8 @@ final class PaperFeatures {
     private final PaperOreDetector detector;
     private final PaperGrapplingHook hook;
     private final PaperSleepingBag bag;
+    private final PaperJetpack jetpack;
+    private final PaperNetherCompass compass;
 
     PaperFeatures(PaperEntrypoint plugin, ConfigManager config) {
         this.config = config;
@@ -34,6 +36,12 @@ final class PaperFeatures {
         detector = new PaperOreDetector(config);
         hook = new PaperGrapplingHook(config);
         bag = new PaperSleepingBag(config);
+        jetpack = new PaperJetpack(config, parachute);
+        parachute.setJetpack(jetpack);
+        compass = new PaperNetherCompass(config);
+        PaperFireballShield deflector = new PaperFireballShield(config);
+        PaperPetUnit petUnit = new PaperPetUnit(config);
+        PaperCreatureCatcher catcher = new PaperCreatureCatcher(config);
         PaperWorkstations workstations = new PaperWorkstations(config, parachute);
         workstations.addCraftingRule((recipe, matrix) -> {
             if (!recipe.equals("parachute")) {
@@ -45,11 +53,23 @@ final class PaperFeatures {
         workstations.addCraftingRule(detector::craft);
         workstations.addCraftingRule(hook::craft);
         workstations.addCraftingRule(bag::craft);
+        workstations.addCraftingRule(jetpack::craft);
+        workstations.addCraftingRule(compass::craft);
+        workstations.addCraftingRule(deflector::craft);
+        workstations.addCraftingRule(petUnit::craft);
+        workstations.addCraftingRule(catcher::craft);
+        workstations.addAnvilRule(deflector::anvil);
         workstations.addAnvilRule(hook::anvil);
+        workstations.addAnvilRule(jetpack::anvil);
         var events = plugin.getServer().getPluginManager();
         events.registerEvents(parachute, plugin);
         events.registerEvents(hook, plugin);
         events.registerEvents(bag, plugin);
+        events.registerEvents(jetpack, plugin);
+        events.registerEvents(compass, plugin);
+        events.registerEvents(deflector, plugin);
+        events.registerEvents(petUnit, plugin);
+        events.registerEvents(catcher, plugin);
         events.registerEvents(workstations, plugin);
         events.registerEvents(new org.bukkit.event.Listener() {
             @org.bukkit.event.EventHandler
@@ -74,11 +94,13 @@ final class PaperFeatures {
             bookGeneration = generation;
             bookUpToDate.clear();
         }
+        compass.tick();
         bookUpToDate.retainAll(players.stream().map(Player::getUniqueId).toList());
         for (Player player : players) {
             if (bookUpToDate.add(player.getUniqueId())) {
                 updateBook(player);
             }
+            jetpack.tick(player);
             parachute.tick(player);
         }
         detector.tickAll(players);
@@ -109,6 +131,18 @@ final class PaperFeatures {
         if (kind == GadgetKind.GRAPPLING_HOOK) {
             return PaperGrapplingHook.prepare(stack, new GrapplingHookSettings(config));
         }
+        if (kind == GadgetKind.NETHER_COMPASS) {
+            return PaperNetherCompass.prepare(stack, new io.github.odieusg.gadgetsatchel.core.NetherCompassSettings(config));
+        }
+        if (kind == GadgetKind.CREATURE_CATCHER) {
+            return PaperCreatureCatcher.prepare(stack);
+        }
+        if (kind == GadgetKind.PET_UNIT) {
+            return PaperPetUnit.prepare(stack);
+        }
+        if (kind == GadgetKind.FUEL_CELL) {
+            return PaperJetpack.prepareFuelCell(stack, new io.github.odieusg.gadgetsatchel.core.JetpackSettings(config));
+        }
         return stack;
     }
 
@@ -134,6 +168,18 @@ final class PaperFeatures {
             PaperRecipes.shaped("sleeping_bag_" + name, PaperItems.create(GadgetKind.SLEEPING_BAG, color),
                     new String[] {"WWW", "LLL"}, Map.of('W', wool, 'L', Material.LEATHER));
         }
+        PaperRecipes.shaped("jetpack", PaperItems.create(GadgetKind.JETPACK, 0), new String[] {"IRI", "IHI", "B B"},
+                Map.of('I', Material.IRON_INGOT, 'R', Material.REDSTONE_BLOCK, 'H', Material.HOPPER, 'B', Material.BLAZE_ROD));
+        PaperRecipes.shapeless("fuel_cell", PaperItems.create(GadgetKind.FUEL_CELL, 0),
+                Map.of(Material.GLASS_BOTTLE, 1, Material.GHAST_TEAR, 1, Material.BLAZE_POWDER, 4));
+        PaperRecipes.shaped("nether_compass", PaperItems.create(GadgetKind.NETHER_COMPASS, 0), new String[] {"QPQ", "BCB", "QBQ"},
+                Map.of('Q', Material.QUARTZ, 'P', Material.ENDER_PEARL, 'B', Material.BLAZE_POWDER, 'C', Material.COMPASS));
+        PaperRecipes.shaped("fireball_deflector", PaperItems.create(GadgetKind.FIREBALL_DEFLECTOR, 0), new String[] {"MMM", "MBM", "MMM"},
+                Map.of('M', Material.MAGMA_CREAM, 'B', Material.BLAZE_ROD));
+        PaperRecipes.shaped("pet_containment_unit", PaperItems.create(GadgetKind.PET_UNIT, 0), new String[] {"IGI", "GPG", "IGI"},
+                Map.of('I', Material.IRON_INGOT, 'G', Material.GLASS, 'P', Material.ENDER_PEARL));
+        PaperRecipes.shaped("creature_catcher", PaperItems.create(GadgetKind.CREATURE_CATCHER, 0), new String[] {"OGO", "GEG", "OGO"},
+                Map.of('O', Material.GOLD_INGOT, 'G', Material.GLASS, 'E', Material.ENDER_EYE));
     }
 
     private PaperEntrypoint.PaperSubcommand giveCommand() {
@@ -148,7 +194,7 @@ final class PaperFeatures {
 
             public void run(CommandSender sender, String[] arguments) {
                 if (arguments.length < 2) {
-                    sender.sendMessage(Component.text("Usage: /gadgetsatchel give <player> <item> [color]"));
+                    sender.sendMessage(Component.text("Usage: /gadgetsatchel give <player> <item> [color] [amount]"));
                     return;
                 }
                 Player target = Bukkit.getPlayerExact(arguments[0]);
@@ -158,15 +204,36 @@ final class PaperFeatures {
                     return;
                 }
                 int color = 0;
-                if (kind.colored() && arguments.length >= 3) {
-                    color = Math.max(0, GadgetKind.colorIndex(arguments[2]));
+                int next = 2;
+                if (kind.colored() && arguments.length > next && GadgetKind.colorIndex(arguments[next]) >= 0) {
+                    color = GadgetKind.colorIndex(arguments[next]);
+                    next++;
                 }
-                ItemStack stack = prepare(PaperItems.create(kind, color));
-                for (ItemStack left : target.getInventory().addItem(stack).values()) {
-                    target.getWorld().dropItem(target.getLocation(), left);
+                // An optional amount at the end (1 to 64); left off, it's 1.
+                int amount = 1;
+                if (arguments.length > next) {
+                    try {
+                        amount = Integer.parseInt(arguments[next]);
+                    } catch (NumberFormatException exception) {
+                        amount = -1;
+                    }
+                    if (amount < 1 || amount > 64) {
+                        sender.sendMessage(Component.text("The amount has to be a number from 1 to 64"));
+                        return;
+                    }
+                }
+                int left = amount;
+                while (left > 0) {
+                    ItemStack stack = prepare(PaperItems.create(kind, color));
+                    int count = Math.min(left, stack.getMaxStackSize());
+                    stack.setAmount(count);
+                    left -= count;
+                    for (ItemStack over : target.getInventory().addItem(stack).values()) {
+                        target.getWorld().dropItem(target.getLocation(), over);
+                    }
                 }
                 String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
-                sender.sendMessage(Component.text("Gave " + name + " to " + target.getName()));
+                sender.sendMessage(Component.text("Gave " + amount + " " + name + " to " + target.getName()));
             }
 
             public List<String> complete(CommandSender sender, String[] arguments) {
@@ -184,6 +251,10 @@ final class PaperFeatures {
                 }
                 if (arguments.length == 3 && GadgetKind.byId(arguments[1]) != null && GadgetKind.byId(arguments[1]).colored()) {
                     return PaperEntrypoint.filter(GadgetKind.COLORS, arguments[2]);
+                }
+                if (arguments.length == 3 || arguments.length == 4 && GadgetKind.byId(arguments[1]) != null
+                        && GadgetKind.byId(arguments[1]).colored()) {
+                    return PaperEntrypoint.filter(List.of("1", "16", "64"), arguments[arguments.length - 1]);
                 }
                 return List.of();
             }
