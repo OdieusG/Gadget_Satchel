@@ -24,7 +24,7 @@ public final class ItemUse {
             case GRAPPLING_HOOK -> GrapplingHook.use(player, hand, stack, GadgetSatchelRuntime.config());
             // The base items do nothing useful on their own; keep it that way.
             case NETHER_COMPASS -> NetherCompass.use(player, stack, GadgetSatchelRuntime.config());
-            case PARACHUTE, ORE_DETECTOR, SLEEPING_BAG, JETPACK, FUEL_CELL, FIREBALL_DEFLECTOR -> true;
+            case PARACHUTE, ORE_DETECTOR, SLEEPING_BAG, JETPACK, FUEL_CELL, FIREBALL_DEFLECTOR, PET_UNIT -> true;
         };
     }
 
@@ -38,6 +38,7 @@ public final class ItemUse {
             // The hook throws from the air handler (the client sends that next).
             case GRAPPLING_HOOK -> false;
             case NETHER_COMPASS -> NetherCompass.useOn(player, hit.getBlockPos());
+            case PET_UNIT -> io.github.odieusg.gadgetsatchel.pet.PetUnit.release(player, stack, hit, GadgetSatchelRuntime.config());
             case PARACHUTE, ORE_DETECTOR, JETPACK, FUEL_CELL, FIREBALL_DEFLECTOR -> false;
         };
     }

@@ -30,6 +30,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 4810009
+      },
+      "model": "gadgetsatchel:item/pet_containment_unit"
+    },
+    {
+      "predicate": {
         "custom_model_data": 4810010
       },
       "model": "gadgetsatchel:item/sleeping_bag_white"
@@ -223,6 +229,12 @@
     {
       "predicate": {
         "custom_model_data": 4810046
+      },
+      "model": "gadgetsatchel:item/pet_containment_unit_full"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810047
       },
       "model": "gadgetsatchel:item/vanilla_paper"
     }

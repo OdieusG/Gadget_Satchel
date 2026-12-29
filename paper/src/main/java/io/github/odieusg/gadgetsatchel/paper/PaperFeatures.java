@@ -40,6 +40,7 @@ final class PaperFeatures {
         parachute.setJetpack(jetpack);
         compass = new PaperNetherCompass(config);
         PaperFireballShield deflector = new PaperFireballShield(config);
+        PaperPetUnit petUnit = new PaperPetUnit(config);
         PaperWorkstations workstations = new PaperWorkstations(config, parachute);
         workstations.addCraftingRule((recipe, matrix) -> {
             if (!recipe.equals("parachute")) {
@@ -54,6 +55,7 @@ final class PaperFeatures {
         workstations.addCraftingRule(jetpack::craft);
         workstations.addCraftingRule(compass::craft);
         workstations.addCraftingRule(deflector::craft);
+        workstations.addCraftingRule(petUnit::craft);
         workstations.addAnvilRule(deflector::anvil);
         workstations.addAnvilRule(hook::anvil);
         workstations.addAnvilRule(jetpack::anvil);
@@ -64,6 +66,7 @@ final class PaperFeatures {
         events.registerEvents(jetpack, plugin);
         events.registerEvents(compass, plugin);
         events.registerEvents(deflector, plugin);
+        events.registerEvents(petUnit, plugin);
         events.registerEvents(workstations, plugin);
         events.registerEvents(new org.bukkit.event.Listener() {
             @org.bukkit.event.EventHandler
@@ -128,6 +131,9 @@ final class PaperFeatures {
         if (kind == GadgetKind.NETHER_COMPASS) {
             return PaperNetherCompass.prepare(stack, new io.github.odieusg.gadgetsatchel.core.NetherCompassSettings(config));
         }
+        if (kind == GadgetKind.PET_UNIT) {
+            return PaperPetUnit.prepare(stack);
+        }
         if (kind == GadgetKind.FUEL_CELL) {
             return PaperJetpack.prepareFuelCell(stack, new io.github.odieusg.gadgetsatchel.core.JetpackSettings(config));
         }
@@ -164,6 +170,8 @@ final class PaperFeatures {
                 Map.of('Q', Material.QUARTZ, 'P', Material.ENDER_PEARL, 'B', Material.BLAZE_POWDER, 'C', Material.COMPASS));
         PaperRecipes.shaped("fireball_deflector", PaperItems.create(GadgetKind.FIREBALL_DEFLECTOR, 0), new String[] {"MMM", "MBM", "MMM"},
                 Map.of('M', Material.MAGMA_CREAM, 'B', Material.BLAZE_ROD));
+        PaperRecipes.shaped("pet_containment_unit", PaperItems.create(GadgetKind.PET_UNIT, 0), new String[] {"IGI", "GPG", "IGI"},
+                Map.of('I', Material.IRON_INGOT, 'G', Material.GLASS, 'P', Material.ENDER_PEARL));
     }
 
     private PaperEntrypoint.PaperSubcommand giveCommand() {

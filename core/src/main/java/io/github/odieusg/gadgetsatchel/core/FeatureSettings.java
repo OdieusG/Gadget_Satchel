@@ -12,7 +12,8 @@ public interface FeatureSettings {
             SleepingBagSettings.DEFINITION,
             JetpackSettings.DEFINITION,
             NetherCompassSettings.DEFINITION,
-            FireballShieldSettings.DEFINITION
+            FireballShieldSettings.DEFINITION,
+            PetUnitSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

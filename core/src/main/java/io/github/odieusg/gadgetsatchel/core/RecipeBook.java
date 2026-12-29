@@ -32,6 +32,8 @@ public final class RecipeBook {
         entries.put("nether_compass", compass.enabled() && compass.recipe());
         FireballShieldSettings deflector = new FireballShieldSettings(config);
         entries.put("fireball_deflector", deflector.enabled() && deflector.recipe());
+        PetUnitSettings pet = new PetUnitSettings(config);
+        entries.put("pet_containment_unit", pet.enabled() && pet.recipe());
         return entries;
     }
 }

@@ -196,6 +196,26 @@ public final class Compat {
         return blockId(level.getBlockState(pos)).equals("minecraft:lodestone");
     }
 
+    /** The entity (and anything riding it) as saved data, or null when it can't be saved. */
+    public static net.minecraft.nbt.CompoundTag saveEntity(Entity entity) {
+        // This jar also runs on 1.21.5, which saves entities differently; the /data command's own
+        // helper does it right on every version this jar covers.
+        if (entity.isRemoved()) {
+            return null;
+        }
+        net.minecraft.nbt.CompoundTag tag = net.minecraft.advancements.critereon.NbtPredicate.getEntityTagToCompare(entity);
+        tag.putString("id", EntityType.getKey(entity.getType()).toString());
+        return tag;
+    }
+
+    /** An entity loaded from {@link #saveEntity} data, placed at x, y, z but not yet added to the world. */
+    public static Entity loadEntity(ServerLevel level, net.minecraft.nbt.CompoundTag tag, double x, double y, double z, float yaw) {
+        return EntityType.loadEntityRecursive(tag, level, net.minecraft.world.entity.EntitySpawnReason.LOAD, entity -> {
+            entity.snapTo(x, y, z, yaw, 0.0f);
+            return entity;
+        });
+    }
+
     public static void setVelocity(Entity entity, double x, double y, double z) {
         entity.setDeltaMovement(x, y, z);
         entity.hurtMarked = true;

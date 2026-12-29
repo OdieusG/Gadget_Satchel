@@ -66,6 +66,9 @@ public final class Features {
         // Fireball deflector (shield upgrade)
         io.github.odieusg.gadgetsatchel.shield.FireballShield.register();
 
+        // Pet containment unit
+        io.github.odieusg.gadgetsatchel.pet.PetUnit.register();
+
         // Admin: give any item.
         GadgetSatchelCommands.addSubcommands(root -> {
             LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give").requires(Compat.operatorRequirement());
@@ -123,6 +126,9 @@ public final class Features {
             }
             if (kind == GadgetKind.NETHER_COMPASS) {
                 return NetherCompass.prepare(stack, new NetherCompassSettings(config));
+            }
+            if (kind == GadgetKind.PET_UNIT) {
+                return io.github.odieusg.gadgetsatchel.pet.PetUnit.prepare(stack);
             }
             if (kind == GadgetKind.FUEL_CELL) {
                 return Jetpack.prepareFuelCell(stack, new JetpackSettings(config));

@@ -98,6 +98,11 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.2.0.zip` and
 - **Fit:** put any shield and the deflector in an anvil. It becomes "Shield with Fireball Deflector" and keeps its banner.
 - **Use:** block a blaze's fireball (or a fire charge) and it flies straight back at whoever threw it. Blazes don't burn, so a sent-back fireball does plain damage instead: 6 by default (`fireball_deflector.reflected_damage`), and a blaze has 20 health. Each one sent back costs the shield 1 durability.
 
+### Pet containment unit
+- **Craft:** an ender pearl in the middle, glass on the 4 sides, iron ingots in the 4 corners (`IGI / GPG / IGI`).
+- **Use:** right-click your own tamed animal (wolf, cat, parrot, horse, donkey, mule, llama, a fox that trusts you, or any other tamed mob) to put it in. It's saved whole: name, health, owner, collar, saddle, armour and chest. Right-click a block to let it out on that side. Take it through portals, teleports and other dimensions with you.
+- One pet per unit, and it can be used again and again. Only the pet's owner can let it out (`pet_containment_unit.owner_only`). A pet on a lead, or with someone riding it, has to be freed first.
+
 ## Recipes
 
 Every player finds these in the vanilla recipe book from the moment they join; nothing has to be unlocked first. A recipe an operator turns off (the item's `enabled` or `recipe` setting) is taken out of the book again. On Minecraft 1.21.1 and 1.21.5 and later the book shows each item with its own name and picture; with the Fabric, NeoForge and Forge jars for 1.21.2 to 1.21.4 it shows the name on the plain base item (Paper always shows the picture).
@@ -112,6 +117,7 @@ Every player finds these in the vanilla recipe book from the moment they join; n
 | Jetpack fuel cell | a glass bottle, a ghast tear and 4 blaze powder, in any shape | Yes |
 | Nether compass | `QPQ / BCB / QBQ` (Q nether quartz, P ender pearl, B blaze powder, C compass) | Yes |
 | Fireball deflector | `MMM / MBM / MMM` (M magma cream, B blaze rod) | Yes |
+| Pet containment unit | `IGI / GPG / IGI` (I iron ingot, G glass, P ender pearl) | Yes |
 | Ore detector recharge | the detector with 1 to 8 redstone dust (25% each), or with a redstone block (full), in any shape | No, since any firework star fits it |
 | Parachute on a chestplate | any chestplate and a parachute in an anvil (1 level) | No (anvil) |
 | Deflector on a shield | any shield and the deflector in an anvil (1 level) | No (anvil) |
@@ -136,6 +142,7 @@ The mod hands players its resource pack when they join, from a small web server 
 | `/gadgetsatchel give <player> fuel_cell` | Operators | Gives a jetpack fuel cell |
 | `/gadgetsatchel give <player> nether_compass` | Operators | Gives a Nether compass |
 | `/gadgetsatchel give <player> fireball_deflector` | Operators | Gives a fireball deflector (fit it to a shield in an anvil) |
+| `/gadgetsatchel give <player> pet_containment_unit` | Operators | Gives an empty pet containment unit |
 | `/gadgetsatchel parachute auto on\|off` | Every player | Turns parachute auto-open on or off for yourself |
 | `/gadgetsatchel set <section.key> [value]` | Operators | Shows or changes a setting, saved to the config file |
 | `/gadgetsatchel reload` | Operators | Reloads the config file |
@@ -190,6 +197,7 @@ The main settings and their defaults:
 | `nether_compass.cooldown_ticks` | `20` | Wait between searches (20 ticks is 1 second) |
 | `fireball_deflector.reflected_damage` | `6.0` | Damage a sent-back fireball does to the mob it hits |
 | `fireball_deflector.shield_damage_per_deflect` | `1` | Shield durability used per fireball sent back |
+| `pet_containment_unit.owner_only` | `true` | Only the pet's owner can let it out |
 
 ## Building
 

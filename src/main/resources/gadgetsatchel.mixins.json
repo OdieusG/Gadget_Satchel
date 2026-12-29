@@ -14,7 +14,8 @@
     "ServerGamePacketListenerImplAccessor",
     "ServerHandshakePacketListenerImplMixin",
     "ServerPlayerGameModeMixin",
-    "SmallFireballMixin"
+    "SmallFireballMixin",
+    "PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

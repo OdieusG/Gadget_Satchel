@@ -87,6 +87,9 @@ RECIPES = {
                              "minecraft:compass", "nether_compass", "Nether Compass", MODEL_BASE + 7),
     "fireball_deflector": shaped(["MMM", "MBM", "MMM"], {"M": "minecraft:magma_cream", "B": "minecraft:blaze_rod"},
                                  "minecraft:paper", "fireball_deflector", "Fireball Deflector", MODEL_BASE + 8),
+    "pet_containment_unit": shaped(["IGI", "GPG", "IGI"],
+                                   {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "P": "minecraft:ender_pearl"},
+                                   "minecraft:paper", "pet_containment_unit", "Pet Containment Unit", MODEL_BASE + 9),
 }
 for dust in range(1, 9):
     RECIPES["ore_detector_refill_dust_%d" % dust] = shapeless(

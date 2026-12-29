@@ -33,6 +33,13 @@
         }
       },
       {
+        "threshold": 4810009,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/pet_containment_unit"
+        }
+      },
+      {
         "threshold": 4810010,
         "model": {
           "type": "minecraft:model",
@@ -258,6 +265,13 @@
       },
       {
         "threshold": 4810046,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/pet_containment_unit_full"
+        }
+      },
+      {
+        "threshold": 4810047,
         "model": {
           "type": "minecraft:model",
           "model": "minecraft:item/paper"
