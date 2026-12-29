@@ -78,9 +78,8 @@ public final class Workstations {
         if (GadgetSatchelRuntime.config() == null) {
             return null;
         }
-        ItemStack plain = Parachute.grindstone(top, bottom, new ParachuteSettings(GadgetSatchelRuntime.config()));
+        ItemStack plain = Chestplates.grindstone(top, bottom);
         if (plain != null) {
-            GadgetItems.edit(plain, tag -> tag.putBoolean(Parachute.RETURN_MARKER, true));
             return plain;
         }
         if (GadgetItems.kind(top) != null || GadgetItems.kind(bottom) != null) {

@@ -62,6 +62,22 @@ public final class GadgetItems {
         });
     }
 
+    /** Removes {@code keys} from our data, and our data altogether when nothing else is left. */
+    public static void remove(ItemStack stack, String... keys) {
+        CompoundTag ours = data(stack);
+        if (ours == null) {
+            return;
+        }
+        for (String key : keys) {
+            ours.remove(key);
+        }
+        if (ours.isEmpty()) {
+            clear(stack);
+        } else {
+            CustomData.update(DataComponents.CUSTOM_DATA, stack, root -> root.put(KEY, ours));
+        }
+    }
+
     /** Removes our data from the stack (and the custom data component if nothing else is left). */
     public static void clear(ItemStack stack) {
         CustomData custom = stack.get(DataComponents.CUSTOM_DATA);

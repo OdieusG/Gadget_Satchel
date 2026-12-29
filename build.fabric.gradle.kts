@@ -16,7 +16,7 @@ val modVersion = providers.gradleProperty("mod_version").get()
 val fabricLoaderVersion = sc.properties["deps.fabric_loader"]
 val fabricApiVersion = sc.properties["deps.fabric_api"]
 
-// Jar names carry the Minecraft range the jar covers, e.g. gadgetsatchel-fabric-0.1.0+1.21.2-1.21.4.jar.
+// Jar names carry the Minecraft range the jar covers, e.g. gadgetsatchel-fabric-0.2.0+1.21.2-1.21.4.jar.
 version = "$modVersion+" + (if (mcMin == mcMax) mcMin else "$mcMin-$mcMax")
 base.archivesName.set("$modId-fabric")
 

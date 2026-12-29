@@ -12,7 +12,9 @@ public enum GadgetKind {
     PARACHUTE("parachute", "minecraft:paper", 1, "Parachute", false),
     ORE_DETECTOR("ore_detector", "minecraft:firework_star", 2, "Ore Detector", false),
     GRAPPLING_HOOK("grappling_hook", "minecraft:carrot_on_a_stick", 3, "Grappling Hook", false),
-    SLEEPING_BAG("sleeping_bag", "minecraft:paper", 10, "Sleeping Bag", true);
+    SLEEPING_BAG("sleeping_bag", "minecraft:paper", 10, "Sleeping Bag", true),
+    JETPACK("jetpack", "minecraft:paper", 5, "Jetpack", false),
+    FUEL_CELL("fuel_cell", "minecraft:paper", 6, "Jetpack Fuel Cell", false);
 
     public static final int MODEL_BASE = 4810000;
     /** The thrown hook's blade, shown while it flies. */

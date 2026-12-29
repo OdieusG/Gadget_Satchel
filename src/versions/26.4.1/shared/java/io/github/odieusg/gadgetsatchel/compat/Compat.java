@@ -155,6 +155,19 @@ public final class Compat {
         return player.getLastClientInput().forward();
     }
 
+    /** Movement keys as {forward, strafe}, each -1, 0 or 1 (strafe 1 is left). */
+    public static int[] moveKeys(ServerPlayer player) {
+        var input = player.getLastClientInput();
+        return new int[] {(input.forward() ? 1 : 0) - (input.backward() ? 1 : 0),
+                (input.left() ? 1 : 0) - (input.right() ? 1 : 0)};
+    }
+
+    /** Exhaust flames under a flying jetpack. */
+    public static void jetParticle(ServerLevel level, double x, double y, double z) {
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 2, 0.12, 0.05, 0.12, 0.01);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 1, 0.12, 0.05, 0.12, 0.01);
+    }
+
     public static void setVelocity(Entity entity, double x, double y, double z) {
         entity.setDeltaMovement(x, y, z);
         entity.syncVelocity = true;

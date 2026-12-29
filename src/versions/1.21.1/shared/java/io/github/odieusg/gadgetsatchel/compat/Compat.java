@@ -148,6 +148,17 @@ public final class Compat {
         return false;
     }
 
+    /** Movement keys as {forward, strafe}; 1.21.1 clients don't report them, so null. */
+    public static int[] moveKeys(ServerPlayer player) {
+        return null;
+    }
+
+    /** Exhaust flames under a flying jetpack. */
+    public static void jetParticle(ServerLevel level, double x, double y, double z) {
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, x, y, z, 2, 0.12, 0.05, 0.12, 0.01);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 1, 0.12, 0.05, 0.12, 0.01);
+    }
+
     public static void setVelocity(Entity entity, double x, double y, double z) {
         entity.setDeltaMovement(x, y, z);
         entity.hurtMarked = true;

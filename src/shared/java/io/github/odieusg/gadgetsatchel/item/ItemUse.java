@@ -22,7 +22,7 @@ public final class ItemUse {
         return switch (kind) {
             case GRAPPLING_HOOK -> GrapplingHook.use(player, hand, stack, GadgetSatchelRuntime.config());
             // The base items do nothing useful on their own; keep it that way.
-            case PARACHUTE, ORE_DETECTOR, SLEEPING_BAG -> true;
+            case PARACHUTE, ORE_DETECTOR, SLEEPING_BAG, JETPACK, FUEL_CELL -> true;
         };
     }
 
@@ -35,7 +35,7 @@ public final class ItemUse {
             case SLEEPING_BAG -> SleepingBag.place(player, hand, stack, hit, GadgetSatchelRuntime.config());
             // The hook throws from the air handler (the client sends that next).
             case GRAPPLING_HOOK -> false;
-            case PARACHUTE, ORE_DETECTOR -> false;
+            case PARACHUTE, ORE_DETECTOR, JETPACK, FUEL_CELL -> false;
         };
     }
 }

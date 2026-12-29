@@ -9,6 +9,8 @@ import io.github.odieusg.gadgetsatchel.core.GrapplingHookSettings;
 import io.github.odieusg.gadgetsatchel.core.OreDetectorSettings;
 import io.github.odieusg.gadgetsatchel.detector.OreDetector;
 import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
+import io.github.odieusg.gadgetsatchel.jetpack.Jetpack;
+import io.github.odieusg.gadgetsatchel.core.JetpackSettings;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.ParachuteSettings;
 import io.github.odieusg.gadgetsatchel.item.GadgetItems;
@@ -52,6 +54,9 @@ public final class Features {
 
         // Sleeping bag
         SleepingBag.register();
+
+        // Jetpack
+        Jetpack.register();
 
         // Admin: give any item.
         GadgetSatchelCommands.addSubcommands(root -> {
@@ -107,6 +112,9 @@ public final class Features {
             }
             if (kind == GadgetKind.GRAPPLING_HOOK) {
                 return GrapplingHook.prepare(stack, new GrapplingHookSettings(config));
+            }
+            if (kind == GadgetKind.FUEL_CELL) {
+                return Jetpack.prepareFuelCell(stack, new JetpackSettings(config));
             }
             return stack;
         }

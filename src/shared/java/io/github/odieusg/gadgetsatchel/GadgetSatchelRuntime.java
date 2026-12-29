@@ -4,7 +4,9 @@ import io.github.odieusg.gadgetsatchel.bag.SleepingBag;
 import io.github.odieusg.gadgetsatchel.core.ConfigManager;
 import io.github.odieusg.gadgetsatchel.detector.OreDetector;
 import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
+import io.github.odieusg.gadgetsatchel.item.Chestplates;
 import io.github.odieusg.gadgetsatchel.item.Recipes;
+import io.github.odieusg.gadgetsatchel.jetpack.Jetpack;
 import io.github.odieusg.gadgetsatchel.pack.PackSender;
 import io.github.odieusg.gadgetsatchel.parachute.Parachute;
 import net.minecraft.server.MinecraftServer;
@@ -60,7 +62,8 @@ public final class GadgetSatchelRuntime {
             if (!online.contains(id) || settingsChanged) {
                 Recipes.updateBook(player, config);
             }
-            Parachute.returnParachutes(player);
+            Chestplates.returnGadgets(player);
+            Jetpack.tick(player, config);
             Parachute.tick(player, config);
             OreDetector.tick(player, config, ticks);
             GrapplingHook.tick(player, config);
@@ -69,6 +72,7 @@ public final class GadgetSatchelRuntime {
         for (UUID gone : online) {
             if (!now.contains(gone)) {
                 Parachute.forget(gone);
+                Jetpack.forget(gone);
                 OreDetector.forget(gone, config);
                 GrapplingHook.forget(gone);
                 SleepingBag.forget(gone);

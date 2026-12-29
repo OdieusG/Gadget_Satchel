@@ -75,6 +75,12 @@ RECIPES = {
                              {"I": "minecraft:iron_ingot", "S": "minecraft:string",
                               "T": "minecraft:tripwire_hook", "L": "minecraft:lead"},
                              "minecraft:carrot_on_a_stick", "grappling_hook", "Grappling Hook", MODEL_BASE + 3),
+    "jetpack": shaped(["IRI", "IHI", "B B"],
+                      {"I": "minecraft:iron_ingot", "R": "minecraft:redstone_block",
+                       "H": "minecraft:hopper", "B": "minecraft:blaze_rod"},
+                      "minecraft:paper", "jetpack", "Jetpack", MODEL_BASE + 5),
+    "fuel_cell": shapeless(["minecraft:glass_bottle", "minecraft:ghast_tear"] + ["minecraft:blaze_powder"] * 4,
+                           "minecraft:paper", "fuel_cell", "Jetpack Fuel Cell", MODEL_BASE + 6),
 }
 for dust in range(1, 9):
     RECIPES["ore_detector_refill_dust_%d" % dust] = shapeless(

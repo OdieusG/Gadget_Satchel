@@ -6,7 +6,7 @@ Extra utility items for Minecraft servers: a parachute, an ore detector, a grapp
 
 Players install nothing. Only the server gets the mod; it hands each player the resource pack when they join.
 
-1. **Pick the jar** for your server type and Minecraft version from the [GitHub releases](https://github.com/OdieusG/Gadget_Satchel/releases) (table below). Each jar's name says both, for example `gadgetsatchel-fabric-0.1.0+1.21.11.jar`.
+1. **Pick the jar** for your server type and Minecraft version from the [GitHub releases](https://github.com/OdieusG/Gadget_Satchel/releases) (table below). Each jar's name says both, for example `gadgetsatchel-fabric-0.2.0+1.21.11.jar`.
 2. **Check Java:** Minecraft 1.21.x servers run on Java 21; 26.x servers need Java 25.
 3. **Put the jar in place and start the server:**
    - **Paper:** the server's `plugins` folder. One jar covers Paper 1.21.1 to 26.4.1.
@@ -22,37 +22,37 @@ To try the items, an operator can give them (see [Commands](#commands)).
 
 | Jar | Server type | Minecraft |
 |---|---|---|
-| `gadgetsatchel-paper-0.1.0+1.21.1-26.4.1.jar` | Paper | 1.21.1 to 26.4.1 |
-| `gadgetsatchel-fabric-0.1.0+1.21.1.jar` | Fabric | 1.21.1 |
-| `gadgetsatchel-fabric-0.1.0+1.21.2-1.21.4.jar` | Fabric | 1.21.2 to 1.21.4 |
-| `gadgetsatchel-fabric-0.1.0+1.21.5-1.21.8.jar` | Fabric | 1.21.5 to 1.21.8 |
-| `gadgetsatchel-fabric-0.1.0+1.21.9-1.21.10.jar` | Fabric | 1.21.9 to 1.21.10 |
-| `gadgetsatchel-fabric-0.1.0+1.21.11.jar` | Fabric | 1.21.11 |
-| `gadgetsatchel-fabric-0.1.0+26.1-26.1.2.jar` | Fabric | 26.1 to 26.1.2 |
-| `gadgetsatchel-fabric-0.1.0+26.2.jar` | Fabric | 26.2 |
-| `gadgetsatchel-fabric-0.1.0+26.3.jar` | Fabric | 26.3 |
-| `gadgetsatchel-fabric-0.1.0+26.4-26.4.1.jar` | Fabric | 26.4 to 26.4.1 |
-| `gadgetsatchel-neoforge-0.1.0+1.21.1.jar` | NeoForge | 1.21.1 |
-| `gadgetsatchel-neoforge-0.1.0+1.21.2-1.21.4.jar` | NeoForge | 1.21.2 to 1.21.4 |
-| `gadgetsatchel-neoforge-0.1.0+1.21.5-1.21.8.jar` | NeoForge | 1.21.5 to 1.21.8 |
-| `gadgetsatchel-neoforge-0.1.0+1.21.9-1.21.10.jar` | NeoForge | 1.21.9 to 1.21.10 |
-| `gadgetsatchel-neoforge-0.1.0+1.21.11.jar` | NeoForge | 1.21.11 |
-| `gadgetsatchel-neoforge-0.1.0+26.1-26.1.2.jar` | NeoForge | 26.1 to 26.1.2 |
-| `gadgetsatchel-neoforge-0.1.0+26.2.jar` | NeoForge | 26.2 |
-| `gadgetsatchel-neoforge-0.1.0+26.3.jar` | NeoForge | 26.3 |
-| `gadgetsatchel-neoforge-0.1.0+26.4-26.4.1.jar` | NeoForge | 26.4 to 26.4.1 |
-| `gadgetsatchel-forge-0.1.0+1.21.1.jar` | Forge | 1.21.1 |
-| `gadgetsatchel-forge-0.1.0+1.21.2-1.21.4.jar` | Forge | 1.21.2 to 1.21.4 |
-| `gadgetsatchel-forge-0.1.0+1.21.5.jar` | Forge | 1.21.5 |
-| `gadgetsatchel-forge-0.1.0+1.21.6-1.21.8.jar` | Forge | 1.21.6 to 1.21.8 |
-| `gadgetsatchel-forge-0.1.0+1.21.9-1.21.10.jar` | Forge | 1.21.9 to 1.21.10 |
-| `gadgetsatchel-forge-0.1.0+1.21.11.jar` | Forge | 1.21.11 |
-| `gadgetsatchel-forge-0.1.0+26.1-26.1.2.jar` | Forge | 26.1 to 26.1.2 |
-| `gadgetsatchel-forge-0.1.0+26.2.jar` | Forge | 26.2 |
-| `gadgetsatchel-forge-0.1.0+26.3.jar` | Forge | 26.3 |
-| `gadgetsatchel-forge-0.1.0+26.4-26.4.1.jar` | Forge | 26.4 to 26.4.1 |
+| `gadgetsatchel-paper-0.2.0+1.21.1-26.4.1.jar` | Paper | 1.21.1 to 26.4.1 |
+| `gadgetsatchel-fabric-0.2.0+1.21.1.jar` | Fabric | 1.21.1 |
+| `gadgetsatchel-fabric-0.2.0+1.21.2-1.21.4.jar` | Fabric | 1.21.2 to 1.21.4 |
+| `gadgetsatchel-fabric-0.2.0+1.21.5-1.21.8.jar` | Fabric | 1.21.5 to 1.21.8 |
+| `gadgetsatchel-fabric-0.2.0+1.21.9-1.21.10.jar` | Fabric | 1.21.9 to 1.21.10 |
+| `gadgetsatchel-fabric-0.2.0+1.21.11.jar` | Fabric | 1.21.11 |
+| `gadgetsatchel-fabric-0.2.0+26.1-26.1.2.jar` | Fabric | 26.1 to 26.1.2 |
+| `gadgetsatchel-fabric-0.2.0+26.2.jar` | Fabric | 26.2 |
+| `gadgetsatchel-fabric-0.2.0+26.3.jar` | Fabric | 26.3 |
+| `gadgetsatchel-fabric-0.2.0+26.4-26.4.1.jar` | Fabric | 26.4 to 26.4.1 |
+| `gadgetsatchel-neoforge-0.2.0+1.21.1.jar` | NeoForge | 1.21.1 |
+| `gadgetsatchel-neoforge-0.2.0+1.21.2-1.21.4.jar` | NeoForge | 1.21.2 to 1.21.4 |
+| `gadgetsatchel-neoforge-0.2.0+1.21.5-1.21.8.jar` | NeoForge | 1.21.5 to 1.21.8 |
+| `gadgetsatchel-neoforge-0.2.0+1.21.9-1.21.10.jar` | NeoForge | 1.21.9 to 1.21.10 |
+| `gadgetsatchel-neoforge-0.2.0+1.21.11.jar` | NeoForge | 1.21.11 |
+| `gadgetsatchel-neoforge-0.2.0+26.1-26.1.2.jar` | NeoForge | 26.1 to 26.1.2 |
+| `gadgetsatchel-neoforge-0.2.0+26.2.jar` | NeoForge | 26.2 |
+| `gadgetsatchel-neoforge-0.2.0+26.3.jar` | NeoForge | 26.3 |
+| `gadgetsatchel-neoforge-0.2.0+26.4-26.4.1.jar` | NeoForge | 26.4 to 26.4.1 |
+| `gadgetsatchel-forge-0.2.0+1.21.1.jar` | Forge | 1.21.1 |
+| `gadgetsatchel-forge-0.2.0+1.21.2-1.21.4.jar` | Forge | 1.21.2 to 1.21.4 |
+| `gadgetsatchel-forge-0.2.0+1.21.5.jar` | Forge | 1.21.5 |
+| `gadgetsatchel-forge-0.2.0+1.21.6-1.21.8.jar` | Forge | 1.21.6 to 1.21.8 |
+| `gadgetsatchel-forge-0.2.0+1.21.9-1.21.10.jar` | Forge | 1.21.9 to 1.21.10 |
+| `gadgetsatchel-forge-0.2.0+1.21.11.jar` | Forge | 1.21.11 |
+| `gadgetsatchel-forge-0.2.0+26.1-26.1.2.jar` | Forge | 26.1 to 26.1.2 |
+| `gadgetsatchel-forge-0.2.0+26.2.jar` | Forge | 26.2 |
+| `gadgetsatchel-forge-0.2.0+26.3.jar` | Forge | 26.3 |
+| `gadgetsatchel-forge-0.2.0+26.4-26.4.1.jar` | Forge | 26.4 to 26.4.1 |
 
-Each release also has a zip per server type (`gadgetsatchel-paper-0.1.0.zip` and so on), `gadgetsatchel-all-0.1.0.zip` with every jar, each with a readme saying which jar fits which version, and the resource pack zip.
+Each release also has a zip per server type (`gadgetsatchel-paper-0.2.0.zip` and so on), `gadgetsatchel-all-0.2.0.zip` with every jar, each with a readme saying which jar fits which version, and the resource pack zip.
 
 ## Items
 
@@ -79,6 +79,14 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.1.0.zip` and
 - **Use:** right-click the top of a block to lay it out (it takes two blocks, like a bed), right-click it again to sleep, hit it to pick it up. It skips the night like a bed but never sets your spawn point, and in the Nether and the End it's safe (you just can't sleep there).
 - On Paper, which can't put a player to sleep without a bed block, the player lies on the bag and the plugin skips the night itself once enough players are asleep (the `playersSleepingPercentage` game rule). Sneak to get up.
 
+### Jetpack
+- **Craft:** iron ingot, redstone block, iron ingot on top, iron ingot, hopper, iron ingot in the middle, a blaze rod in each bottom corner (`IRI / IHI / B B`).
+- **Fit:** put any chestplate and the jetpack in an anvil. A chestplate can carry a jetpack and a parachute at the same time ("Iron Chestplate with Jetpack and Parachute"). It's a chestplate, so it can't be worn with an elytra.
+- **Fuel:** fuel cells, crafted from a ghast tear and 4 blaze powder in a glass bottle (any shape). Each cell gives 30 seconds of flight (`jetpack.seconds_per_cell`). Cells are burnt from your inventory one at a time, only while the jetpack is firing; the chestplate's tooltip shows the fuel left in the loaded cell.
+- **Use:** hold jump in the air to fly up (on Minecraft 1.21.1, hold sneak in the air instead: 1.21.1 doesn't tell the server about held jumps). Steer with the movement keys (on 1.21.1 you steer like in a normal jump). Let go to fall; a quick normal jump doesn't fire it. No fall damage while it's firing.
+- **Out of fuel:** if the last cell runs dry in mid-air while you're flying, the chestplate's parachute opens by itself (`jetpack.parachute_on_empty`).
+- Operators can let a grindstone take the jetpack off and give the jetpack item back (`jetpack.grindstone_removal`, off by default).
+
 ## Recipes
 
 Every player finds these in the vanilla recipe book from the moment they join; nothing has to be unlocked first. A recipe an operator turns off (the item's `enabled` or `recipe` setting) is taken out of the book again. On Minecraft 1.21.1 and 1.21.5 and later the book shows each item with its own name and picture; with the Fabric, NeoForge and Forge jars for 1.21.2 to 1.21.4 it shows the name on the plain base item (Paper always shows the picture).
@@ -89,8 +97,11 @@ Every player finds these in the vanilla recipe book from the moment they join; n
 | Ore detector | ` T / ICI / IRI` (T redstone torch, I iron ingot, C compass, R redstone dust) | Yes |
 | Grappling hook | `  I / STI / LSI` (I iron ingot, S string, T tripwire hook, L lead) | Yes |
 | Sleeping bag (16 colours) | `WWW / LLL` (W wool of one colour, L leather) | Yes, one per colour |
+| Jetpack | `IRI / IHI / B B` (I iron ingot, R redstone block, H hopper, B blaze rod) | Yes |
+| Jetpack fuel cell | a glass bottle, a ghast tear and 4 blaze powder, in any shape | Yes |
 | Ore detector recharge | the detector with 1 to 8 redstone dust (25% each), or with a redstone block (full), in any shape | No, since any firework star fits it |
 | Parachute on a chestplate | any chestplate and a parachute in an anvil (1 level) | No (anvil) |
+| Jetpack on a chestplate | any chestplate and the jetpack in an anvil (1 level); can go next to a parachute | No (anvil) |
 | Grappling hook repair | the hook and iron ingots in an anvil (16 throws per ingot) | No (anvil) |
 
 Each pattern lists the rows of the crafting grid from top to bottom; a space is an empty slot.
@@ -107,6 +118,8 @@ The mod hands players its resource pack when they join, from a small web server 
 | `/gadgetsatchel give <player> ore_detector` | Operators | Gives a charged ore detector |
 | `/gadgetsatchel give <player> grappling_hook` | Operators | Gives a grappling hook |
 | `/gadgetsatchel give <player> sleeping_bag [colour]` | Operators | Gives a sleeping bag; white if no colour is given |
+| `/gadgetsatchel give <player> jetpack` | Operators | Gives a jetpack (fit it to a chestplate in an anvil) |
+| `/gadgetsatchel give <player> fuel_cell` | Operators | Gives a jetpack fuel cell |
 | `/gadgetsatchel parachute auto on\|off` | Every player | Turns parachute auto-open on or off for yourself |
 | `/gadgetsatchel set <section.key> [value]` | Operators | Shows or changes a setting, saved to the config file |
 | `/gadgetsatchel reload` | Operators | Reloads the config file |
@@ -148,6 +161,14 @@ The main settings and their defaults:
 | `grappling_hook.cooldown_ticks` | `20` | Wait between throws (20 ticks is 1 second) |
 | `grappling_hook.durability` | `64` | Throws before it breaks |
 | `sleeping_bag.monsters_block_sleep` | `true` | Monsters nearby stop you sleeping, like a bed |
+| `jetpack.seconds_per_cell` | `30` | Seconds of flight per fuel cell |
+| `jetpack.climb_speed` | `0.5` | Fastest climb, in blocks per tick (0.5 is 10 blocks a second) |
+| `jetpack.acceleration` | `0.12` | How quickly it speeds you up, blocks per tick each tick (gravity is 0.08) |
+| `jetpack.flying_speed` | `0.5` | Sideways speed while holding a movement key; `0` turns steering off |
+| `jetpack.start_delay_ticks` | `5` | Ticks jump has to be held in the air before it fires |
+| `jetpack.fuel_cell_stack_size` | `16` | Fuel cells per inventory slot |
+| `jetpack.parachute_on_empty` | `true` | Open the chestplate's parachute when the fuel runs out in mid-air |
+| `jetpack.grindstone_removal` | `false` | Let a grindstone take the jetpack off a chestplate |
 
 ## Building
 

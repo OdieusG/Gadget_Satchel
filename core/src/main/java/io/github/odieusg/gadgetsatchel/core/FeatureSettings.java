@@ -9,7 +9,8 @@ public interface FeatureSettings {
             ParachuteSettings.DEFINITION,
             OreDetectorSettings.DEFINITION,
             GrapplingHookSettings.DEFINITION,
-            SleepingBagSettings.DEFINITION
+            SleepingBagSettings.DEFINITION,
+            JetpackSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

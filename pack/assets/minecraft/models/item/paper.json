@@ -12,6 +12,18 @@
     },
     {
       "predicate": {
+        "custom_model_data": 4810005
+      },
+      "model": "gadgetsatchel:item/jetpack"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810006
+      },
+      "model": "gadgetsatchel:item/fuel_cell"
+    },
+    {
+      "predicate": {
         "custom_model_data": 4810010
       },
       "model": "gadgetsatchel:item/sleeping_bag_white"

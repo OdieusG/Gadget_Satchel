@@ -29,6 +29,8 @@ ITEMS = [  # (cmd offset, base item, model name)
     (2, "firework_star", "ore_detector"),
     (3, "carrot_on_a_stick", "grappling_hook"),
     (4, "carrot_on_a_stick", "grappling_hook_blade"),
+    (5, "paper", "jetpack"),
+    (6, "paper", "fuel_cell"),
 ]
 for index, color in enumerate(COLORS):
     ITEMS.append((10 + index, "paper", "sleeping_bag_" + color))
@@ -236,6 +238,61 @@ def sleeping_bags():
     save(pillow, "sleeping_bag_pillow")
 
 
+def jetpack():
+    # Two steel tanks on a leather harness, with flame-scorched nozzles at the bottom.
+    rows = [
+        "................",
+        "...kkk....kkk...",
+        "..kSSsk..kSSsk..",
+        "..kSssk..kSssk..",
+        "..kSssLLLLSssk..",
+        "..kSssLbbLSssk..",
+        "..kRRRLbbLRRRk..",
+        "..kSssLLLLSssk..",
+        "..kSssk..kSssk..",
+        "..kSssk..kSssk..",
+        "..kSssk..kSssk..",
+        "...kgk....kgk...",
+        "...kgk....kgk...",
+        "...oOo....oOo...",
+        "....y......y....",
+        "................",
+    ]
+    palette = {"k": (40, 42, 48), "S": (220, 224, 230), "s": (150, 156, 166), "L": (110, 70, 36),
+               "b": (200, 170, 70), "R": (170, 40, 36), "g": (80, 82, 88), "o": (230, 110, 30),
+               "O": (255, 190, 60), "y": (255, 236, 140)}
+    image = canvas()
+    draw(image, rows, palette)
+    save(image, "jetpack")
+
+
+def fuel_cell():
+    # A stoppered glass bottle of glowing orange fuel.
+    rows = [
+        "................",
+        "......ccc.......",
+        "......ccc.......",
+        ".......w........",
+        "......w.w.......",
+        ".....w...w......",
+        "....w.....w.....",
+        "...wOOOOOOOw....",
+        "...wOyyOOOOw....",
+        "...wOyOOOooW....",
+        "...wOOOOOooW....",
+        "...wOOOOoooW....",
+        "....wooooow.....",
+        ".....WWWWW......",
+        "................",
+        "................",
+    ]
+    palette = {"c": (130, 90, 50), "w": (200, 220, 235), "W": (150, 170, 190), "O": (255, 150, 30),
+               "o": (220, 90, 20), "y": (255, 230, 120)}
+    image = canvas()
+    draw(image, rows, palette)
+    save(image, "fuel_cell")
+
+
 def pack_icon():
     image = Image.new("RGBA", (64, 64), (40, 32, 24, 255))
     bag = [
@@ -294,6 +351,8 @@ def models():
     item_model("ore_detector", ["%s:item/ore_detector" % NS, "%s:item/ore_detector_light" % NS])
     item_model("grappling_hook", ["%s:item/grappling_hook" % NS], "minecraft:item/handheld_rod")
     item_model("grappling_hook_blade", ["%s:item/grappling_hook_blade" % NS])
+    item_model("jetpack", ["%s:item/jetpack" % NS])
+    item_model("fuel_cell", ["%s:item/fuel_cell" % NS])
     for color in COLORS:
         item_model("sleeping_bag_" + color, ["%s:item/sleeping_bag_%s" % (NS, color)])
         placed_bag_model(color)
@@ -340,6 +399,8 @@ def main():
     ore_detector()
     grappling_hook()
     sleeping_bags()
+    jetpack()
+    fuel_cell()
     pack_icon()
     models()
     base_item_definitions()

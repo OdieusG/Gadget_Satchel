@@ -25,6 +25,9 @@ public final class RecipeBook {
         for (String color : GadgetKind.COLORS) {
             entries.put("sleeping_bag_" + color, bag.enabled() && bag.recipe());
         }
+        JetpackSettings jetpack = new JetpackSettings(config);
+        entries.put("jetpack", jetpack.enabled() && jetpack.recipe());
+        entries.put("fuel_cell", jetpack.enabled() && jetpack.fuelRecipe());
         return entries;
     }
 }
