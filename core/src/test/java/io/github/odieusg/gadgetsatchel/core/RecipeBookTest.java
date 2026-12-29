@@ -19,7 +19,7 @@ class RecipeBookTest {
         ConfigManager config = new ConfigManager(temporaryDirectory.resolve("config.toml"));
         config.loadOrCreate();
         Map<String, Boolean> entries = RecipeBook.entries(config);
-        assertEquals(24, entries.size());
+        assertEquals(25, entries.size());
         assertTrue(entries.values().stream().allMatch(Boolean::booleanValue));
         assertFalse(entries.containsKey("ore_detector_refill_block"));
 

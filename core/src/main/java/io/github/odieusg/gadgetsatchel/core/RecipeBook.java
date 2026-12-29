@@ -34,6 +34,8 @@ public final class RecipeBook {
         entries.put("fireball_deflector", deflector.enabled() && deflector.recipe());
         PetUnitSettings pet = new PetUnitSettings(config);
         entries.put("pet_containment_unit", pet.enabled() && pet.recipe());
+        CreatureCatcherSettings catcher = new CreatureCatcherSettings(config);
+        entries.put("creature_catcher", catcher.enabled() && catcher.recipe());
         return entries;
     }
 }

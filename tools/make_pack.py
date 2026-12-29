@@ -34,6 +34,8 @@ ITEMS = [  # (cmd offset, base item, model name)
     (8, "paper", "fireball_deflector"),
     (9, "paper", "pet_containment_unit"),
     (46, "paper", "pet_containment_unit_full"),
+    (47, "paper", "creature_catcher"),
+    (48, "paper", "creature_catcher_full"),
 ]
 NETHER_COMPASS_CMD = CMD_BASE + 7
 # The compass's needle frames: frame i points (i - 16) / 32 of a turn clockwise from straight ahead.
@@ -367,6 +369,54 @@ def pet_containment_unit():
     save(full, "pet_containment_unit_full")
 
 
+def creature_catcher():
+    # A gold-capped capsule with an ender-green glow; the full one has a shadowy creature inside.
+    rows = [
+        "................",
+        ".....oooooo.....",
+        "....oOOOOOOo....",
+        "....oooeeooo....",
+        "....g......g....",
+        "....g......g....",
+        "....g......g....",
+        "....g......g....",
+        "....g......g....",
+        "....g......g....",
+        "....g......g....",
+        "....oooooooo....",
+        "....oOOOOOOo....",
+        ".....oooooo.....",
+        "................",
+        "................",
+    ]
+    palette = {"o": (180, 130, 30), "O": (250, 214, 80), "g": (190, 225, 235), "e": (60, 200, 150)}
+    empty = canvas()
+    draw(empty, rows, palette)
+    for y in range(4, 11):
+        for x in range(5, 11):
+            empty.putpixel((x, y), (120, 220, 190, 80))
+    empty.putpixel((6, 5), (255, 255, 255, 200))
+    empty.putpixel((6, 6), (255, 255, 255, 160))
+    save(empty, "creature_catcher")
+    full = empty.copy()
+    for y in range(4, 11):
+        for x in range(5, 11):
+            full.putpixel((x, y), (40, 120, 100, 150))
+    shape = [
+        "..ss..",
+        "..ss..",
+        ".ssss.",
+        "s.ss.s",
+        "..ss..",
+        ".s..s.",
+        ".s..s.",
+    ]
+    draw(full, shape, {"s": (30, 26, 40)}, 5, 4)
+    full.putpixel((7, 4), (120, 255, 200, 255))
+    full.putpixel((8, 4), (120, 255, 200, 255))
+    save(full, "creature_catcher_full")
+
+
 def nether_compass():
     # A blackstone-and-gold compass whose needle glows like a blaze: 32 frames, one per direction.
     import math
@@ -466,6 +516,8 @@ def models():
     item_model("fireball_deflector", ["%s:item/fireball_deflector" % NS])
     item_model("pet_containment_unit", ["%s:item/pet_containment_unit" % NS])
     item_model("pet_containment_unit_full", ["%s:item/pet_containment_unit_full" % NS])
+    item_model("creature_catcher", ["%s:item/creature_catcher" % NS])
+    item_model("creature_catcher_full", ["%s:item/creature_catcher_full" % NS])
     for frame in range(32):
         item_model("nether_compass_%02d" % frame, ["%s:item/nether_compass_%02d" % (NS, frame)])
     for color in COLORS:
@@ -554,6 +606,7 @@ def main():
     nether_compass()
     fireball_deflector()
     pet_containment_unit()
+    creature_catcher()
     pack_icon()
     models()
     base_item_definitions()

@@ -69,6 +69,9 @@ public final class Features {
         // Pet containment unit
         io.github.odieusg.gadgetsatchel.pet.PetUnit.register();
 
+        // Creature catcher
+        io.github.odieusg.gadgetsatchel.pet.CreatureCatcher.register();
+
         // Admin: give any item.
         GadgetSatchelCommands.addSubcommands(root -> {
             LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give").requires(Compat.operatorRequirement());
@@ -126,6 +129,9 @@ public final class Features {
             }
             if (kind == GadgetKind.NETHER_COMPASS) {
                 return NetherCompass.prepare(stack, new NetherCompassSettings(config));
+            }
+            if (kind == GadgetKind.CREATURE_CATCHER) {
+                return io.github.odieusg.gadgetsatchel.pet.CreatureCatcher.prepare(stack);
             }
             if (kind == GadgetKind.PET_UNIT) {
                 return io.github.odieusg.gadgetsatchel.pet.PetUnit.prepare(stack);

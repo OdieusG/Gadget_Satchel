@@ -236,6 +236,18 @@
       "predicate": {
         "custom_model_data": 4810047
       },
+      "model": "gadgetsatchel:item/creature_catcher"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810048
+      },
+      "model": "gadgetsatchel:item/creature_catcher_full"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4810049
+      },
       "model": "gadgetsatchel:item/vanilla_paper"
     }
   ]

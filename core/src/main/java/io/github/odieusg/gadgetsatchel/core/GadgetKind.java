@@ -17,13 +17,16 @@ public enum GadgetKind {
     FUEL_CELL("fuel_cell", "minecraft:paper", 6, "Jetpack Fuel Cell", false),
     NETHER_COMPASS("nether_compass", "minecraft:compass", 7, "Nether Compass", false),
     FIREBALL_DEFLECTOR("fireball_deflector", "minecraft:paper", 8, "Fireball Deflector", false),
-    PET_UNIT("pet_containment_unit", "minecraft:paper", 9, "Pet Containment Unit", false);
+    PET_UNIT("pet_containment_unit", "minecraft:paper", 9, "Pet Containment Unit", false),
+    CREATURE_CATCHER("creature_catcher", "minecraft:paper", 47, "Creature Catcher", false);
 
     public static final int MODEL_BASE = 4810000;
     /** The thrown hook's blade, shown while it flies. */
     public static final int HOOK_BLADE_MODEL = MODEL_BASE + 4;
     /** A pet containment unit with a pet inside. */
     public static final int PET_UNIT_FULL_MODEL = MODEL_BASE + 46;
+    /** A creature catcher with a creature inside. */
+    public static final int CATCHER_FULL_MODEL = MODEL_BASE + 48;
     /** Laid-out sleeping bags: MODEL_BASE + 30 + colour index. */
     public static final int PLACED_BAG_MODEL = MODEL_BASE + 30;
     /** The 16 dye colours in Minecraft's order. */

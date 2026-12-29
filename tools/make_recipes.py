@@ -90,6 +90,9 @@ RECIPES = {
     "pet_containment_unit": shaped(["IGI", "GPG", "IGI"],
                                    {"I": "minecraft:iron_ingot", "G": "minecraft:glass", "P": "minecraft:ender_pearl"},
                                    "minecraft:paper", "pet_containment_unit", "Pet Containment Unit", MODEL_BASE + 9),
+    "creature_catcher": shaped(["OGO", "GEG", "OGO"],
+                               {"O": "minecraft:gold_ingot", "G": "minecraft:glass", "E": "minecraft:ender_eye"},
+                               "minecraft:paper", "creature_catcher", "Creature Catcher", MODEL_BASE + 47),
 }
 for dust in range(1, 9):
     RECIPES["ore_detector_refill_dust_%d" % dust] = shapeless(

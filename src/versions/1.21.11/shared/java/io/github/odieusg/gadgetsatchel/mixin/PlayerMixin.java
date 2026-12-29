@@ -16,7 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class PlayerMixin {
     @Inject(method = "interactOn", at = @At("HEAD"), cancellable = true)
     private void gadgetsatchel$interactOn(Entity entity, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if ((Object) this instanceof ServerPlayer player && PetUnit.interact(player, entity, hand)) {
+        if ((Object) this instanceof ServerPlayer player && (PetUnit.interact(player, entity, hand)
+                || io.github.odieusg.gadgetsatchel.pet.CreatureCatcher.interact(player, entity, hand))) {
             cir.setReturnValue(InteractionResult.SUCCESS);
         }
     }

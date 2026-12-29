@@ -13,7 +13,8 @@ public interface FeatureSettings {
             JetpackSettings.DEFINITION,
             NetherCompassSettings.DEFINITION,
             FireballShieldSettings.DEFINITION,
-            PetUnitSettings.DEFINITION
+            PetUnitSettings.DEFINITION,
+            CreatureCatcherSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

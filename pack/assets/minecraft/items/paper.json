@@ -274,6 +274,20 @@
         "threshold": 4810047,
         "model": {
           "type": "minecraft:model",
+          "model": "gadgetsatchel:item/creature_catcher"
+        }
+      },
+      {
+        "threshold": 4810048,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/creature_catcher_full"
+        }
+      },
+      {
+        "threshold": 4810049,
+        "model": {
+          "type": "minecraft:model",
           "model": "minecraft:item/paper"
         }
       }

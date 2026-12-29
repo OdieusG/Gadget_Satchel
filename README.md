@@ -104,6 +104,11 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.3.0.zip` and
 - **Farm animals:** cows, mooshrooms, sheep, pigs, chickens, goats, rabbits, bees, turtles, frogs, armadillos, sniffers, striders, pandas, foxes, ocelots, polar bears, and untamed horses, donkeys, mules, llamas and camels (`pet_containment_unit.livestock`). Anyone can catch one and anyone can let it out.
 - One animal per unit, and it can be used again and again. Only a tamed pet's owner can let it out (`pet_containment_unit.owner_only`). An animal on a lead, or with someone riding it, has to be freed first.
 
+### Creature catcher
+- **Craft:** an eye of ender in the middle, glass on the 4 sides, gold ingots in the 4 corners (`OGO / GEG / OGO`).
+- **Use:** right-click a villager or a mob (hostile mobs and iron golems too) to catch it, and right-click a block to let it out on that side. It's saved whole, so a villager keeps its job, level and trades. Handy for setting up trading halls and farms without boats or minecarts.
+- One creature per catcher, reusable, and anyone holding it can let the creature out. Bosses never go in (wither, ender dragon, warden, elder guardian; `creature_catcher.excluded`), and neither does someone else's tamed pet. A mob on a lead, or with something riding it, has to be freed first.
+
 ## Recipes
 
 Every player finds these in the vanilla recipe book from the moment they join; nothing has to be unlocked first. A recipe an operator turns off (the item's `enabled` or `recipe` setting) is taken out of the book again. On Minecraft 1.21.1 and 1.21.5 and later the book shows each item with its own name and picture; with the Fabric, NeoForge and Forge jars for 1.21.2 to 1.21.4 it shows the name on the plain base item (Paper always shows the picture).
@@ -119,6 +124,7 @@ Every player finds these in the vanilla recipe book from the moment they join; n
 | Nether compass | `QPQ / BCB / QBQ` (Q nether quartz, P ender pearl, B blaze powder, C compass) | Yes |
 | Fireball deflector | `MMM / MBM / MMM` (M magma cream, B blaze rod) | Yes |
 | Pet containment unit | `IGI / GPG / IGI` (I iron ingot, G glass, P ender pearl) | Yes |
+| Creature catcher | `OGO / GEG / OGO` (O gold ingot, G glass, E eye of ender) | Yes |
 | Ore detector recharge | the detector with 1 to 8 redstone dust (25% each), or with a redstone block (full), in any shape | No, since any firework star fits it |
 | Parachute on a chestplate | any chestplate and a parachute in an anvil (1 level) | No (anvil) |
 | Deflector on a shield | any shield and the deflector in an anvil (1 level) | No (anvil) |
@@ -144,6 +150,7 @@ The mod hands players its resource pack when they join, from a small web server 
 | `/gadgetsatchel give <player> nether_compass` | Operators | Gives a Nether compass |
 | `/gadgetsatchel give <player> fireball_deflector` | Operators | Gives a fireball deflector (fit it to a shield in an anvil) |
 | `/gadgetsatchel give <player> pet_containment_unit` | Operators | Gives an empty pet containment unit |
+| `/gadgetsatchel give <player> creature_catcher` | Operators | Gives an empty creature catcher |
 | `/gadgetsatchel parachute auto on\|off` | Every player | Turns parachute auto-open on or off for yourself |
 | `/gadgetsatchel set <section.key> [value]` | Operators | Shows or changes a setting, saved to the config file |
 | `/gadgetsatchel reload` | Operators | Reloads the config file |
@@ -200,6 +207,8 @@ The main settings and their defaults:
 | `fireball_deflector.shield_damage_per_deflect` | `1` | Shield durability used per fireball sent back |
 | `pet_containment_unit.owner_only` | `true` | Only a tamed pet's owner can let it out (farm animals: anyone) |
 | `pet_containment_unit.livestock` | the farm animals above | Untamed animals the unit also holds (entity ids) |
+| `creature_catcher.excluded` | the 4 bosses | Mobs the catcher never takes (entity ids) |
+| `creature_catcher.allowed` | empty | If set, the only mobs the catcher takes (entity ids) |
 
 ## Building
 
