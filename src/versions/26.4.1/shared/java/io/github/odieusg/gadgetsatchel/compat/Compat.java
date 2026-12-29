@@ -67,6 +67,10 @@ public final class Compat {
         return IntegerArgument.integer(min);
     }
 
+    public static ArgumentType<Integer> intArg(int min, int max) {
+        return IntegerArgument.integer(min, max);
+    }
+
     /** Who may use the operator-only /gadgetsatchel commands (permission level 2, like vanilla). */
     public static Predicate<CommandSourceStack> operatorRequirement() {
         return Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER));

@@ -60,6 +60,10 @@ public final class Compat {
         return IntegerArgumentType.integer(min);
     }
 
+    public static ArgumentType<Integer> intArg(int min, int max) {
+        return IntegerArgumentType.integer(min, max);
+    }
+
     /** Who may use the operator-only /gadgetsatchel commands (permission level 2, like vanilla). */
     public static Predicate<CommandSourceStack> operatorRequirement() {
         return Compat::isOperator;

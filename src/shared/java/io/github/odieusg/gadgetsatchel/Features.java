@@ -79,17 +79,17 @@ public final class Features {
             for (GadgetKind kind : GadgetKind.values()) {
                 // An optional amount at the end (1 to 64); left off, it's 1.
                 var literal = Commands.literal(kind.id()).executes(context -> give(context, kind, 0, 1))
-                        .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 64))
+                        .then(Commands.argument("amount", Compat.intArg(1, 64))
                                 .executes(context -> give(context, kind, 0,
-                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount"))));
+                                        context.getArgument("amount", Integer.class))));
                 if (kind.colored()) {
                     for (int color = 0; color < GadgetKind.COLORS.size(); color++) {
                         int chosen = color;
                         literal.then(Commands.literal(GadgetKind.COLORS.get(color))
                                 .executes(context -> give(context, kind, chosen, 1))
-                                .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 64))
+                                .then(Commands.argument("amount", Compat.intArg(1, 64))
                                         .executes(context -> give(context, kind, chosen,
-                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount")))));
+                                                context.getArgument("amount", Integer.class)))));
                     }
                 }
                 targets.then(literal);
