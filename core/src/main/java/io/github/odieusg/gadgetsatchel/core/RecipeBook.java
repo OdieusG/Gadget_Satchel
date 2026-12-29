@@ -28,6 +28,8 @@ public final class RecipeBook {
         JetpackSettings jetpack = new JetpackSettings(config);
         entries.put("jetpack", jetpack.enabled() && jetpack.recipe());
         entries.put("fuel_cell", jetpack.enabled() && jetpack.fuelRecipe());
+        NetherCompassSettings compass = new NetherCompassSettings(config);
+        entries.put("nether_compass", compass.enabled() && compass.recipe());
         return entries;
     }
 }

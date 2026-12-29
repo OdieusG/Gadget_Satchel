@@ -10,7 +10,8 @@ public interface FeatureSettings {
             OreDetectorSettings.DEFINITION,
             GrapplingHookSettings.DEFINITION,
             SleepingBagSettings.DEFINITION,
-            JetpackSettings.DEFINITION
+            JetpackSettings.DEFINITION,
+            NetherCompassSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

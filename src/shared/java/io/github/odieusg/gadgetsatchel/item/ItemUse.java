@@ -2,6 +2,7 @@ package io.github.odieusg.gadgetsatchel.item;
 
 import io.github.odieusg.gadgetsatchel.GadgetSatchelRuntime;
 import io.github.odieusg.gadgetsatchel.bag.SleepingBag;
+import io.github.odieusg.gadgetsatchel.compass.NetherCompass;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,6 +23,7 @@ public final class ItemUse {
         return switch (kind) {
             case GRAPPLING_HOOK -> GrapplingHook.use(player, hand, stack, GadgetSatchelRuntime.config());
             // The base items do nothing useful on their own; keep it that way.
+            case NETHER_COMPASS -> NetherCompass.use(player, stack, GadgetSatchelRuntime.config());
             case PARACHUTE, ORE_DETECTOR, SLEEPING_BAG, JETPACK, FUEL_CELL -> true;
         };
     }
@@ -35,6 +37,7 @@ public final class ItemUse {
             case SLEEPING_BAG -> SleepingBag.place(player, hand, stack, hit, GadgetSatchelRuntime.config());
             // The hook throws from the air handler (the client sends that next).
             case GRAPPLING_HOOK -> false;
+            case NETHER_COMPASS -> NetherCompass.useOn(player, hit.getBlockPos());
             case PARACHUTE, ORE_DETECTOR, JETPACK, FUEL_CELL -> false;
         };
     }

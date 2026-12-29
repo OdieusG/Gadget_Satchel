@@ -32,6 +32,9 @@ ITEMS = [  # (cmd offset, base item, model name)
     (5, "paper", "jetpack"),
     (6, "paper", "fuel_cell"),
 ]
+NETHER_COMPASS_CMD = CMD_BASE + 7
+# The compass's needle frames: frame i points (i - 16) / 32 of a turn clockwise from straight ahead.
+COMPASS_FRAMES = [(16 + i) % 32 for i in range(32)] + [16]
 for index, color in enumerate(COLORS):
     ITEMS.append((10 + index, "paper", "sleeping_bag_" + color))
     ITEMS.append((30 + index, "paper", "sleeping_bag_placed_" + color))
@@ -293,6 +296,42 @@ def fuel_cell():
     save(image, "fuel_cell")
 
 
+def nether_compass():
+    # A blackstone-and-gold compass whose needle glows like a blaze: 32 frames, one per direction.
+    import math
+    cx, cy = 7.5, 7.5
+    for frame in range(32):
+        image = canvas()
+        for y in range(16):
+            for x in range(16):
+                d = math.hypot(x - cx, y - cy)
+                if d <= 6.6:
+                    if d > 5.6:
+                        color = (226, 176, 52) if (x + y) % 3 else (176, 128, 30)
+                    elif d > 4.9:
+                        color = (60, 22, 24)
+                    else:
+                        color = (40, 34, 42) if (x * 3 + y) % 5 else (52, 44, 54)
+                    image.putpixel((x, y), color + (255,))
+        # Quartz marks at the four points.
+        for (x, y) in ((7, 3), (8, 3), (12, 7), (12, 8), (7, 12), (8, 12), (3, 7), (3, 8)):
+            image.putpixel((x, y), (232, 224, 214, 255))
+        turn = (frame - 16) / 32.0 * 2 * math.pi
+        dx, dy = math.sin(turn), -math.cos(turn)
+        steps = 9
+        for k in range(steps + 1):
+            t = k / steps
+            # Tail: quartz white; tip: blaze orange to yellow.
+            for length, color in ((-2.2, (236, 230, 220)), (4.3, (255, 120, 20))):
+                px = cx + dx * length * t
+                py = cy + dy * length * t
+                if length > 0 and t > 0.7:
+                    color = (255, 220, 80)
+                image.putpixel((int(round(px)), int(round(py))), color + (255,))
+        image.putpixel((int(round(cx)), int(round(cy))), (120, 30, 30, 255))
+        save(image, "nether_compass_%02d" % frame)
+
+
 def pack_icon():
     image = Image.new("RGBA", (64, 64), (40, 32, 24, 255))
     bag = [
@@ -353,6 +392,8 @@ def models():
     item_model("grappling_hook_blade", ["%s:item/grappling_hook_blade" % NS])
     item_model("jetpack", ["%s:item/jetpack" % NS])
     item_model("fuel_cell", ["%s:item/fuel_cell" % NS])
+    for frame in range(32):
+        item_model("nether_compass_%02d" % frame, ["%s:item/nether_compass_%02d" % (NS, frame)])
     for color in COLORS:
         item_model("sleeping_bag_" + color, ["%s:item/sleeping_bag_%s" % (NS, color)])
         placed_bag_model(color)
@@ -392,6 +433,41 @@ def base_item_definitions():
         write_json("assets/minecraft/items/%s.json" % base, definition)
 
 
+def compass_dispatch(target, prefix):
+    thresholds = [0.0] + [i + 0.5 for i in range(32)]
+    return {"type": "minecraft:range_dispatch", "property": "minecraft:compass", "scale": 32.0, "target": target,
+            "entries": [{"threshold": t, "model": {"type": "minecraft:model", "model": prefix % f}}
+                        for f, t in zip(COMPASS_FRAMES, thresholds)]}
+
+
+def compass_definitions():
+    """The compass needs its needle angle as well as our number, so it gets its own files."""
+    vanilla = "minecraft:item/compass_%02d"
+    ours = NS + ":item/nether_compass_%02d"
+    # 1.21.1 to 1.21.3: vanilla's angle overrides, then ours for our number, then vanilla again above it.
+    angles = [0.0] + [(2 * i + 1) / 64 for i in range(32)]
+    overrides = [{"predicate": {"angle": a}, "model": "item/compass" if f == 16 else "item/compass_%02d" % f}
+                 for a, f in zip(angles, COMPASS_FRAMES)]
+    overrides += [{"predicate": {"custom_model_data": NETHER_COMPASS_CMD, "angle": a}, "model": ours % f}
+                  for a, f in zip(angles, COMPASS_FRAMES)]
+    overrides += [{"predicate": {"custom_model_data": NETHER_COMPASS_CMD + 1, "angle": a}, "model": vanilla % f}
+                  for a, f in zip(angles, COMPASS_FRAMES)]
+    write_json("assets/minecraft/models/item/compass.json",
+               {"parent": "item/generated", "textures": {"layer0": "item/compass_16"}, "overrides": overrides})
+    # 1.21.4 and later: vanilla's own definition, with ours picked by our number.
+    plain = {"type": "minecraft:condition", "property": "minecraft:has_component",
+             "component": "minecraft:lodestone_tracker",
+             "on_true": compass_dispatch("lodestone", vanilla),
+             "on_false": {"type": "minecraft:select", "property": "minecraft:context_dimension",
+                          "cases": [{"when": "minecraft:overworld", "model": compass_dispatch("spawn", vanilla)}],
+                          "fallback": compass_dispatch("none", vanilla)}}
+    write_json("assets/minecraft/items/compass.json", {"model": {
+        "type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
+        "entries": [{"threshold": NETHER_COMPASS_CMD, "model": compass_dispatch("lodestone", ours)},
+                    {"threshold": NETHER_COMPASS_CMD + 1, "model": plain}],
+        "fallback": plain}})
+
+
 def main():
     if os.path.isdir(os.path.join(ROOT, "assets")):
         shutil.rmtree(os.path.join(ROOT, "assets"))
@@ -401,9 +477,11 @@ def main():
     sleeping_bags()
     jetpack()
     fuel_cell()
+    nether_compass()
     pack_icon()
     models()
     base_item_definitions()
+    compass_definitions()
 
 
 if __name__ == "__main__":

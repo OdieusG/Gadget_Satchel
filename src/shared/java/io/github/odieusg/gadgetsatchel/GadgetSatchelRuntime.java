@@ -7,6 +7,7 @@ import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
 import io.github.odieusg.gadgetsatchel.item.Chestplates;
 import io.github.odieusg.gadgetsatchel.item.Recipes;
 import io.github.odieusg.gadgetsatchel.jetpack.Jetpack;
+import io.github.odieusg.gadgetsatchel.compass.NetherCompass;
 import io.github.odieusg.gadgetsatchel.pack.PackSender;
 import io.github.odieusg.gadgetsatchel.parachute.Parachute;
 import net.minecraft.server.MinecraftServer;
@@ -73,6 +74,7 @@ public final class GadgetSatchelRuntime {
             if (!now.contains(gone)) {
                 Parachute.forget(gone);
                 Jetpack.forget(gone);
+                NetherCompass.forget(gone);
                 OreDetector.forget(gone, config);
                 GrapplingHook.forget(gone);
                 SleepingBag.forget(gone);

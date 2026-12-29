@@ -28,6 +28,7 @@ final class PaperFeatures {
     private final PaperGrapplingHook hook;
     private final PaperSleepingBag bag;
     private final PaperJetpack jetpack;
+    private final PaperNetherCompass compass;
 
     PaperFeatures(PaperEntrypoint plugin, ConfigManager config) {
         this.config = config;
@@ -37,6 +38,7 @@ final class PaperFeatures {
         bag = new PaperSleepingBag(config);
         jetpack = new PaperJetpack(config, parachute);
         parachute.setJetpack(jetpack);
+        compass = new PaperNetherCompass(config);
         PaperWorkstations workstations = new PaperWorkstations(config, parachute);
         workstations.addCraftingRule((recipe, matrix) -> {
             if (!recipe.equals("parachute")) {
@@ -49,6 +51,7 @@ final class PaperFeatures {
         workstations.addCraftingRule(hook::craft);
         workstations.addCraftingRule(bag::craft);
         workstations.addCraftingRule(jetpack::craft);
+        workstations.addCraftingRule(compass::craft);
         workstations.addAnvilRule(hook::anvil);
         workstations.addAnvilRule(jetpack::anvil);
         var events = plugin.getServer().getPluginManager();
@@ -56,6 +59,7 @@ final class PaperFeatures {
         events.registerEvents(hook, plugin);
         events.registerEvents(bag, plugin);
         events.registerEvents(jetpack, plugin);
+        events.registerEvents(compass, plugin);
         events.registerEvents(workstations, plugin);
         events.registerEvents(new org.bukkit.event.Listener() {
             @org.bukkit.event.EventHandler
@@ -80,6 +84,7 @@ final class PaperFeatures {
             bookGeneration = generation;
             bookUpToDate.clear();
         }
+        compass.tick();
         bookUpToDate.retainAll(players.stream().map(Player::getUniqueId).toList());
         for (Player player : players) {
             if (bookUpToDate.add(player.getUniqueId())) {
@@ -116,6 +121,9 @@ final class PaperFeatures {
         if (kind == GadgetKind.GRAPPLING_HOOK) {
             return PaperGrapplingHook.prepare(stack, new GrapplingHookSettings(config));
         }
+        if (kind == GadgetKind.NETHER_COMPASS) {
+            return PaperNetherCompass.prepare(stack, new io.github.odieusg.gadgetsatchel.core.NetherCompassSettings(config));
+        }
         if (kind == GadgetKind.FUEL_CELL) {
             return PaperJetpack.prepareFuelCell(stack, new io.github.odieusg.gadgetsatchel.core.JetpackSettings(config));
         }
@@ -148,6 +156,8 @@ final class PaperFeatures {
                 Map.of('I', Material.IRON_INGOT, 'R', Material.REDSTONE_BLOCK, 'H', Material.HOPPER, 'B', Material.BLAZE_ROD));
         PaperRecipes.shapeless("fuel_cell", PaperItems.create(GadgetKind.FUEL_CELL, 0),
                 Map.of(Material.GLASS_BOTTLE, 1, Material.GHAST_TEAR, 1, Material.BLAZE_POWDER, 4));
+        PaperRecipes.shaped("nether_compass", PaperItems.create(GadgetKind.NETHER_COMPASS, 0), new String[] {"QPQ", "BCB", "QBQ"},
+                Map.of('Q', Material.QUARTZ, 'P', Material.ENDER_PEARL, 'B', Material.BLAZE_POWDER, 'C', Material.COMPASS));
     }
 
     private PaperEntrypoint.PaperSubcommand giveCommand() {

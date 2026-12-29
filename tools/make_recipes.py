@@ -81,6 +81,10 @@ RECIPES = {
                       "minecraft:paper", "jetpack", "Jetpack", MODEL_BASE + 5),
     "fuel_cell": shapeless(["minecraft:glass_bottle", "minecraft:ghast_tear"] + ["minecraft:blaze_powder"] * 4,
                            "minecraft:paper", "fuel_cell", "Jetpack Fuel Cell", MODEL_BASE + 6),
+    "nether_compass": shaped(["QPQ", "BCB", "QBQ"],
+                             {"Q": "minecraft:quartz", "P": "minecraft:ender_pearl",
+                              "B": "minecraft:blaze_powder", "C": "minecraft:compass"},
+                             "minecraft:compass", "nether_compass", "Nether Compass", MODEL_BASE + 7),
 }
 for dust in range(1, 9):
     RECIPES["ore_detector_refill_dust_%d" % dust] = shapeless(

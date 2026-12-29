@@ -161,6 +161,41 @@ public final class Compat {
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE, x, y, z, 1, 0.12, 0.05, 0.12, 0.01);
     }
 
+    /**
+     * The nearest structure {@code id} within {@code regions} placement regions that no map or compass
+     * has found yet, or null. Like an explorer map, finding one marks it as found.
+     */
+    public static net.minecraft.core.BlockPos findStructure(ServerLevel level, String id, net.minecraft.core.BlockPos from, int regions) {
+        var holder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)
+                .get(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, ResourceLocation.parse(id)));
+        if (holder.isEmpty()) {
+            return null;
+        }
+        var found = level.getChunkSource().getGenerator().findNearestMapStructure(level,
+                net.minecraft.core.HolderSet.direct(holder.get()), from, regions, true);
+        return found == null ? null : found.getFirst();
+    }
+
+    public static boolean isNether(ServerLevel level) {
+        return level.dimension() == net.minecraft.world.level.Level.NETHER;
+    }
+
+    /** Points a compass at {@code pos} in {@code level} (null clears it), without needing a lodestone there. */
+    public static void pointCompass(ItemStack stack, ServerLevel level, net.minecraft.core.BlockPos pos) {
+        if (pos == null) {
+            stack.remove(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER);
+            return;
+        }
+        stack.set(net.minecraft.core.component.DataComponents.LODESTONE_TRACKER,
+                new net.minecraft.world.item.component.LodestoneTracker(
+                        java.util.Optional.of(net.minecraft.core.GlobalPos.of(level.dimension(), pos)), false));
+        stack.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+    }
+
+    public static boolean isLodestone(ServerLevel level, net.minecraft.core.BlockPos pos) {
+        return blockId(level.getBlockState(pos)).equals("minecraft:lodestone");
+    }
+
     public static void setVelocity(Entity entity, double x, double y, double z) {
         entity.setDeltaMovement(x, y, z);
         entity.hurtMarked = true;

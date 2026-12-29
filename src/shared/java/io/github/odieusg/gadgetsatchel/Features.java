@@ -10,6 +10,8 @@ import io.github.odieusg.gadgetsatchel.core.OreDetectorSettings;
 import io.github.odieusg.gadgetsatchel.detector.OreDetector;
 import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
 import io.github.odieusg.gadgetsatchel.jetpack.Jetpack;
+import io.github.odieusg.gadgetsatchel.compass.NetherCompass;
+import io.github.odieusg.gadgetsatchel.core.NetherCompassSettings;
 import io.github.odieusg.gadgetsatchel.core.JetpackSettings;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.ParachuteSettings;
@@ -57,6 +59,9 @@ public final class Features {
 
         // Jetpack
         Jetpack.register();
+
+        // Nether compass
+        NetherCompass.register();
 
         // Admin: give any item.
         GadgetSatchelCommands.addSubcommands(root -> {
@@ -112,6 +117,9 @@ public final class Features {
             }
             if (kind == GadgetKind.GRAPPLING_HOOK) {
                 return GrapplingHook.prepare(stack, new GrapplingHookSettings(config));
+            }
+            if (kind == GadgetKind.NETHER_COMPASS) {
+                return NetherCompass.prepare(stack, new NetherCompassSettings(config));
             }
             if (kind == GadgetKind.FUEL_CELL) {
                 return Jetpack.prepareFuelCell(stack, new JetpackSettings(config));
