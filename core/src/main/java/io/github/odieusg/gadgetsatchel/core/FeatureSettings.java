@@ -6,6 +6,7 @@ import java.util.List;
 public interface FeatureSettings {
     List<FeatureSettings> ALL = List.of(
             ResourcePackSettings.DEFINITION,
+            StackingSettings.DEFINITION,
             ParachuteSettings.DEFINITION,
             OreDetectorSettings.DEFINITION,
             GrapplingHookSettings.DEFINITION,

@@ -118,6 +118,7 @@ final class PaperCreatureCatcher implements Listener {
         String saved = snapshot.getAsString();
         Component name = target.name();
         target.remove();
+        PaperItems.useOne(player, hand, stack); // a full unit is its own item
         PaperItems.edit(stack, meta -> {
             meta.getPersistentDataContainer().set(CREATURE, PersistentDataType.STRING, saved);
             meta.setCustomModelData(GadgetKind.CATCHER_FULL_MODEL);
@@ -163,6 +164,7 @@ final class PaperCreatureCatcher implements Listener {
             PaperItems.setLoreLine(meta, CreatureCatcherSettings.HOLDS_PREFIX, null);
         });
         prepare(stack);
+        PaperItems.makeFresh(stack); // empty again, so it stacks with new ones
         player.getInventory().setItem(event.getHand(), stack);
         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.2f);
     }

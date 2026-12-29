@@ -14,6 +14,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.FireworkEffectMeta;
@@ -52,8 +53,12 @@ final class PaperOreDetector {
     }
 
     static ItemStack prepare(ItemStack stack, OreDetectorSettings settings) {
-        long capacity = Battery.capacity(settings.batterySeconds());
-        write(stack, charge(stack, settings), capacity);
+        if (PaperItems.getLong(stack, CHARGE, -1) >= 0) {
+            write(stack, charge(stack, settings), Battery.capacity(settings.batterySeconds()));
+        } else {
+            // New and unused: a full battery, and it still stacks with other new detectors.
+            PaperItems.edit(stack, meta -> PaperItems.setLoreLine(meta, "Battery: ", PaperItems.line("Battery: 100%")));
+        }
         if (PaperItems.getInt(stack, LIGHT, -1) < 0) {
             setLight(stack, settings.offColor());
         }
@@ -120,6 +125,10 @@ final class PaperOreDetector {
             return new ItemStack(Material.AIR);
         }
         long charged = blocks > 0 ? capacity : Battery.add(charge, capacity, settings.redstoneChargePercent() * dust);
+        if (charged >= capacity) {
+            // Full again: as good as new, so it stacks with new detectors.
+            return prepare(PaperItems.create(GadgetKind.ORE_DETECTOR, 0), settings);
+        }
         ItemStack out = detector.clone();
         out.setAmount(1);
         write(out, charged, capacity);
@@ -162,6 +171,12 @@ final class PaperOreDetector {
         }
         if (stack == null) {
             return;
+        }
+        if (stack.getAmount() > 1 || PaperItems.getLong(stack, CHARGE, -1) < 0) {
+            // Holding it uses the battery, so it becomes its own item.
+            stack = PaperItems.useOne(player, slot == 40 ? EquipmentSlot.OFF_HAND : EquipmentSlot.HAND, stack);
+            held.remove(id);
+            current = null;
         }
         long capacity = Battery.capacity(settings.batterySeconds());
         if (current == null) {

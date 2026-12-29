@@ -78,6 +78,7 @@ public final class NetherCompass {
         String next = NetherCompassSettings.next(lookingFor(stack));
         BlockPos found = Compat.findStructure(level, NetherCompassSettings.structureId(next), player.blockPosition(),
                 settings.searchRegions());
+        GadgetItems.useOne(player, stack); // a compass that has searched points its own way
         GadgetItems.edit(stack, tag -> tag.putString(LOOKING_FOR, next));
         prepare(stack, settings);
         Compat.pointCompass(stack, level, found);

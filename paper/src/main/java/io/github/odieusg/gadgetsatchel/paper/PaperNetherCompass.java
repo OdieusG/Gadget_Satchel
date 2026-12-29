@@ -90,13 +90,13 @@ final class PaperNetherCompass implements Listener {
         }
         event.setCancelled(true);
         // The event's item is a copy: edit it, then put it back in the hand it came from.
-        if (search(player, stack) && event.getHand() != null) {
+        if (search(player, stack, event.getHand()) && event.getHand() != null) {
             player.getInventory().setItem(event.getHand(), stack);
         }
     }
 
     /** True when the compass changed. */
-    private boolean search(Player player, ItemStack stack) {
+    private boolean search(Player player, ItemStack stack, org.bukkit.inventory.EquipmentSlot hand) {
         NetherCompassSettings settings = new NetherCompassSettings(config);
         if (!settings.enabled()) {
             return false;
@@ -121,6 +121,9 @@ final class PaperNetherCompass implements Listener {
         StructureSearchResult result = world.locateNearestStructure(player.getLocation(), structure, settings.searchRegions(), true);
         Location found = result == null ? null : result.getLocation();
         String label = NetherCompassSettings.label(next);
+        if (hand != null) {
+            PaperItems.useOne(player, hand, stack); // a compass that has searched points its own way
+        }
         PaperItems.edit(stack, meta -> {
             meta.getPersistentDataContainer().set(LOOKING_FOR, PersistentDataType.STRING, next);
             PaperItems.setLoreLine(meta, NetherCompassSettings.HINT_PREFIX,

@@ -56,6 +56,8 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.3.0.zip` and
 
 ## Items
 
+New items stack, 16 to a slot by default (`stacking.stack_size`). An item splits off on its own once it's used: an ore detector you've held, a grappling hook you've thrown, a Nether compass that has searched, or a pet unit or creature catcher holding an animal. A fully recharged detector, a fully repaired hook and an emptied unit stack again. Sleeping bags stack only with the same colour. Fuel cells have their own stack size.
+
 ### Parachute
 - **Craft:** 4 phantom membrane, 4 string, 1 leather (`MSM / SLS / MSM`).
 - **Fit:** put any chestplate and a parachute in an anvil. The chestplate becomes "Iron Chestplate with Parachute" (and so on) and its tooltip shows the uses left (5 by default).
@@ -156,7 +158,7 @@ The mod hands players its resource pack when they join, from a small web server 
 | `/gadgetsatchel reload` | Operators | Reloads the config file |
 | `/gadgetsatchel pack` | Operators | Shows where the resource pack is served from |
 
-Every give takes an optional amount at the end, 1 to 64 (1 if it's left off), for example `/gadgetsatchel give Steve sleeping_bag red 5`. Items that don't stack arrive one per slot; anything that doesn't fit drops at the player's feet.
+Every give takes an optional amount at the end, 1 to 64 (1 if it's left off), for example `/gadgetsatchel give Steve sleeping_bag red 5`. Items arrive in stacks; anything that doesn't fit drops at the player's feet.
 
 `<player>` is a player's name; on Fabric, NeoForge and Forge it can also be a selector such as `@s`. Colours: white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black. There is no give command for a chestplate with a parachute: put a chestplate and a parachute in an anvil. On Paper the operator commands need the `gadgetsatchel.admin` permission, which operators have.
 
@@ -179,6 +181,7 @@ The main settings and their defaults:
 | `resource_pack.public_host` | empty | Address players download the pack from; empty uses the address they joined with |
 | `resource_pack.url` | empty | Your own link to the pack zip instead of the built-in server |
 | `resource_pack.required` | `false` | Kick players who decline the pack |
+| `stacking.stack_size` | `16` | New, unused items per inventory slot (1 to 64) |
 | `parachute.uses` | `5` | Openings before a parachute is used up |
 | `parachute.auto_open_fall_blocks` | `5` | Opens after falling more than this many blocks |
 | `parachute.fall_speed` | `0.1` | Fastest fall under an open parachute, in blocks per tick (0.1 is 2 blocks a second) |

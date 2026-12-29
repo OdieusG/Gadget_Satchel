@@ -138,6 +138,7 @@ public final class PetUnit {
         }
         Component name = target.getName();
         target.discard();
+        GadgetItems.useOne(player, stack); // a full unit is its own item
         GadgetItems.edit(stack, tag -> {
             tag.put(PET, saved);
             tag.putString(OWNER, pet ? player.getUUID().toString() : "");
@@ -182,6 +183,7 @@ public final class PetUnit {
         Compat.setModel(stack, GadgetKind.PET_UNIT.model(0));
         GadgetItems.setLoreLine(stack, PetUnitSettings.HOLDS_PREFIX, null);
         prepare(stack);
+        GadgetItems.makeFresh(stack); // empty again, so it stacks with new ones
         Compat.playSound(player, "minecraft:entity.enderman.teleport", 0.8f, 1.0f);
         return true;
     }

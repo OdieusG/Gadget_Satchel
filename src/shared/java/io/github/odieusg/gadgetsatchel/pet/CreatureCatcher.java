@@ -92,6 +92,7 @@ public final class CreatureCatcher {
         }
         Component name = target.getName();
         target.discard();
+        GadgetItems.useOne(player, stack); // a full catcher is its own item
         GadgetItems.edit(stack, tag -> tag.put(CREATURE, saved));
         Compat.setModel(stack, GadgetKind.CATCHER_FULL_MODEL);
         GadgetItems.setLoreLine(stack, "Empty", null);
@@ -126,6 +127,7 @@ public final class CreatureCatcher {
         Compat.setModel(stack, GadgetKind.CREATURE_CATCHER.model(0));
         GadgetItems.setLoreLine(stack, CreatureCatcherSettings.HOLDS_PREFIX, null);
         prepare(stack);
+        GadgetItems.makeFresh(stack); // empty again, so it stacks with new ones
         Compat.playSound(player, "minecraft:entity.enderman.teleport", 0.8f, 1.2f);
         return true;
     }
