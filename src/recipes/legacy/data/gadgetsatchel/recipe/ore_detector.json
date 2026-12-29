@@ -28,7 +28,9 @@
         "gadgetsatchel": {
           "recipe": "ore_detector"
         }
-      }
+      },
+      "minecraft:item_name": "{\"text\": \"Ore Detector\"}",
+      "minecraft:custom_model_data": 4810002
     }
   }
 }

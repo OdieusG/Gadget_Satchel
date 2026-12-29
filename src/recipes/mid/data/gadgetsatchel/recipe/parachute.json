@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MSM",
+    "SLS",
+    "MSM"
+  ],
+  "key": {
+    "M": "minecraft:phantom_membrane",
+    "S": "minecraft:string",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "minecraft:paper",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "gadgetsatchel": {
+          "recipe": "parachute"
+        }
+      },
+      "minecraft:item_name": "{\"text\": \"Parachute\"}"
+    }
+  }
+}

@@ -10,10 +10,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -254,5 +256,18 @@ public final class Compat {
     public static void wake(ServerPlayer player) {
         player.stopSleepInBed(true, true);
         serverLevel(player).updateSleepingPlayerList();
+    }
+
+    /** Puts recipes in the player's recipe book (known = true) or takes them out. Unknown ids are skipped. */
+    public static void setRecipesKnown(ServerPlayer player, java.util.List<String> ids, boolean known) {
+        java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> holders = new java.util.ArrayList<>();
+        for (String id : ids) {
+            serverLevel(player).recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, ResourceLocation.parse(id))).ifPresent(holders::add);
+        }
+        if (known) {
+            player.awardRecipes(holders);
+        } else {
+            player.resetRecipes(holders);
+        }
     }
 }

@@ -257,4 +257,17 @@ public final class Compat {
         player.stopSleepInBed(true, true);
         serverLevel(player).updateSleepingPlayerList();
     }
+
+    /** Puts recipes in the player's recipe book (known = true) or takes them out. Unknown ids are skipped. */
+    public static void setRecipesKnown(ServerPlayer player, java.util.List<String> ids, boolean known) {
+        java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> holders = new java.util.ArrayList<>();
+        for (String id : ids) {
+            serverLevel(player).getServer().getRecipeManager().byKey(ResourceLocation.parse(id)).ifPresent(holders::add);
+        }
+        if (known) {
+            player.awardRecipes(holders);
+        } else {
+            player.resetRecipes(holders);
+        }
+    }
 }

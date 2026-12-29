@@ -10,16 +10,17 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -31,6 +32,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.component.FireworkExplosion;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
@@ -254,5 +256,18 @@ public final class Compat {
     public static void wake(ServerPlayer player) {
         player.stopSleepInBed(true, true);
         serverLevel(player).updateSleepingPlayerList();
+    }
+
+    /** Puts recipes in the player's recipe book (known = true) or takes them out. Unknown ids are skipped. */
+    public static void setRecipesKnown(ServerPlayer player, java.util.List<String> ids, boolean known) {
+        java.util.List<net.minecraft.world.item.crafting.RecipeHolder<?>> holders = new java.util.ArrayList<>();
+        for (String id : ids) {
+            serverLevel(player).recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, ResourceLocation.parse(id))).ifPresent(holders::add);
+        }
+        if (known) {
+            player.awardRecipes(holders);
+        } else {
+            player.resetRecipes(holders);
+        }
     }
 }

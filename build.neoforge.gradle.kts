@@ -28,10 +28,10 @@ sourceSets {
             rootProject.file("src/versions/$minecraftVersion/neoforge/java")
         ))
         java.srcDir(layout.buildDirectory.dir("generated/sources/buildInfo/java"))
-        // Recipes: Minecraft 1.21.1 writes ingredients as {"item": ...}; 1.21.2 and later as plain ids.
+        // Recipes: 1.21.1, 1.21.2-1.21.4 and 1.21.5+ each read recipe files a little differently (see tools/make_recipes.py).
         resources.setSrcDirs(listOf(
             rootProject.file("src/main/resources"),
-            rootProject.file(if (minecraftVersion == "1.21.1") "src/recipes/legacy" else "src/recipes/modern")
+            rootProject.file(when (minecraftVersion) { "1.21.1" -> "src/recipes/legacy"; "1.21.4" -> "src/recipes/mid"; else -> "src/recipes/modern" })
         ))
     }
 }

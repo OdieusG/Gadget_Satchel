@@ -20,6 +20,14 @@
         "gadgetsatchel": {
           "recipe": "grappling_hook"
         }
+      },
+      "minecraft:item_name": {
+        "text": "Grappling Hook"
+      },
+      "minecraft:custom_model_data": {
+        "floats": [
+          4810003.0
+        ]
       }
     }
   }

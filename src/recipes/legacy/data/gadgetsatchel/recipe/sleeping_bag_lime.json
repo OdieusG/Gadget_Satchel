@@ -21,7 +21,9 @@
         "gadgetsatchel": {
           "recipe": "sleeping_bag_lime"
         }
-      }
+      },
+      "minecraft:item_name": "{\"text\": \"Lime Sleeping Bag\"}",
+      "minecraft:custom_model_data": 4810015
     }
   }
 }

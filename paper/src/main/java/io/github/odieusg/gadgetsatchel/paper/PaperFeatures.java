@@ -4,16 +4,21 @@ import io.github.odieusg.gadgetsatchel.core.ConfigManager;
 import io.github.odieusg.gadgetsatchel.core.GadgetKind;
 import io.github.odieusg.gadgetsatchel.core.GrapplingHookSettings;
 import io.github.odieusg.gadgetsatchel.core.OreDetectorSettings;
+import io.github.odieusg.gadgetsatchel.core.RecipeBook;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 /** Wires each item on Paper: listeners, recipes, the tick and the give command. */
 final class PaperFeatures {
@@ -58,14 +63,38 @@ final class PaperFeatures {
         plugin.addSubcommand(giveCommand());
     }
 
+    /** Players whose recipe book is up to date, and the config generation it matches. */
+    private final Set<UUID> bookUpToDate = new HashSet<>();
+    private int bookGeneration = -1;
+
     private void tick() {
         var players = Bukkit.getOnlinePlayers();
+        int generation = config.generation();
+        if (generation != bookGeneration) {
+            bookGeneration = generation;
+            bookUpToDate.clear();
+        }
+        bookUpToDate.retainAll(players.stream().map(Player::getUniqueId).toList());
         for (Player player : players) {
+            if (bookUpToDate.add(player.getUniqueId())) {
+                updateBook(player);
+            }
             parachute.tick(player);
         }
         detector.tickAll(players);
         hook.tickAll(players);
         bag.tickAll(players);
+    }
+
+    /** Shows the player our recipes in their recipe book, or takes out the ones that are turned off. */
+    private void updateBook(Player player) {
+        List<NamespacedKey> shown = new ArrayList<>();
+        List<NamespacedKey> hidden = new ArrayList<>();
+        for (Map.Entry<String, Boolean> entry : RecipeBook.entries(config).entrySet()) {
+            (entry.getValue() ? shown : hidden).add(PaperItems.key(entry.getKey()));
+        }
+        player.discoverRecipes(shown);
+        player.undiscoverRecipes(hidden);
     }
 
     void stop() {

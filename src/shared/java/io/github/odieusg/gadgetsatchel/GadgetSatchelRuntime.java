@@ -4,6 +4,7 @@ import io.github.odieusg.gadgetsatchel.bag.SleepingBag;
 import io.github.odieusg.gadgetsatchel.core.ConfigManager;
 import io.github.odieusg.gadgetsatchel.detector.OreDetector;
 import io.github.odieusg.gadgetsatchel.hook.GrapplingHook;
+import io.github.odieusg.gadgetsatchel.item.Recipes;
 import io.github.odieusg.gadgetsatchel.pack.PackSender;
 import io.github.odieusg.gadgetsatchel.parachute.Parachute;
 import net.minecraft.server.MinecraftServer;
@@ -19,6 +20,8 @@ public final class GadgetSatchelRuntime {
     private static ConfigManager config;
     private static final Set<UUID> online = new HashSet<>();
     private static long ticks;
+    /** Config generation the players' recipe books were last brought up to date with. */
+    private static int bookGeneration = -1;
 
     private GadgetSatchelRuntime() {
     }
@@ -44,12 +47,18 @@ public final class GadgetSatchelRuntime {
         if (ticks % 20 == 1) {
             PackSender.ensureServer(config);
         }
+        int generation = config.generation();
+        boolean settingsChanged = generation != bookGeneration;
+        bookGeneration = generation;
         Set<UUID> now = new HashSet<>();
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             UUID id = player.getUUID();
             now.add(id);
             if (!online.contains(id)) {
                 PackSender.send(player, config);
+            }
+            if (!online.contains(id) || settingsChanged) {
+                Recipes.updateBook(player, config);
             }
             Parachute.returnParachutes(player);
             Parachute.tick(player, config);

@@ -1,0 +1,30 @@
+package io.github.odieusg.gadgetsatchel.core;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Which of our recipes go in the players' recipe book. Each one is shown while its item and its
+ * recipe are both turned on, and taken out again when either is turned off. The ore detector's
+ * refills stay out: any firework star would fit them, which would only confuse the book.
+ */
+public final class RecipeBook {
+    private RecipeBook() {
+    }
+
+    /** Recipe name (without the namespace) to whether it should be in the book right now. */
+    public static Map<String, Boolean> entries(ConfigManager config) {
+        Map<String, Boolean> entries = new LinkedHashMap<>();
+        ParachuteSettings parachute = new ParachuteSettings(config);
+        entries.put("parachute", parachute.enabled() && parachute.recipe());
+        OreDetectorSettings detector = new OreDetectorSettings(config);
+        entries.put("ore_detector", detector.enabled() && detector.recipe());
+        GrapplingHookSettings hook = new GrapplingHookSettings(config);
+        entries.put("grappling_hook", hook.enabled() && hook.recipe());
+        SleepingBagSettings bag = new SleepingBagSettings(config);
+        for (String color : GadgetKind.COLORS) {
+            entries.put("sleeping_bag_" + color, bag.enabled() && bag.recipe());
+        }
+        return entries;
+    }
+}

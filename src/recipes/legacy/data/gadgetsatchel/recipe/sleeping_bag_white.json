@@ -21,7 +21,9 @@
         "gadgetsatchel": {
           "recipe": "sleeping_bag_white"
         }
-      }
+      },
+      "minecraft:item_name": "{\"text\": \"White Sleeping Bag\"}",
+      "minecraft:custom_model_data": 4810010
     }
   }
 }

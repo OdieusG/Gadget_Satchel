@@ -25,7 +25,9 @@
         "gadgetsatchel": {
           "recipe": "parachute"
         }
-      }
+      },
+      "minecraft:item_name": "{\"text\": \"Parachute\"}",
+      "minecraft:custom_model_data": 4810001
     }
   }
 }

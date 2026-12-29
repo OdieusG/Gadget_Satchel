@@ -17,6 +17,14 @@
         "gadgetsatchel": {
           "recipe": "sleeping_bag_cyan"
         }
+      },
+      "minecraft:item_name": {
+        "text": "Cyan Sleeping Bag"
+      },
+      "minecraft:custom_model_data": {
+        "floats": [
+          4810019.0
+        ]
       }
     }
   }
