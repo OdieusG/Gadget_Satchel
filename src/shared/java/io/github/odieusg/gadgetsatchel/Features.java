@@ -63,6 +63,9 @@ public final class Features {
         // Nether compass
         NetherCompass.register();
 
+        // Fireball deflector (shield upgrade)
+        io.github.odieusg.gadgetsatchel.shield.FireballShield.register();
+
         // Admin: give any item.
         GadgetSatchelCommands.addSubcommands(root -> {
             LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give").requires(Compat.operatorRequirement());

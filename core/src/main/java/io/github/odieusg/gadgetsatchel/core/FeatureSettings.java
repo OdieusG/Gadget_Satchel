@@ -11,7 +11,8 @@ public interface FeatureSettings {
             GrapplingHookSettings.DEFINITION,
             SleepingBagSettings.DEFINITION,
             JetpackSettings.DEFINITION,
-            NetherCompassSettings.DEFINITION
+            NetherCompassSettings.DEFINITION,
+            FireballShieldSettings.DEFINITION
     );
 
     void define(ConfigManager.Builder builder);

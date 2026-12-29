@@ -30,6 +30,8 @@ public final class RecipeBook {
         entries.put("fuel_cell", jetpack.enabled() && jetpack.fuelRecipe());
         NetherCompassSettings compass = new NetherCompassSettings(config);
         entries.put("nether_compass", compass.enabled() && compass.recipe());
+        FireballShieldSettings deflector = new FireballShieldSettings(config);
+        entries.put("fireball_deflector", deflector.enabled() && deflector.recipe());
         return entries;
     }
 }

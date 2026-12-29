@@ -26,6 +26,13 @@
         }
       },
       {
+        "threshold": 4810008,
+        "model": {
+          "type": "minecraft:model",
+          "model": "gadgetsatchel:item/fireball_deflector"
+        }
+      },
+      {
         "threshold": 4810010,
         "model": {
           "type": "minecraft:model",

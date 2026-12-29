@@ -39,6 +39,7 @@ final class PaperFeatures {
         jetpack = new PaperJetpack(config, parachute);
         parachute.setJetpack(jetpack);
         compass = new PaperNetherCompass(config);
+        PaperFireballShield deflector = new PaperFireballShield(config);
         PaperWorkstations workstations = new PaperWorkstations(config, parachute);
         workstations.addCraftingRule((recipe, matrix) -> {
             if (!recipe.equals("parachute")) {
@@ -52,6 +53,8 @@ final class PaperFeatures {
         workstations.addCraftingRule(bag::craft);
         workstations.addCraftingRule(jetpack::craft);
         workstations.addCraftingRule(compass::craft);
+        workstations.addCraftingRule(deflector::craft);
+        workstations.addAnvilRule(deflector::anvil);
         workstations.addAnvilRule(hook::anvil);
         workstations.addAnvilRule(jetpack::anvil);
         var events = plugin.getServer().getPluginManager();
@@ -60,6 +63,7 @@ final class PaperFeatures {
         events.registerEvents(bag, plugin);
         events.registerEvents(jetpack, plugin);
         events.registerEvents(compass, plugin);
+        events.registerEvents(deflector, plugin);
         events.registerEvents(workstations, plugin);
         events.registerEvents(new org.bukkit.event.Listener() {
             @org.bukkit.event.EventHandler
@@ -158,6 +162,8 @@ final class PaperFeatures {
                 Map.of(Material.GLASS_BOTTLE, 1, Material.GHAST_TEAR, 1, Material.BLAZE_POWDER, 4));
         PaperRecipes.shaped("nether_compass", PaperItems.create(GadgetKind.NETHER_COMPASS, 0), new String[] {"QPQ", "BCB", "QBQ"},
                 Map.of('Q', Material.QUARTZ, 'P', Material.ENDER_PEARL, 'B', Material.BLAZE_POWDER, 'C', Material.COMPASS));
+        PaperRecipes.shaped("fireball_deflector", PaperItems.create(GadgetKind.FIREBALL_DEFLECTOR, 0), new String[] {"MMM", "MBM", "MMM"},
+                Map.of('M', Material.MAGMA_CREAM, 'B', Material.BLAZE_ROD));
     }
 
     private PaperEntrypoint.PaperSubcommand giveCommand() {

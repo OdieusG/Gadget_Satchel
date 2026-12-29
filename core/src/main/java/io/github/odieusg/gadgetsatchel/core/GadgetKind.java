@@ -15,7 +15,8 @@ public enum GadgetKind {
     SLEEPING_BAG("sleeping_bag", "minecraft:paper", 10, "Sleeping Bag", true),
     JETPACK("jetpack", "minecraft:paper", 5, "Jetpack", false),
     FUEL_CELL("fuel_cell", "minecraft:paper", 6, "Jetpack Fuel Cell", false),
-    NETHER_COMPASS("nether_compass", "minecraft:compass", 7, "Nether Compass", false);
+    NETHER_COMPASS("nether_compass", "minecraft:compass", 7, "Nether Compass", false),
+    FIREBALL_DEFLECTOR("fireball_deflector", "minecraft:paper", 8, "Fireball Deflector", false);
 
     public static final int MODEL_BASE = 4810000;
     /** The thrown hook's blade, shown while it flies. */

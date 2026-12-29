@@ -31,6 +31,7 @@ ITEMS = [  # (cmd offset, base item, model name)
     (4, "carrot_on_a_stick", "grappling_hook_blade"),
     (5, "paper", "jetpack"),
     (6, "paper", "fuel_cell"),
+    (8, "paper", "fireball_deflector"),
 ]
 NETHER_COMPASS_CMD = CMD_BASE + 7
 # The compass's needle frames: frame i points (i - 16) / 32 of a turn clockwise from straight ahead.
@@ -296,6 +297,27 @@ def fuel_cell():
     save(image, "fuel_cell")
 
 
+def fireball_deflector():
+    # A round plate of cooled magma, glowing cracks, with a blaze rod boss in the middle.
+    import math
+    image = canvas()
+    for y in range(16):
+        for x in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            if d <= 7.0:
+                if d > 6.0:
+                    color = (70, 34, 20)
+                elif (x * 7 + y * 3) % 11 == 0 or (x + y * 5) % 13 == 0:
+                    color = (255, 150, 40)
+                else:
+                    color = (120, 48, 30) if (x + y) % 2 else (140, 58, 34)
+                image.putpixel((x, y), color + (255,))
+    for y in range(5, 11):
+        for x in range(6, 10):
+            image.putpixel((x, y), ((255, 214, 80) if x in (7, 8) else (214, 140, 30)) + (255,))
+    save(image, "fireball_deflector")
+
+
 def nether_compass():
     # A blackstone-and-gold compass whose needle glows like a blaze: 32 frames, one per direction.
     import math
@@ -392,6 +414,7 @@ def models():
     item_model("grappling_hook_blade", ["%s:item/grappling_hook_blade" % NS])
     item_model("jetpack", ["%s:item/jetpack" % NS])
     item_model("fuel_cell", ["%s:item/fuel_cell" % NS])
+    item_model("fireball_deflector", ["%s:item/fireball_deflector" % NS])
     for frame in range(32):
         item_model("nether_compass_%02d" % frame, ["%s:item/nether_compass_%02d" % (NS, frame)])
     for color in COLORS:
@@ -478,6 +501,7 @@ def main():
     jetpack()
     fuel_cell()
     nether_compass()
+    fireball_deflector()
     pack_icon()
     models()
     base_item_definitions()

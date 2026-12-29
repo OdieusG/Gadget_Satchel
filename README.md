@@ -93,6 +93,11 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.2.0.zip` and
 - **Undiscovered only:** like an explorer map, it skips bastions and fortresses that a map or compass already found, so every search finds a new one (searches up to 6000 blocks away, `nether_compass.search_radius`).
 - It has no on/off. Right-clicking a lodestone with it does nothing, so it can't be turned into a lodestone compass. Outside the Nether it does nothing.
 
+### Fireball deflector (shield upgrade)
+- **Craft:** 8 magma cream around a blaze rod (`MMM / MBM / MMM`).
+- **Fit:** put any shield and the deflector in an anvil. It becomes "Shield with Fireball Deflector" and keeps its banner.
+- **Use:** block a blaze's fireball (or a fire charge) and it flies straight back at whoever threw it. Blazes don't burn, so a sent-back fireball does plain damage instead: 6 by default (`fireball_deflector.reflected_damage`), and a blaze has 20 health. Each one sent back costs the shield 1 durability.
+
 ## Recipes
 
 Every player finds these in the vanilla recipe book from the moment they join; nothing has to be unlocked first. A recipe an operator turns off (the item's `enabled` or `recipe` setting) is taken out of the book again. On Minecraft 1.21.1 and 1.21.5 and later the book shows each item with its own name and picture; with the Fabric, NeoForge and Forge jars for 1.21.2 to 1.21.4 it shows the name on the plain base item (Paper always shows the picture).
@@ -106,8 +111,10 @@ Every player finds these in the vanilla recipe book from the moment they join; n
 | Jetpack | `IRI / IHI / B B` (I iron ingot, R redstone block, H hopper, B blaze rod) | Yes |
 | Jetpack fuel cell | a glass bottle, a ghast tear and 4 blaze powder, in any shape | Yes |
 | Nether compass | `QPQ / BCB / QBQ` (Q nether quartz, P ender pearl, B blaze powder, C compass) | Yes |
+| Fireball deflector | `MMM / MBM / MMM` (M magma cream, B blaze rod) | Yes |
 | Ore detector recharge | the detector with 1 to 8 redstone dust (25% each), or with a redstone block (full), in any shape | No, since any firework star fits it |
 | Parachute on a chestplate | any chestplate and a parachute in an anvil (1 level) | No (anvil) |
+| Deflector on a shield | any shield and the deflector in an anvil (1 level) | No (anvil) |
 | Jetpack on a chestplate | any chestplate and the jetpack in an anvil (1 level); can go next to a parachute | No (anvil) |
 | Grappling hook repair | the hook and iron ingots in an anvil (16 throws per ingot) | No (anvil) |
 
@@ -128,6 +135,7 @@ The mod hands players its resource pack when they join, from a small web server 
 | `/gadgetsatchel give <player> jetpack` | Operators | Gives a jetpack (fit it to a chestplate in an anvil) |
 | `/gadgetsatchel give <player> fuel_cell` | Operators | Gives a jetpack fuel cell |
 | `/gadgetsatchel give <player> nether_compass` | Operators | Gives a Nether compass |
+| `/gadgetsatchel give <player> fireball_deflector` | Operators | Gives a fireball deflector (fit it to a shield in an anvil) |
 | `/gadgetsatchel parachute auto on\|off` | Every player | Turns parachute auto-open on or off for yourself |
 | `/gadgetsatchel set <section.key> [value]` | Operators | Shows or changes a setting, saved to the config file |
 | `/gadgetsatchel reload` | Operators | Reloads the config file |
@@ -180,6 +188,8 @@ The main settings and their defaults:
 | `nether_compass.search_radius` | `6000` | How far a search looks, in blocks |
 | `nether_compass.blaze_powder_per_search` | `1` | Blaze powder per search (taken only when something is found); `0` makes it free |
 | `nether_compass.cooldown_ticks` | `20` | Wait between searches (20 ticks is 1 second) |
+| `fireball_deflector.reflected_damage` | `6.0` | Damage a sent-back fireball does to the mob it hits |
+| `fireball_deflector.shield_damage_per_deflect` | `1` | Shield durability used per fireball sent back |
 
 ## Building
 

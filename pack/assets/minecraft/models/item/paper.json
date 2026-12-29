@@ -24,6 +24,12 @@
     },
     {
       "predicate": {
+        "custom_model_data": 4810008
+      },
+      "model": "gadgetsatchel:item/fireball_deflector"
+    },
+    {
+      "predicate": {
         "custom_model_data": 4810010
       },
       "model": "gadgetsatchel:item/sleeping_bag_white"
