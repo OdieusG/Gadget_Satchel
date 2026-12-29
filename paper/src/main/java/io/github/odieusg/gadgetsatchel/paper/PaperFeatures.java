@@ -194,7 +194,7 @@ final class PaperFeatures {
 
             public void run(CommandSender sender, String[] arguments) {
                 if (arguments.length < 2) {
-                    sender.sendMessage(Component.text("Usage: /gadgetsatchel give <player> <item> [color]"));
+                    sender.sendMessage(Component.text("Usage: /gadgetsatchel give <player> <item> [color] [amount]"));
                     return;
                 }
                 Player target = Bukkit.getPlayerExact(arguments[0]);
@@ -204,15 +204,36 @@ final class PaperFeatures {
                     return;
                 }
                 int color = 0;
-                if (kind.colored() && arguments.length >= 3) {
-                    color = Math.max(0, GadgetKind.colorIndex(arguments[2]));
+                int next = 2;
+                if (kind.colored() && arguments.length > next && GadgetKind.colorIndex(arguments[next]) >= 0) {
+                    color = GadgetKind.colorIndex(arguments[next]);
+                    next++;
                 }
-                ItemStack stack = prepare(PaperItems.create(kind, color));
-                for (ItemStack left : target.getInventory().addItem(stack).values()) {
-                    target.getWorld().dropItem(target.getLocation(), left);
+                // An optional amount at the end (1 to 64); left off, it's 1.
+                int amount = 1;
+                if (arguments.length > next) {
+                    try {
+                        amount = Integer.parseInt(arguments[next]);
+                    } catch (NumberFormatException exception) {
+                        amount = -1;
+                    }
+                    if (amount < 1 || amount > 64) {
+                        sender.sendMessage(Component.text("The amount has to be a number from 1 to 64"));
+                        return;
+                    }
+                }
+                int left = amount;
+                while (left > 0) {
+                    ItemStack stack = prepare(PaperItems.create(kind, color));
+                    int count = Math.min(left, stack.getMaxStackSize());
+                    stack.setAmount(count);
+                    left -= count;
+                    for (ItemStack over : target.getInventory().addItem(stack).values()) {
+                        target.getWorld().dropItem(target.getLocation(), over);
+                    }
                 }
                 String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
-                sender.sendMessage(Component.text("Gave " + name + " to " + target.getName()));
+                sender.sendMessage(Component.text("Gave " + amount + " " + name + " to " + target.getName()));
             }
 
             public List<String> complete(CommandSender sender, String[] arguments) {
@@ -230,6 +251,10 @@ final class PaperFeatures {
                 }
                 if (arguments.length == 3 && GadgetKind.byId(arguments[1]) != null && GadgetKind.byId(arguments[1]).colored()) {
                     return PaperEntrypoint.filter(GadgetKind.COLORS, arguments[2]);
+                }
+                if (arguments.length == 3 || arguments.length == 4 && GadgetKind.byId(arguments[1]) != null
+                        && GadgetKind.byId(arguments[1]).colored()) {
+                    return PaperEntrypoint.filter(List.of("1", "16", "64"), arguments[arguments.length - 1]);
                 }
                 return List.of();
             }

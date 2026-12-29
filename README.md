@@ -141,20 +141,22 @@ The mod hands players its resource pack when they join, from a small web server 
 
 | Command | Who | What it does |
 |---|---|---|
-| `/gadgetsatchel give <player> parachute` | Operators (level 2) | Gives a parachute |
-| `/gadgetsatchel give <player> ore_detector` | Operators | Gives a charged ore detector |
-| `/gadgetsatchel give <player> grappling_hook` | Operators | Gives a grappling hook |
-| `/gadgetsatchel give <player> sleeping_bag [colour]` | Operators | Gives a sleeping bag; white if no colour is given |
-| `/gadgetsatchel give <player> jetpack` | Operators | Gives a jetpack (fit it to a chestplate in an anvil) |
-| `/gadgetsatchel give <player> fuel_cell` | Operators | Gives a jetpack fuel cell |
-| `/gadgetsatchel give <player> nether_compass` | Operators | Gives a Nether compass |
-| `/gadgetsatchel give <player> fireball_deflector` | Operators | Gives a fireball deflector (fit it to a shield in an anvil) |
-| `/gadgetsatchel give <player> pet_containment_unit` | Operators | Gives an empty pet containment unit |
-| `/gadgetsatchel give <player> creature_catcher` | Operators | Gives an empty creature catcher |
+| `/gadgetsatchel give <player> parachute [amount]` | Operators (level 2) | Gives a parachute |
+| `/gadgetsatchel give <player> ore_detector [amount]` | Operators | Gives a charged ore detector |
+| `/gadgetsatchel give <player> grappling_hook [amount]` | Operators | Gives a grappling hook |
+| `/gadgetsatchel give <player> sleeping_bag [colour] [amount]` | Operators | Gives a sleeping bag; white if no colour is given |
+| `/gadgetsatchel give <player> jetpack [amount]` | Operators | Gives a jetpack (fit it to a chestplate in an anvil) |
+| `/gadgetsatchel give <player> fuel_cell [amount]` | Operators | Gives a jetpack fuel cell |
+| `/gadgetsatchel give <player> nether_compass [amount]` | Operators | Gives a Nether compass |
+| `/gadgetsatchel give <player> fireball_deflector [amount]` | Operators | Gives a fireball deflector (fit it to a shield in an anvil) |
+| `/gadgetsatchel give <player> pet_containment_unit [amount]` | Operators | Gives an empty pet containment unit |
+| `/gadgetsatchel give <player> creature_catcher [amount]` | Operators | Gives an empty creature catcher |
 | `/gadgetsatchel parachute auto on\|off` | Every player | Turns parachute auto-open on or off for yourself |
 | `/gadgetsatchel set <section.key> [value]` | Operators | Shows or changes a setting, saved to the config file |
 | `/gadgetsatchel reload` | Operators | Reloads the config file |
 | `/gadgetsatchel pack` | Operators | Shows where the resource pack is served from |
+
+Every give takes an optional amount at the end, 1 to 64 (1 if it's left off), for example `/gadgetsatchel give Steve sleeping_bag red 5`. Items that don't stack arrive one per slot; anything that doesn't fit drops at the player's feet.
 
 `<player>` is a player's name; on Fabric, NeoForge and Forge it can also be a selector such as `@s`. Colours: white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red, black. There is no give command for a chestplate with a parachute: put a chestplate and a parachute in an anvil. On Paper the operator commands need the `gadgetsatchel.admin` permission, which operators have.
 

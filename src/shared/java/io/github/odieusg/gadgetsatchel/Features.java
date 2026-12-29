@@ -77,12 +77,19 @@ public final class Features {
             LiteralArgumentBuilder<CommandSourceStack> give = Commands.literal("give").requires(Compat.operatorRequirement());
             var targets = Commands.argument("targets", EntityArgument.players());
             for (GadgetKind kind : GadgetKind.values()) {
-                var literal = Commands.literal(kind.id()).executes(context -> give(context, kind, 0));
+                // An optional amount at the end (1 to 64); left off, it's 1.
+                var literal = Commands.literal(kind.id()).executes(context -> give(context, kind, 0, 1))
+                        .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 64))
+                                .executes(context -> give(context, kind, 0,
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount"))));
                 if (kind.colored()) {
                     for (int color = 0; color < GadgetKind.COLORS.size(); color++) {
                         int chosen = color;
                         literal.then(Commands.literal(GadgetKind.COLORS.get(color))
-                                .executes(context -> give(context, kind, chosen)));
+                                .executes(context -> give(context, kind, chosen, 1))
+                                .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 64))
+                                        .executes(context -> give(context, kind, chosen,
+                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "amount")))));
                     }
                 }
                 targets.then(literal);
@@ -99,16 +106,25 @@ public final class Features {
         return 1;
     }
 
-    private static int give(CommandContext<CommandSourceStack> context, GadgetKind kind, int color) throws CommandSyntaxException {
+    private static int give(CommandContext<CommandSourceStack> context, GadgetKind kind, int color, int amount)
+            throws CommandSyntaxException {
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
         for (ServerPlayer player : players) {
-            ItemStack stack = Items.prepare(GadgetItems.create(kind, color));
-            if (!player.getInventory().add(stack)) {
-                Compat.dropFrom(player, stack);
+            // Stackable items (fuel cells) go in as stacks; the others one by one.
+            int left = amount;
+            while (left > 0) {
+                ItemStack stack = Items.prepare(GadgetItems.create(kind, color));
+                int count = Math.min(left, stack.getMaxStackSize());
+                stack.setCount(count);
+                left -= count;
+                player.getInventory().add(stack);
+                if (!stack.isEmpty()) {
+                    Compat.dropFrom(player, stack);
+                }
             }
         }
         String name = kind.colored() ? GadgetKind.colorName(color) + " " + kind.displayName() : kind.displayName();
-        context.getSource().sendSuccess(() -> Component.literal("Gave " + name + " to " + players.size()
+        context.getSource().sendSuccess(() -> Component.literal("Gave " + amount + " " + name + " to " + players.size()
                 + (players.size() == 1 ? " player" : " players")), true);
         return players.size();
     }
