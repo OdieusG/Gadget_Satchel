@@ -17,7 +17,7 @@ val forgeVersion = sc.properties["deps.forge"]
 // A node can borrow another version's Minecraft code (src.shared); Forge 1.21.5 uses 1.21.8's.
 val sharedVersion = runCatching { sc.properties["src.shared"] }.getOrNull()?.toString() ?: minecraftVersion
 
-// Jar names carry the Minecraft range the jar covers, e.g. gadgetsatchel-forge-0.2.0+1.21.2-1.21.4.jar.
+// Jar names carry the Minecraft range the jar covers, e.g. gadgetsatchel-forge-0.3.0+1.21.2-1.21.4.jar.
 version = "$modVersion+" + (if (mcMin == mcMax) mcMin else "$mcMin-$mcMax")
 base.archivesName.set("$modId-forge")
 

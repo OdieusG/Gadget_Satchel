@@ -6,7 +6,7 @@ Extra utility items for Minecraft servers: a parachute, an ore detector, a grapp
 
 Players install nothing. Only the server gets the mod; it hands each player the resource pack when they join.
 
-1. **Pick the jar** for your server type and Minecraft version from the [GitHub releases](https://github.com/OdieusG/Gadget_Satchel/releases) (table below). Each jar's name says both, for example `gadgetsatchel-fabric-0.2.0+1.21.11.jar`.
+1. **Pick the jar** for your server type and Minecraft version from the [GitHub releases](https://github.com/OdieusG/Gadget_Satchel/releases) (table below). Each jar's name says both, for example `gadgetsatchel-fabric-0.3.0+1.21.11.jar`.
 2. **Check Java:** Minecraft 1.21.x servers run on Java 21; 26.x servers need Java 25.
 3. **Put the jar in place and start the server:**
    - **Paper:** the server's `plugins` folder. One jar covers Paper 1.21.1 to 26.4.1.
@@ -22,37 +22,37 @@ To try the items, an operator can give them (see [Commands](#commands)).
 
 | Jar | Server type | Minecraft |
 |---|---|---|
-| `gadgetsatchel-paper-0.2.0+1.21.1-26.4.1.jar` | Paper | 1.21.1 to 26.4.1 |
-| `gadgetsatchel-fabric-0.2.0+1.21.1.jar` | Fabric | 1.21.1 |
-| `gadgetsatchel-fabric-0.2.0+1.21.2-1.21.4.jar` | Fabric | 1.21.2 to 1.21.4 |
-| `gadgetsatchel-fabric-0.2.0+1.21.5-1.21.8.jar` | Fabric | 1.21.5 to 1.21.8 |
-| `gadgetsatchel-fabric-0.2.0+1.21.9-1.21.10.jar` | Fabric | 1.21.9 to 1.21.10 |
-| `gadgetsatchel-fabric-0.2.0+1.21.11.jar` | Fabric | 1.21.11 |
-| `gadgetsatchel-fabric-0.2.0+26.1-26.1.2.jar` | Fabric | 26.1 to 26.1.2 |
-| `gadgetsatchel-fabric-0.2.0+26.2.jar` | Fabric | 26.2 |
-| `gadgetsatchel-fabric-0.2.0+26.3.jar` | Fabric | 26.3 |
-| `gadgetsatchel-fabric-0.2.0+26.4-26.4.1.jar` | Fabric | 26.4 to 26.4.1 |
-| `gadgetsatchel-neoforge-0.2.0+1.21.1.jar` | NeoForge | 1.21.1 |
-| `gadgetsatchel-neoforge-0.2.0+1.21.2-1.21.4.jar` | NeoForge | 1.21.2 to 1.21.4 |
-| `gadgetsatchel-neoforge-0.2.0+1.21.5-1.21.8.jar` | NeoForge | 1.21.5 to 1.21.8 |
-| `gadgetsatchel-neoforge-0.2.0+1.21.9-1.21.10.jar` | NeoForge | 1.21.9 to 1.21.10 |
-| `gadgetsatchel-neoforge-0.2.0+1.21.11.jar` | NeoForge | 1.21.11 |
-| `gadgetsatchel-neoforge-0.2.0+26.1-26.1.2.jar` | NeoForge | 26.1 to 26.1.2 |
-| `gadgetsatchel-neoforge-0.2.0+26.2.jar` | NeoForge | 26.2 |
-| `gadgetsatchel-neoforge-0.2.0+26.3.jar` | NeoForge | 26.3 |
-| `gadgetsatchel-neoforge-0.2.0+26.4-26.4.1.jar` | NeoForge | 26.4 to 26.4.1 |
-| `gadgetsatchel-forge-0.2.0+1.21.1.jar` | Forge | 1.21.1 |
-| `gadgetsatchel-forge-0.2.0+1.21.2-1.21.4.jar` | Forge | 1.21.2 to 1.21.4 |
-| `gadgetsatchel-forge-0.2.0+1.21.5.jar` | Forge | 1.21.5 |
-| `gadgetsatchel-forge-0.2.0+1.21.6-1.21.8.jar` | Forge | 1.21.6 to 1.21.8 |
-| `gadgetsatchel-forge-0.2.0+1.21.9-1.21.10.jar` | Forge | 1.21.9 to 1.21.10 |
-| `gadgetsatchel-forge-0.2.0+1.21.11.jar` | Forge | 1.21.11 |
-| `gadgetsatchel-forge-0.2.0+26.1-26.1.2.jar` | Forge | 26.1 to 26.1.2 |
-| `gadgetsatchel-forge-0.2.0+26.2.jar` | Forge | 26.2 |
-| `gadgetsatchel-forge-0.2.0+26.3.jar` | Forge | 26.3 |
-| `gadgetsatchel-forge-0.2.0+26.4-26.4.1.jar` | Forge | 26.4 to 26.4.1 |
+| `gadgetsatchel-paper-0.3.0+1.21.1-26.4.1.jar` | Paper | 1.21.1 to 26.4.1 |
+| `gadgetsatchel-fabric-0.3.0+1.21.1.jar` | Fabric | 1.21.1 |
+| `gadgetsatchel-fabric-0.3.0+1.21.2-1.21.4.jar` | Fabric | 1.21.2 to 1.21.4 |
+| `gadgetsatchel-fabric-0.3.0+1.21.5-1.21.8.jar` | Fabric | 1.21.5 to 1.21.8 |
+| `gadgetsatchel-fabric-0.3.0+1.21.9-1.21.10.jar` | Fabric | 1.21.9 to 1.21.10 |
+| `gadgetsatchel-fabric-0.3.0+1.21.11.jar` | Fabric | 1.21.11 |
+| `gadgetsatchel-fabric-0.3.0+26.1-26.1.2.jar` | Fabric | 26.1 to 26.1.2 |
+| `gadgetsatchel-fabric-0.3.0+26.2.jar` | Fabric | 26.2 |
+| `gadgetsatchel-fabric-0.3.0+26.3.jar` | Fabric | 26.3 |
+| `gadgetsatchel-fabric-0.3.0+26.4-26.4.1.jar` | Fabric | 26.4 to 26.4.1 |
+| `gadgetsatchel-neoforge-0.3.0+1.21.1.jar` | NeoForge | 1.21.1 |
+| `gadgetsatchel-neoforge-0.3.0+1.21.2-1.21.4.jar` | NeoForge | 1.21.2 to 1.21.4 |
+| `gadgetsatchel-neoforge-0.3.0+1.21.5-1.21.8.jar` | NeoForge | 1.21.5 to 1.21.8 |
+| `gadgetsatchel-neoforge-0.3.0+1.21.9-1.21.10.jar` | NeoForge | 1.21.9 to 1.21.10 |
+| `gadgetsatchel-neoforge-0.3.0+1.21.11.jar` | NeoForge | 1.21.11 |
+| `gadgetsatchel-neoforge-0.3.0+26.1-26.1.2.jar` | NeoForge | 26.1 to 26.1.2 |
+| `gadgetsatchel-neoforge-0.3.0+26.2.jar` | NeoForge | 26.2 |
+| `gadgetsatchel-neoforge-0.3.0+26.3.jar` | NeoForge | 26.3 |
+| `gadgetsatchel-neoforge-0.3.0+26.4-26.4.1.jar` | NeoForge | 26.4 to 26.4.1 |
+| `gadgetsatchel-forge-0.3.0+1.21.1.jar` | Forge | 1.21.1 |
+| `gadgetsatchel-forge-0.3.0+1.21.2-1.21.4.jar` | Forge | 1.21.2 to 1.21.4 |
+| `gadgetsatchel-forge-0.3.0+1.21.5.jar` | Forge | 1.21.5 |
+| `gadgetsatchel-forge-0.3.0+1.21.6-1.21.8.jar` | Forge | 1.21.6 to 1.21.8 |
+| `gadgetsatchel-forge-0.3.0+1.21.9-1.21.10.jar` | Forge | 1.21.9 to 1.21.10 |
+| `gadgetsatchel-forge-0.3.0+1.21.11.jar` | Forge | 1.21.11 |
+| `gadgetsatchel-forge-0.3.0+26.1-26.1.2.jar` | Forge | 26.1 to 26.1.2 |
+| `gadgetsatchel-forge-0.3.0+26.2.jar` | Forge | 26.2 |
+| `gadgetsatchel-forge-0.3.0+26.3.jar` | Forge | 26.3 |
+| `gadgetsatchel-forge-0.3.0+26.4-26.4.1.jar` | Forge | 26.4 to 26.4.1 |
 
-Each release also has a zip per server type (`gadgetsatchel-paper-0.2.0.zip` and so on), `gadgetsatchel-all-0.2.0.zip` with every jar, each with a readme saying which jar fits which version, and the resource pack zip.
+Each release also has a zip per server type (`gadgetsatchel-paper-0.3.0.zip` and so on), `gadgetsatchel-all-0.3.0.zip` with every jar, each with a readme saying which jar fits which version, and the resource pack zip.
 
 ## Items
 
@@ -100,8 +100,9 @@ Each release also has a zip per server type (`gadgetsatchel-paper-0.2.0.zip` and
 
 ### Pet containment unit
 - **Craft:** an ender pearl in the middle, glass on the 4 sides, iron ingots in the 4 corners (`IGI / GPG / IGI`).
-- **Use:** right-click your own tamed animal (wolf, cat, parrot, horse, donkey, mule, llama, a fox that trusts you, or any other tamed mob) to put it in. It's saved whole: name, health, owner, collar, saddle, armour and chest. Right-click a block to let it out on that side. Take it through portals, teleports and other dimensions with you.
-- One pet per unit, and it can be used again and again. Only the pet's owner can let it out (`pet_containment_unit.owner_only`). A pet on a lead, or with someone riding it, has to be freed first.
+- **Use:** right-click your own tamed animal (wolf, cat, parrot, horse, donkey, mule, llama, a fox that trusts you, or any other tamed mob), or a farm animal, to put it in. It's saved whole: name, health, owner, collar, saddle, armour and chest. Right-click a block to let it out on that side. Take it through portals, teleports and other dimensions with you.
+- **Farm animals:** cows, mooshrooms, sheep, pigs, chickens, goats, rabbits, bees, turtles, frogs, armadillos, sniffers, striders, pandas, foxes, ocelots, polar bears, and untamed horses, donkeys, mules, llamas and camels (`pet_containment_unit.livestock`). Anyone can catch one and anyone can let it out.
+- One animal per unit, and it can be used again and again. Only a tamed pet's owner can let it out (`pet_containment_unit.owner_only`). An animal on a lead, or with someone riding it, has to be freed first.
 
 ## Recipes
 
@@ -197,7 +198,8 @@ The main settings and their defaults:
 | `nether_compass.cooldown_ticks` | `20` | Wait between searches (20 ticks is 1 second) |
 | `fireball_deflector.reflected_damage` | `6.0` | Damage a sent-back fireball does to the mob it hits |
 | `fireball_deflector.shield_damage_per_deflect` | `1` | Shield durability used per fireball sent back |
-| `pet_containment_unit.owner_only` | `true` | Only the pet's owner can let it out |
+| `pet_containment_unit.owner_only` | `true` | Only a tamed pet's owner can let it out (farm animals: anyone) |
+| `pet_containment_unit.livestock` | the farm animals above | Untamed animals the unit also holds (entity ids) |
 
 ## Building
 

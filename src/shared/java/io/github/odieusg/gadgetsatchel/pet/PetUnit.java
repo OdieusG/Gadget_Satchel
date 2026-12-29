@@ -58,6 +58,21 @@ public final class PetUnit {
         return data == null ? null : Compat.getCompound(data, PET);
     }
 
+    /** True when the saved animal has an owner (or, for a fox, trusts someone). */
+    static boolean hasOwner(CompoundTag saved) {
+        if (uuid(saved.get("Owner")) != null) {
+            return true;
+        }
+        if (saved.get("Trusted") instanceof ListTag trusted) {
+            for (Tag entry : trusted) {
+                if (uuid(entry) != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** The owner (or a fox's trusted player) in saved entity data. */
     static boolean ownedBy(CompoundTag saved, UUID player) {
         if (player.equals(uuid(saved.get("Owner")))) {
@@ -87,7 +102,8 @@ public final class PetUnit {
         if (config == null || !GadgetItems.is(stack, GadgetKind.PET_UNIT)) {
             return false;
         }
-        if (!new PetUnitSettings(config).enabled()) {
+        PetUnitSettings settings = new PetUnitSettings(config);
+        if (!settings.enabled()) {
             return true;
         }
         if (pet(stack) != null) {
@@ -102,8 +118,18 @@ public final class PetUnit {
             return true;
         }
         CompoundTag saved = Compat.saveEntity(target);
-        if (saved == null || !ownedBy(saved, player.getUUID())) {
-            Compat.actionBar(player, Component.literal("Only a pet you tamed fits in the unit"));
+        if (saved == null) {
+            return true;
+        }
+        // A tamed pet goes in only for its owner, and only its owner lets it out. An untamed farm
+        // animal on the livestock list goes in for anyone, and anyone can let it out.
+        boolean pet = hasOwner(saved);
+        if (pet && !ownedBy(saved, player.getUUID())) {
+            Compat.actionBar(player, Component.literal("Only its owner can put a tamed pet in the unit"));
+            return true;
+        }
+        if (!pet && !settings.isLivestock(Compat.getString(saved, "id", ""))) {
+            Compat.actionBar(player, Component.literal("Only tamed pets and farm animals fit in the unit"));
             return true;
         }
         if (saved.contains("leash")) {
@@ -114,7 +140,7 @@ public final class PetUnit {
         target.discard();
         GadgetItems.edit(stack, tag -> {
             tag.put(PET, saved);
-            tag.putString(OWNER, player.getUUID().toString());
+            tag.putString(OWNER, pet ? player.getUUID().toString() : "");
         });
         Compat.setModel(stack, GadgetKind.PET_UNIT_FULL_MODEL);
         GadgetItems.setLoreLine(stack, "Empty", null);
@@ -134,7 +160,7 @@ public final class PetUnit {
         }
         CompoundTag data = GadgetItems.data(stack);
         String owner = data == null ? "" : Compat.getString(data, OWNER, "");
-        if (settings.ownerOnly() && !player.getUUID().toString().equals(owner)) {
+        if (settings.ownerOnly() && !owner.isEmpty() && !player.getUUID().toString().equals(owner)) {
             Compat.actionBar(player, Component.literal("Only the pet's owner can let it out"));
             return true;
         }

@@ -58,6 +58,13 @@ final class PaperPetUnit implements Listener {
         return stack.hasItemMeta() ? stack.getItemMeta().getPersistentDataContainer().get(PET, PersistentDataType.STRING) : null;
     }
 
+    private static boolean hasOwner(Entity entity) {
+        if (entity instanceof Tameable tameable) {
+            return tameable.isTamed();
+        }
+        return entity instanceof Fox fox && (fox.getFirstTrustedPlayer() != null || fox.getSecondTrustedPlayer() != null);
+    }
+
     private static boolean ownedBy(Entity entity, UUID player) {
         if (entity instanceof Tameable tameable && tameable.isTamed()) {
             AnimalTamer owner = tameable.getOwner();
@@ -80,7 +87,8 @@ final class PaperPetUnit implements Listener {
             return;
         }
         event.setCancelled(true);
-        if (!new PetUnitSettings(config).enabled()) {
+        PetUnitSettings settings = new PetUnitSettings(config);
+        if (!settings.enabled()) {
             return;
         }
         if (pet(stack) != null) {
@@ -95,8 +103,13 @@ final class PaperPetUnit implements Listener {
             player.sendActionBar(Component.text("It can't go in while something is riding it"));
             return;
         }
-        if (!ownedBy(target, player.getUniqueId())) {
-            player.sendActionBar(Component.text("Only a pet you tamed fits in the unit"));
+        boolean pet = hasOwner(target);
+        if (pet && !ownedBy(target, player.getUniqueId())) {
+            player.sendActionBar(Component.text("Only its owner can put a tamed pet in the unit"));
+            return;
+        }
+        if (!pet && !settings.isLivestock(target.getType().getKey().toString())) {
+            player.sendActionBar(Component.text("Only tamed pets and farm animals fit in the unit"));
             return;
         }
         if (living.isLeashed()) {
@@ -113,7 +126,7 @@ final class PaperPetUnit implements Listener {
         target.remove();
         PaperItems.edit(stack, meta -> {
             meta.getPersistentDataContainer().set(PET, PersistentDataType.STRING, saved);
-            meta.getPersistentDataContainer().set(OWNER, PersistentDataType.STRING, player.getUniqueId().toString());
+            meta.getPersistentDataContainer().set(OWNER, PersistentDataType.STRING, pet ? player.getUniqueId().toString() : "");
             meta.setCustomModelData(GadgetKind.PET_UNIT_FULL_MODEL);
             PaperItems.setLoreLine(meta, "Empty", null);
             PaperItems.setLoreLine(meta, PetUnitSettings.HOLDS_PREFIX, Component.text(PetUnitSettings.HOLDS_PREFIX, NamedTextColor.GRAY)
@@ -140,7 +153,7 @@ final class PaperPetUnit implements Listener {
         event.setCancelled(true);
         Player player = event.getPlayer();
         String owner = stack.getItemMeta().getPersistentDataContainer().get(OWNER, PersistentDataType.STRING);
-        if (settings.ownerOnly() && !player.getUniqueId().toString().equals(owner)) {
+        if (settings.ownerOnly() && owner != null && !owner.isEmpty() && !player.getUniqueId().toString().equals(owner)) {
             player.sendActionBar(Component.text("Only the pet's owner can let it out"));
             return;
         }
