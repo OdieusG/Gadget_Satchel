@@ -54,6 +54,7 @@ final class PaperGrapplingHook implements Listener {
         HookPhysics.Mode mode;
         int pullTicks;
         double[] lastPosition;
+        int stillTicks;
     }
 
     PaperGrapplingHook(ConfigManager config) {
@@ -280,7 +281,8 @@ final class PaperGrapplingHook implements Listener {
             release(player.getUniqueId(), flight, true);
             return;
         }
-        boolean stuck = HookPhysics.stuck(feet, flight.lastPosition, flight.pullTicks);
+        flight.stillTicks = HookPhysics.stillThisTick(feet, flight.lastPosition) ? flight.stillTicks + 1 : 0;
+        boolean stuck = HookPhysics.stuck(flight.stillTicks, flight.pullTicks);
         flight.lastPosition = feet;
         if (HookPhysics.arrived(feet, anchor, flight.mode, onGround, flight.pullTicks) || stuck
                 || flight.pullTicks > MAX_PULL_TICKS

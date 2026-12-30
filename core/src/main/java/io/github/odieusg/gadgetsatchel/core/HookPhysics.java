@@ -56,15 +56,27 @@ public final class HookPhysics {
         return dx * dx + dy * dy + dz * dz < 1.6 * 1.6;
     }
 
-    /** True when the rope has been pulling for a while but the player isn't moving (something's in the way). */
-    public static boolean stuck(double[] player, double[] before, int ticks) {
-        if (ticks < 10 || before == null) {
+    /**
+     * Ticks in a row the player has to stay put before the rope counts as stuck. A moving player's
+     * position can reach the server a tick late (often on Minecraft 26.4), which looks like one
+     * still tick, so a single still tick isn't enough.
+     */
+    public static final int STUCK_TICKS = 5;
+
+    /** True when the player hasn't moved since the last tick. */
+    public static boolean stillThisTick(double[] player, double[] before) {
+        if (before == null) {
             return false;
         }
         double dx = player[0] - before[0];
         double dy = player[1] - before[1];
         double dz = player[2] - before[2];
         return dx * dx + dy * dy + dz * dz < 0.02 * 0.02;
+    }
+
+    /** True when the rope has been pulling for a while but the player has stopped moving (something's in the way). */
+    public static boolean stuck(int stillTicks, int ticks) {
+        return ticks >= 10 && stillTicks >= STUCK_TICKS;
     }
 
     /** Velocity given to a hooked mob, toward the thrower. */

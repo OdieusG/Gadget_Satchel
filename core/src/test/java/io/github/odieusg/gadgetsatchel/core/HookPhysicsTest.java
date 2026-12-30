@@ -38,8 +38,17 @@ class HookPhysicsTest {
     void hangingUnderTheCeilingCountsAsArrived() {
         // Hook caught the underside of a block at y 11.85; the player's feet are at 10.2.
         assertTrue(HookPhysics.arrived(new double[] {0, 10.2, 0}, new double[] {0, 11.85, 0}, HookPhysics.Mode.PULL, false, 12));
-        assertTrue(HookPhysics.stuck(new double[] {0, 10.2, 0}, new double[] {0, 10.2, 0}, 12));
-        assertFalse(HookPhysics.stuck(new double[] {0, 10.2, 0}, new double[] {0, 9.5, 0}, 12));
+        assertTrue(HookPhysics.stillThisTick(new double[] {0, 10.2, 0}, new double[] {0, 10.2, 0}));
+        assertFalse(HookPhysics.stillThisTick(new double[] {0, 10.2, 0}, new double[] {0, 9.5, 0}));
+        assertTrue(HookPhysics.stuck(HookPhysics.STUCK_TICKS, 12));
+    }
+
+    @Test
+    void oneLatePositionIsNotStuck() {
+        // The server saw no movement for one tick while the player was still being pulled along.
+        assertFalse(HookPhysics.stuck(1, 12));
+        assertFalse(HookPhysics.stuck(HookPhysics.STUCK_TICKS - 1, 30));
+        assertFalse(HookPhysics.stuck(HookPhysics.STUCK_TICKS, 5));
     }
 
     @Test
